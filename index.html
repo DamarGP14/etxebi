@@ -586,9 +586,9 @@
             <p class="hs-cap">INE.</p>
           </div>
           <div class="hs-fig">
-            <h3 class="hs-h3">Pisos y habitaciones turísticos registrados cada año</h3>
+            <h3 class="hs-h3">Pisos y habitaciones turísticos inscritos en el registro vasco cada año</h3>
             <div class="hs-chart" id="chart-dss-vut" data-draw="dss_vut_years" data-source="dss_vut_registro"></div>
-            <p class="hs-cap">Solo los que siguen dados de alta hoy.</p>
+            <p class="hs-cap">Solo los que siguen dados de alta hoy, según el año en que se inscribieron. No hay una prohibición general: el Ayuntamiento suspendió las licencias nuevas mientras cambia el Plan General (aprobación inicial en marzo de 2024), y las altas caen desde entonces. Las que siguen apareciendo tienen casi todas licencia: al cruzar por dirección el registro con el censo municipal de licencias, de las <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_altas_2024_2025" data-fmt="int">—</span> altas de 2024 y 2025 solo <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_2024_2025" data-fmt="int">—</span> no tienen licencia en el mismo portal. En total, <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_licencia" data-fmt="int">—</span> de los <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_reate" data-fmt="int">—</span> pisos y habitaciones del registro (<span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_licencia_pct" data-fmt="pct1">—</span>) no la tienen; <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_calle_dudosa" data-fmt="int">—</span> de ellos están en calles cuyo nombre no se pudo identificar, así que la cifra real puede ser menor.</p>
           </div>
         </div>
         <div class="hs-fig">
@@ -1151,7 +1151,7 @@ window.HS = (() => {
   const f1 = L.format('.1f'), f2 = L.format('.2f'), f0 = L.format('.0f'), fi = L.format(',.0f');
   const P = '\u00a0%';
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
-  const PAIS = {'Spain': 'Estado español', 'EU-27': 'UE-27', 'Germany': 'Alemania', 'France': 'Francia', 'Italy': 'Italia', 'Netherlands': 'Países Bajos', 'Portugal': 'Portugal', 'Sweden': 'Suecia'};
+  const PAIS = {'Spain': 'España', 'EU-27': 'UE-27', 'Germany': 'Alemania', 'France': 'Francia', 'Italy': 'Italia', 'Netherlands': 'Países Bajos', 'Portugal': 'Portugal', 'Sweden': 'Suecia'};
   const fmt = {
     text: (v) => String(v),
     quarter: (v) => { const m = /^(\d{4})-Q(\d)$/.exec(String(v)); return m ? m[2] + '.º trimestre de ' + m[1] : String(v); },
@@ -1419,8 +1419,8 @@ dash.draw('social', (el) => {
   const got = HS.status(el, 'reference_figures'); if (!got) return;
   const v = (id) => (got[0].find((r) => r.id === id) || {}).value;
   const rows = [
-    {label: 'Estado español, estricta', value: v('social_es_low'), es: true},
-    {label: 'Estado español, amplia', value: v('social_es_high'), es: true},
+    {label: 'España, estricta', value: v('social_es_low'), es: true},
+    {label: 'España, amplia', value: v('social_es_high'), es: true},
     {label: 'Media UE', value: v('social_eu'), es: false},
   ].filter((r) => r.value != null);
   HS.hbar(el, rows, {label: (d) => d.label, value: (d) => d.value, fmt: HS.fmt.pct1, color: (d) => (d.es ? HS.C(0) : HS.MUTED), aria: 'Gráfico de barras de la vivienda social sobre el total en el Estado español y la UE'});

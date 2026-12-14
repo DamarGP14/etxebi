@@ -56,7 +56,7 @@
     "news": "Noticia",
     "news_url": "Enlace a la noticia",
     "pais_vasco": "Índice País Vasco",
-    "espana": "Índice Estado español",
+    "espana": "Índice España",
     "pais_vasco_yoy_pct": "Variación anual País Vasco (%)",
     "contracts": "Contratos",
     "rent_eur_month": "Alquiler medio (€/mes)",
@@ -158,7 +158,7 @@
     "que_cuenta": "Qué cuenta"
   },
   "valores": {
-    "Spain": "Estado español",
+    "Spain": "España",
     "EU-27": "UE-27",
     "Germany": "Alemania",
     "France": "Francia",

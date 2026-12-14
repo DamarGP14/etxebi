@@ -991,5 +991,20 @@
   "Pisos turísticos y hoteles (según sus estrellas)": "Pisu turistikoak eta hotelak (izarren arabera)",
   "Precio por noche": "Gaueko prezioa",
   "Puntos: pisos y habitaciones turísticas del registro vasco que siguen activos, según el año en que se registraron. Estrellas: hoteles y hoteles-apartamento, más grandes cuantas más estrellas tiene el hotel; los abiertos antes de # salen siempre.": "Puntuak: Euskadiko erregistroko pisu eta logela turistiko aktiboak, erregistratu ziren urtearen arabera. Izarrak: hotelak eta hotel-apartamentuak, handiagoak zenbat eta izar gehiago izan hotelak; # baino lehen irekitakoak beti agertzen dira.",
-  "★ # hoteles (# plazas); la estrella es más grande cuantas más estrellas tiene el hotel. # en el mapa hasta #.": "★ # hotel (# plaza); izarra handiagoa da zenbat eta izar gehiago izan hotelak. # mapan #ra arte."
+  "★ # hoteles (# plazas); la estrella es más grande cuantas más estrellas tiene el hotel. # en el mapa hasta #.": "★ # hotel (# plaza); izarra handiagoa da zenbat eta izar gehiago izan hotelak. # mapan #ra arte.",
+  "España": "Espainia",
+  "España, estricta": "Espainia, hertsia",
+  "España, amplia": "Espainia, zabala",
+  "Índice España": "Espainiako indizea",
+  "Altas de # y # en el registro vasco que siguen activas": "#1eko eta #2ko altak Euskadiko erregistroan, oraindik aktibo daudenak",
+  "Altas de # y # en el registro vasco sin licencia municipal en el mismo portal": "#1eko eta #2ko altak Euskadiko erregistroan, atari berean udal-lizentziarik gabe",
+  "Cruce propio por dirección del registro vasco (REATE) con el censo municipal de viviendas turísticas, diciembre de #": "Euskadiko erregistroaren (EJTE) eta etxebizitza turistikoen udal-erroldaren helbidezko gurutzaketa propioa, #ko abendua",
+  "De ellos, con una licencia municipal en el mismo portal": "Horietatik, atari berean udal-lizentzia dutenak",
+  "De ellos, sin licencia municipal en el mismo portal": "Horietatik, atari berean udal-lizentziarik ez dutenak",
+  "De los que no casan, en calles cuyo nombre no se pudo identificar": "Bat ez datozenetatik, izena identifikatu ezin izan den kaleetan daudenak",
+  "Parte del registro vasco sin licencia municipal en el mismo portal": "Atari berean udal-lizentziarik ez duen Euskadiko erregistroaren zatia",
+  "Pisos y habitaciones turísticas de Donostia en el registro vasco": "Donostiako pisu eta logela turistikoak Euskadiko erregistroan",
+  "Pisos y habitaciones turísticos inscritos en el registro vasco cada año": "Urtero Euskadiko erregistroan inskribatutako pisu eta logela turistikoak",
+  "Solo los que siguen dados de alta hoy, según el año en que se inscribieron. No hay una prohibición general: el Ayuntamiento suspendió las licencias nuevas mientras cambia el Plan General (aprobación inicial en marzo de #), y las altas caen desde entonces. Las que siguen apareciendo tienen casi todas licencia: al cruzar por dirección el registro con el censo municipal de licencias, de las {0} altas de # y # solo {1} no tienen licencia en el mismo portal. En total, {2} de los {3} pisos y habitaciones del registro ({4}) no la tienen; {5} de ellos están en calles cuyo nombre no se pudo identificar, así que la cifra real puede ser menor.": "Gaur egun alta emanda daudenak bakarrik, inskribatu ziren urtearen arabera. Ez dago debeku orokorrik: Udalak lizentzia berriak eten zituen Plan Orokorra aldatzen duen bitartean (hasierako onarpena #1ko martxoan), eta harrezkero altak jaitsi egin dira. Agertzen jarraitzen dutenek ia guztiek dute lizentzia: erregistroa udal-lizentzien erroldarekin helbidez gurutzatuta, #2ko eta #3ko {0} altetatik {1}ek bakarrik ez dute lizentziarik atari berean. Guztira, erregistroko {3} pisu eta logeletatik {2}k ({4}) ez dute; horietatik {5} izena identifikatu ezin izan den kaleetan daude, beraz benetako kopurua txikiagoa izan daiteke.",
+  "pisos y habitaciones": "pisu eta logela"
 }

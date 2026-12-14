@@ -7,7 +7,7 @@ Web estática sobre el problema de la vivienda en Donostia, Gipuzkoa, Euskadi y 
 - Responder en castellano. Los textos de la web, en castellano claro y sin jerga; el euskera va en `actualizar/eu.json` (lo tradujo Claude y falta que lo revise un hablante nativo).
 - Leer el mensaje entero antes de actuar. Si es una pregunta («¿se podría…?», «dame info»), contestar sin tocar código. Los cambios grandes se proponen primero y se espera un «sí».
 - Cada `git push` lo aprueba Marian, a veces por adelantado («súbelo a github»). Commits en `main`.
-- Se dice «Estado español», no «España», salvo en nombres propios («Banco de España»). Las pestañas son: Estado español, Donostia, Mapas, Propa, Fuentes útiles y Datos y descargas.
+- En los textos se dice «Estado» o «Estado español», no «España», salvo en nombres propios («Banco de España»). En las etiquetas de los gráficos y tablas que comparan países se pone «España», para que sean cortas. Las pestañas son: Estado español, Donostia, Mapas, Propa, Fuentes útiles y Datos y descargas.
 - Grandes tenedores: a los particulares nunca se les nombra; solo cifras agregadas (recuentos, tramos, porcentajes). Las empresas sí se nombran, y su pertenencia a un fondo solo con una fuente pública citada.
 - En «Fuentes útiles» van las fuentes primarias y los estudios, no artículos de prensa sueltos. Cada dato lleva su fuente con enlace; ir siempre a la fuente primaria de una noticia.
 - idealista solo mediante su API oficial. La clave está en `herramientas/idealista_clave.py`, que está fuera de git y nunca debe subirse.
