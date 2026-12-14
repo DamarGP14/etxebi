@@ -413,7 +413,7 @@
         <div class="hs-fig">
           <h3 class="hs-h3">Donostialdea, la comarca con el alquiler más caro (€ al mes)</h3>
           <div class="hs-chart" id="chart-heh-alq-comarca" data-draw="heh_alquiler_comarca" data-source="heh_alquiler_comarca"></div>
-          <p class="hs-cap">Renta media de todos los contratos en curso a 31 de diciembre de 2025, por área funcional de la Comunidad Autónoma Vasca. Media de Euskadi: 801 €.</p>
+          <p class="hs-cap">Renta media de todos los contratos en curso a 31 de diciembre de <span data-draw="num" data-source="heh_alquiler_comarca" data-field="year" data-where="comarca=Euskadi%20(CAV)" data-fmt="text">—</span>, por área funcional de la Comunidad Autónoma Vasca. Media de Euskadi: <span data-draw="num" data-source="heh_alquiler_comarca" data-field="renta_eur_mes" data-where="comarca=Euskadi%20(CAV)" data-fmt="num0">—</span> €.</p>
         </div>
       </section>
 
@@ -655,7 +655,7 @@
           <div class="hs-fig">
             <h3 class="hs-h3">Las empresas privadas con más viviendas en Donostia</h3>
             <div class="hs-tablewrap"><table class="hs-table" id="dss-entidades-table" data-draw="dss_entidades" data-source="dss_gt_entidades"><thead><tr><th>Empresa</th><th>Viviendas</th><th>Uso</th></tr></thead><tbody></tbody></table></div>
-            <p class="hs-cap">Lista inicial de la memoria municipal (2025). Benta Berri es propiedad de Testa Residencial, del fondo Blackstone, según una <a href="https://www.donostia.eus/secretaria/AsuntosPleno.nsf/vResolutivaId/D0C2B8E809E05471C1258DBD00394552/$file/12.- 245-Mocion Ordinaria sobre VPO de Benta Berri-signed.pdf" target="_blank" rel="noopener">moción del pleno municipal</a>; el Gobierno Vasco anunció en octubre de 2026 que la comprará. Inmobiliaria Vascongada la administran sociedades de Azora, según el <a href="https://www.boe.es/diario_borme/" target="_blank" rel="noopener">Boletín Oficial del Registro Mercantil</a>.</p>
+            <p class="hs-cap">Lista inicial de la memoria municipal (2025). Benta Berri es propiedad de Testa Residencial, del fondo Blackstone, según una <a href="https://www.donostia.eus/secretaria/AsuntosPleno.nsf/vResolutivaId/D0C2B8E809E05471C1258DBD00394552/$file/12.-%20245-Mocion%20Ordinaria%20sobre%20VPO%20de%20Benta%20Berri-signed.pdf" target="_blank" rel="noopener">moción del pleno municipal</a>; el Gobierno Vasco anunció en octubre de 2026 que la comprará. Inmobiliaria Vascongada la administran sociedades de Azora, según el <a href="https://www.boe.es/diario_borme/" target="_blank" rel="noopener">Boletín Oficial del Registro Mercantil</a>.</p>
           </div>
         </div>
 </section>
@@ -717,7 +717,7 @@
           <div class="hs-fig">
             <h3 class="hs-h3">Pisos y habitaciones turísticos inscritos en el registro vasco cada año</h3>
             <div class="hs-chart" id="chart-dss-vut" data-draw="dss_vut_years" data-source="dss_vut_registro"></div>
-            <p class="hs-cap">Solo los que siguen dados de alta hoy, según el año en que se inscribieron. No hay una prohibición general: el Ayuntamiento suspendió las licencias nuevas mientras cambia el Plan General (aprobación inicial en marzo de 2024), y las altas caen desde entonces. Las que siguen apareciendo tienen casi todas licencia: al cruzar por dirección el registro con el censo municipal de licencias, de las <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_altas_2024_2025" data-fmt="int">—</span> altas de 2024 y 2025 solo <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_2024_2025" data-fmt="int">—</span> no tienen licencia en el mismo portal. En total, <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_licencia" data-fmt="int">—</span> de los <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_reate" data-fmt="int">—</span> pisos y habitaciones del registro (<span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_licencia_pct" data-fmt="pct1">—</span>) no la tienen; <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_calle_dudosa" data-fmt="int">—</span> de ellos están en calles cuyo nombre no se pudo identificar, así que la cifra real puede ser menor.</p>
+            <p class="hs-cap">Solo los que siguen dados de alta hoy, según el año en que se inscribieron. No hay una prohibición en toda la ciudad: el Ayuntamiento suspendió las licencias nuevas en 2023 y, en enero de 2026, el pleno aprobó no autorizar alojamientos turísticos nuevos en Parte Vieja, Centro, Gros, Ibaeta y Antiguo y limitarlos al 10 % en el resto. Las altas caen desde 2023. Las que siguen apareciendo tienen casi todas licencia: al cruzar por dirección el registro con el censo municipal de licencias, de las <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_altas_2024_2025" data-fmt="int">—</span> altas de 2024 y 2025 solo <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_2024_2025" data-fmt="int">—</span> no tienen licencia en el mismo portal. En total, <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_licencia" data-fmt="int">—</span> de los <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_reate" data-fmt="int">—</span> pisos y habitaciones del registro (<span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_sin_licencia_pct" data-fmt="pct1">—</span>) no la tienen; <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=cruce_calle_dudosa" data-fmt="int">—</span> de ellos están en calles cuyo nombre no se pudo identificar, así que la cifra real puede ser menor.</p>
           </div>
         </div>
         <div class="hs-fig">
@@ -780,8 +780,13 @@
       <section class="hs-sec" id="dss-venta">
         <div class="hs-sec-tag"><i>10</i> · Compraventa</div>
         <h2 class="hs-h2">Precio de compra por metro cuadrado</h2>
-        <p class="hs-p" data-read lang="es">El metro cuadrado de las viviendas vendidas en Donostia costaba de media <b data-draw="num" data-source="dss_compraventa_ciudad" data-field="price_eur_m2" data-where="period=4T%202023" data-fmt="int">—</b> € a finales de 2023 y <b data-draw="num" data-source="dss_compraventa_ciudad" data-field="price_eur_m2" data-where="period=4T%202025" data-fmt="int">—</b> € a finales de 2025. En Loiola pasó de <b data-draw="num" data-source="dss_compraventa_barrio" data-field="price_eur_m2" data-where="code=13&amp;period=4T%202023" data-fmt="int">—</b> a <b data-draw="num" data-source="dss_compraventa_barrio" data-field="price_eur_m2" data-where="code=13&amp;period=4T%202025" data-fmt="int">—</b> €.</p>
-        <p class="hs-srcline">Fuente: <a href="https://www.euskadi.eus/contenidos/documentacion/sectorvivienda_ecvi_2025t4/es_def/Euskadi-25T4.pdf" target="_blank" rel="noopener">Gobierno Vasco, informes de mercado inmobiliario</a>, con datos del Colegio de Registradores.</p>
+        <p class="hs-p" data-read lang="es">El metro cuadrado de las viviendas libres vendidas en Donostia costaba de media <b data-draw="num" data-source="dss_venta_resumen" data-field="v_first" data-fmt="int">—</b> € en <b data-draw="num" data-source="dss_venta_resumen" data-field="y_first" data-fmt="text">—</b>, <b data-draw="num" data-source="dss_venta_resumen" data-field="v0" data-fmt="int">—</b> € a finales de <b data-draw="num" data-source="dss_venta_resumen" data-field="y0" data-fmt="text">—</b> y <b data-draw="num" data-source="dss_venta_resumen" data-field="v1" data-fmt="int">—</b> € a finales de <b data-draw="num" data-source="dss_venta_resumen" data-field="y1" data-fmt="text">—</b>. En esos dos últimos años, donde más subió fue <b data-draw="num" data-source="dss_venta_resumen" data-field="top_barrio" data-fmt="text">—</b>: de <b data-draw="num" data-source="dss_venta_resumen" data-field="top_a" data-fmt="int">—</b> a <b data-draw="num" data-source="dss_venta_resumen" data-field="top_b" data-fmt="int">—</b> €.</p>
+        <p class="hs-srcline">Fuente: <a href="https://www.euskadi.eus/estadistica/tablas-estadisticas-estadistica-de-compraventa-de-inmuebles-ecvi/web01-tramite/es/" target="_blank" rel="noopener">Gobierno Vasco, Estadística de Compraventa de Inmuebles</a>, con datos del Colegio de Registradores.</p>
+        <div class="hs-fig">
+          <h3 class="hs-h3">Precio de compra por metro cuadrado en Donostia desde 2007 (€)</h3>
+          <div class="hs-chart" id="chart-dss-sale-serie" data-draw="dss_venta_serie" data-source="dss_compraventa_ciudad"></div>
+          <p class="hs-cap">Vivienda libre, nueva y usada. Cada punto es la media de los 12 meses anteriores a ese trimestre.</p>
+        </div>
         <div class="hs-fig">
           <h3 class="hs-h3">Precio de compra por metro cuadrado, por barrio (€)</h3>
           <div class="hs-chart" id="chart-dss-sale" data-draw="dss_sale_barrios" data-source="dss_compraventa_barrio"></div>
@@ -1750,9 +1755,34 @@ dash.draw('dss_vut_years', (el) => {
 });
 dash.draw('dss_sale_barrios', (el) => {
   const got = HS.status(el, 'dss_compraventa_barrio'); if (!got) return;
-  const rows = d3.groups(got[0], (d) => d.barrio).map(([b, v]) => ({label: b, a: (v.find((x) => x.period === '4T 2023') || {}).price_eur_m2, b: (v.find((x) => x.period === '4T 2025') || {}).price_eur_m2}))
+  const t1 = d3.max(got[0], (d) => d.t), t0 = t1 - 2;
+  const rows = d3.groups(got[0], (d) => d.barrio).map(([b, v]) => ({label: b, a: (v.find((x) => x.t === t0) || {}).price_eur_m2, b: (v.find((x) => x.t === t1) || {}).price_eur_m2}))
     .filter((r) => r.b != null).sort((x, y) => y.b - x.b);
-  HS.dumbbell(el, rows, {aName: 'Finales de 2023', bName: 'Finales de 2025', fmt: (v) => HS.fmt.num0(v) + ' €', aria: 'Gráfico del precio de venta por metro cuadrado por barrio a finales de 2023 y de 2025'});
+  const y1 = Math.floor(t1);
+  HS.dumbbell(el, rows, {aName: 'Finales de ' + (y1 - 2), bName: 'Finales de ' + y1, fmt: (v) => HS.fmt.num0(v) + ' €', aria: 'Gráfico del precio de venta por metro cuadrado por barrio a finales de ' + (y1 - 2) + ' y de ' + y1});
+});
+dash.draw('dss_venta_serie', (el) => {
+  const got = HS.status(el, 'dss_compraventa_ciudad'); if (!got) return;
+  const dt = (r) => new Date(Date.UTC(Math.floor(r.t), Math.round((r.t % 1) * 12) + 1, 15));
+  HS.lines(el, [{name: 'Donostia', color: HS.C(0), values: got[0].map((r) => ({x: dt(r), y: r.price_eur_m2}))}],
+    {time: true, yFmt: HS.fmt.num0, xFmt: d3.utcFormat('%Y'), tipX: (t) => { const d = new Date(t); return (Math.floor(d.getUTCMonth() / 3) + 1) + '.º trim. ' + d.getUTCFullYear(); },
+      aria: 'Gráfico de líneas del precio por metro cuadrado de la vivienda vendida en Donostia desde 2007'});
+});
+dash.calc('dss_venta_resumen', {
+  title: 'Resumen de las compraventas de Donostia',
+  description: 'Primer y último dato del precio por metro cuadrado, el de dos años antes y el barrio donde más subió en esos dos años.',
+  inputs: ['dss_compraventa_ciudad', 'dss_compraventa_barrio'],
+  fn: (cv, ba) => {
+    if (!cv.length || !ba.length) return [];
+    const at = (t) => (cv.find((r) => r.t === t) || {}).price_eur_m2;
+    const t1 = d3.max(cv.filter((r) => r.t % 1 === 0.75), (r) => r.t), t0 = t1 - 2, tf = d3.min(cv.filter((r) => r.t % 1 === 0.75), (r) => r.t);
+    const b1 = d3.max(ba, (r) => r.t);
+    const sube = d3.groups(ba, (r) => r.barrio).map(([b, v]) => ({b, a: (v.find((x) => x.t === b1 - 2) || {}).price_eur_m2, z: (v.find((x) => x.t === b1) || {}).price_eur_m2}))
+      .filter((r) => r.a && r.z).sort((x, y) => (y.z / y.a) - (x.z / x.a))[0] || {};
+    return [{y_first: String(Math.floor(tf)), v_first: at(tf), y0: String(Math.floor(t0)), v0: at(t0), y1: String(Math.floor(t1)), v1: at(t1),
+      top_barrio: sube.b || '—', top_a: sube.a, top_b: sube.z}];
+  }
+});
 });
 dash.draw('dss_tramos', (el) => {
   const got = HS.status(el, 'dss_salario_tramos'); if (!got) return;
@@ -1863,8 +1893,8 @@ dash.draw('heh_alquiler_capitales', (el) => {
 });
 dash.draw('heh_alquiler_comarca', (el) => {
   const got = HS.status(el, 'heh_alquiler_comarca'); if (!got) return;
-  HS.hbar(el, got[0].slice().sort((a, b) => b.renta_eur_mes - a.renta_eur_mes), {label: (d) => d.comarca, value: (d) => d.renta_eur_mes, fmt: (v) => HS.fmt.num0(v) + ' €',
-    color: (d) => (d.comarca.startsWith('Donostialdea') ? HS.C(1) : HS.MUTED), aria: 'Gráfico de barras del alquiler medio por comarca de la Comunidad Autónoma Vasca en 2025'});
+  HS.hbar(el, got[0].filter((r) => r.comarca !== 'Euskadi (CAV)').sort((a, b) => b.renta_eur_mes - a.renta_eur_mes), {label: (d) => d.comarca, value: (d) => d.renta_eur_mes, fmt: (v) => HS.fmt.num0(v) + ' €',
+    color: (d) => (d.comarca.startsWith('Donostialdea') ? HS.C(1) : HS.MUTED), aria: 'Gráfico de barras del alquiler medio por comarca de la Comunidad Autónoma Vasca'});
 });
 dash.draw('heh_vt_municipios', (el) => {
   const got = HS.status(el, 'heh_vt_municipios'); if (!got) return;

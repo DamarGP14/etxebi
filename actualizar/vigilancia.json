@@ -1,0 +1,77 @@
+{
+  "_explicacion": "Fuentes de los datos que se añaden a mano. vigilar.py comprueba cada mes si hay una edición nueva y, si la hay, abre un aviso (issue) en GitHub. «edicion_en_la_web» es la edición que tiene ahora la web: al actualizar los datos a mano, hay que cambiarla. Si es null, la primera comprobación solo apunta lo que ve.",
+  "fuentes": [
+    {
+      "id": "euv",
+      "nombre": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda",
+      "tablas": [
+        "heh_vacias_territorio",
+        "heh_no_principales_comarca"
+      ],
+      "frecuencia": "Cada dos años",
+      "tipo": "direccion",
+      "plantilla": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv{Y}_inf/es_def/EUV{yy}_Informe-de-Resultados_ES.pdf",
+      "edicion_en_la_web": "2023",
+      "que_hacer": "Copiar del informe las viviendas vacías y secundarias por territorio, capital y área funcional."
+    }
+  ],
+  "sin_aviso": [
+    {
+      "tablas": [
+        "dss_hoteles_geo"
+      ],
+      "fuente": "Open Data Euskadi y fichas de turismo",
+      "por_que": "Los años de apertura los pone Marian a mano."
+    },
+    {
+      "tablas": [
+        "dss_no_principales",
+        "dss_uso_parque",
+        "dss_gt_tramos",
+        "dss_gt_entidades",
+        "dss_precio_tipo"
+      ],
+      "fuente": "Memoria municipal de la zona tensionada (2025)",
+      "por_que": "Informe puntual: solo cambia si el Ayuntamiento hace otro."
+    },
+    {
+      "tablas": [
+        "dss_caseros_euskadi",
+        "heh_caseros_empresas"
+      ],
+      "fuente": "Respuesta parlamentaria sobre fianzas (2025)",
+      "por_que": "Solo cambia si hay otra respuesta o un informe nuevo."
+    },
+    {
+      "tablas": [
+        "dss_temporada_gip"
+      ],
+      "fuente": "Ministerio de Consumo y CSIC",
+      "por_que": "Informe puntual."
+    },
+    {
+      "tablas": [
+        "dss_airbnb_serie"
+      ],
+      "fuente": "Haritik Hirira (2023)",
+      "por_que": "Los años 2019 a 2022 de la serie salen de su estudio; los nuevos se añaden solos desde Inside Airbnb."
+    },
+    {
+      "tablas": [
+        "dss_politica",
+        "dss_cambios_uso"
+      ],
+      "fuente": "Documentos municipales y prensa",
+      "por_que": "Se añaden cuando hay una medida o un caso nuevo."
+    },
+    {
+      "tablas": [
+        "reference_figures",
+        "gip_referencia",
+        "dss_referencia"
+      ],
+      "fuente": "Cifras sueltas de varios informes",
+      "por_que": "Se revisan cuando sale el informe del que vienen."
+    }
+  ]
+}

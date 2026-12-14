@@ -1,5 +1,6 @@
 # Actualiza los datos de la web desde el INE, Eurostat y la OCDE,
 # regenera el Excel, los CSV y los dos PDF, y sube los cambios.
+# También abre un aviso (issue) cuando sale un informe nuevo de los datos que se añaden a mano.
 # Se ejecuta solo el día 2 de cada mes y también a mano:
 # pestaña Actions -> «Actualizar datos» -> «Run workflow».
 name: Actualizar datos
@@ -11,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # para los avisos de datos manuales nuevos (actualizar/vigilar.py)
 
 concurrency:
   group: actualizar
@@ -34,6 +36,12 @@ jobs:
 
       - name: Descargar, comprobar y regenerar
         run: python actualizar/actualizar.py
+
+      - name: Avisar de informes nuevos para los datos que se añaden a mano
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python actualizar/vigilar.py --avisar
 
       - name: Subir los cambios
         run: |

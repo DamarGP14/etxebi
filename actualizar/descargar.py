@@ -8,8 +8,10 @@ No hace falta ninguna clave ni cuenta.
 """
 import json
 import os
+import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 INE = 'https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/{t}?tip=A&nult=400'
@@ -21,6 +23,13 @@ OCDE = ('https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES
 OE = 'https://opendata.euskadi.eus/contenidos/ds_recursos_turisticos/{d}/opendata/{f}.json'
 CENSO_VT = ('https://www.donostia.eus/datosabiertos/dataset/7cab1972-2c5b-40b2-b7c5-f1077500022c/resource/'
             'd25c5a72-5453-4d6b-89e0-34e890c92c84/download/urb_ckan_vtur_censo.csv')
+# El nombre de los archivos cambia cada año («EMAL-2016-2026_es.xlsx»…): se busca en la página de las tablas
+EMAL_PAGINA = 'https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/'
+ECVI_PAGINA = 'https://www.euskadi.eus/estadistica/tablas-estadisticas-estadistica-de-compraventa-de-inmuebles-ecvi/web01-tramite/es/'
+CGPJ_PAGINA = 'https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estudios-e-Informes/Efecto-de-la-Crisis-en-los-organos-judiciales/'
+UDALMAP73 = 'https://opendata.euskadi.eus/contenidos/estadistica/udalmap_indicador_73/es_def/adjuntos/indicator.csv'
+AIRBNB_PAGINA = 'https://insideairbnb.com/get-the-data/'
+CKAN = 'https://www.donostia.eus/datosabiertos/api/3/action/package_show?id={id}'
 PAISES = 'geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=NL&geo=PT'  # los mismos países que la primera descarga
 
 # archivo -> (dirección, descripción)
@@ -57,8 +66,23 @@ FUENTES = {
     'oe_campings.json': (OE.format(d='campings_de_euskadi', f='alojamientos'), 'Gobierno Vasco, campings'),
     'oe_vut_viviendas.json': (OE.format(d='habitaciones_viviendas_turisti', f='viviendas'), 'Gobierno Vasco, registro de pisos turísticos (REATE)'),
     'oe_vut_habitaciones.json': (OE.format(d='habitaciones_viviendas_turisti', f='habitaciones'), 'Gobierno Vasco, registro de habitaciones turísticas (REATE)'),
+    # Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL): tablas en Excel, se actualizan cada trimestre
+    'emal.xlsx': (lambda: emal(r'EMAL-2016-\d{4}_es\.xlsx'), 'Gobierno Vasco, alquiler por territorio y área funcional (EMAL)'),
+    'emal_barrios.xlsx': (lambda: emal(r'EMAL\.-Barrios-Municipios\.-2016-\d{4}_es\.xlsx'), 'Gobierno Vasco, alquiler por municipio y barrio (EMAL)'),
+    # Gobierno Vasco, Estadística de Compraventa de Inmuebles: cifras interanuales (sale una vez al año, con el 4.º trimestre)
+    'ecvi_interanual.xlsx': (lambda: enlace(ECVI_PAGINA, r'ECVI_cifras_interanuales_es_\d{4}T\d\.xlsx'), 'Gobierno Vasco, compraventas por capital y barrio (ECVI)'),
+    # Gobierno Vasco, Udalmap: viviendas protegidas terminadas (indicador 73)
+    'udalmap73.csv': (UDALMAP73, 'Gobierno Vasco, Udalmap: VPO terminadas por municipio'),
+    # Consejo General del Poder Judicial: lanzamientos por partido judicial (el nombre cambia cada año)
+    'cgpj_pj.xlsx': (lambda: enlace(CGPJ_PAGINA, r'Lanzamientos por PJs_2013_ ?\d{4}\.xlsx'), 'CGPJ, desahucios por partido judicial'),
+    # Inside Airbnb: última copia de los anuncios de Euskadi
+    'airbnb_listings.csv.gz': (lambda: airbnb(), 'Inside Airbnb, anuncios de Euskadi'),
     # Ayuntamiento de Donostia, datos abiertos (limita las peticiones: va la última y con esperas)
     'dss_censo_vt.csv': (CENSO_VT, 'Ayuntamiento de Donostia, censo de viviendas turísticas'),
+    'renta_ciudad.csv': (lambda: ckan('eustat_renta', 'eustatrentaciudad.csv'), 'Eustat, renta de Donostia (datos abiertos del Ayuntamiento)'),
+    'renta_barrio.csv': (lambda: ckan('eustat_renta', 'eustatrentabarrio.csv'), 'Eustat, renta por barrio (datos abiertos del Ayuntamiento)'),
+    'helbideak.csv': (lambda: ckan('direcciones_activas', 'indarrekohelbideak.csv'), 'Ayuntamiento de Donostia, callejero de portales'),
+    'padron_barrio.csv': (lambda: ckan('demografia-piramideedad', 'demografiapiramideedadbarrio.csv'), 'Ayuntamiento de Donostia, padrón por edad y barrio'),
 }
 
 
@@ -76,6 +100,38 @@ def bajar(url, intentos=5):
     raise ultimo
 
 
+def enlace(pagina, patron):
+    """Dirección actual de un archivo cuyo nombre cambia, leída de la página que lo enlaza."""
+    html = bajar(pagina).decode('utf-8', 'replace')
+    m = re.findall(r'href="([^"]*/' + patron + r')(?:\?[^"]*)?"', html)
+    if not m:
+        raise ValueError('no se encuentra el archivo en ' + pagina)
+    return urllib.parse.quote(urllib.parse.urljoin(pagina, m[0]), safe=':/')
+
+
+def emal(patron):
+    return enlace(EMAL_PAGINA, patron)
+
+
+def airbnb():
+    """Última copia de Inside Airbnb para Euskadi."""
+    html = bajar(AIRBNB_PAGINA).decode('utf-8', 'replace')
+    fechas = re.findall(r'data\.insideairbnb\.com/spain/pv/euskadi/(\d{4}-\d{2}-\d{2})/data/listings\.csv\.gz', html)
+    if not fechas:
+        raise ValueError('Inside Airbnb ya no enlaza los anuncios de Euskadi')
+    return f'https://data.insideairbnb.com/spain/pv/euskadi/{max(fechas)}/data/listings.csv.gz'
+
+
+def ckan(conjunto, archivo):
+    """Dirección de un CSV del portal de datos abiertos del Ayuntamiento de Donostia."""
+    r = json.loads(bajar(CKAN.format(id=conjunto)))['result']
+    time.sleep(10)  # el portal limita las peticiones seguidas
+    for x in r['resources']:
+        if (x.get('url') or '').endswith('/' + archivo):
+            return x['url']
+    raise ValueError(f'el conjunto {conjunto} ya no tiene {archivo}')
+
+
 def descargar(carpeta, solo=None):
     os.makedirs(carpeta, exist_ok=True)
     resultado = {}
@@ -83,12 +139,15 @@ def descargar(carpeta, solo=None):
         if solo and nombre not in solo:
             continue
         try:
-            b = bajar(url)
+            if 'donostia' in nombre or nombre in ('renta_ciudad.csv', 'renta_barrio.csv', 'padron_barrio.csv', 'helbideak.csv'):
+                time.sleep(10)  # el portal del Ayuntamiento limita las peticiones seguidas
+            direccion = url() if callable(url) else url
+            b = bajar(direccion)
             if nombre.endswith('.json'):
                 json.loads(b)  # comprobar que es JSON válido
             with open(os.path.join(carpeta, nombre), 'wb') as f:
                 f.write(b)
-            resultado[nombre] = {'ok': True, 'descripcion': desc, 'bytes': len(b)}
+            resultado[nombre] = {'ok': True, 'descripcion': desc, 'bytes': len(b), 'url': direccion}
             print(f'  ✓ {desc} ({len(b) // 1024} KB)')
         except Exception as e:  # noqa: BLE001
             resultado[nombre] = {'ok': False, 'descripcion': desc, 'error': str(e)[:300]}

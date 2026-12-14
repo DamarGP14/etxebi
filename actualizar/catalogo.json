@@ -178,7 +178,9 @@
     "renta_eur_mes": "Renta media (€/mes)",
     "contratos": "Contratos",
     "nota": "Tipo",
-    "codigo_ine": "Código de municipio (INE)"
+    "codigo_ine": "Código de municipio (INE)",
+    "ventas": "Viviendas vendidas",
+    "precio_medio": "Precio medio (€)"
   },
   "valores": {
     "Spain": "España",
@@ -426,11 +428,11 @@
     "gip_alquiler_barrios": {
       "grupo": "gipuzkoa",
       "titulo": "Alquiler por barrio de Donostia, 2025 (resumen)",
-      "descripcion": "Contratos en curso, alquiler medio y por m² a 31 de diciembre de 2025, y alquiler de los contratos nuevos de 2016 y 2025 con su subida.",
-      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL) 2025",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Anual (informe en PDF)",
+      "descripcion": "Contratos en curso, alquiler medio y por m² a 31 de diciembre del último año, y alquiler de los contratos nuevos de 2016 y 2025 con su subida.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL), tablas estadísticas",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (tablas en Excel)",
       "periodo": "2025"
     },
     "gip_referencia": {
@@ -456,19 +458,19 @@
       "grupo": "donostia",
       "titulo": "Alquiler de los contratos nuevos en Donostia",
       "descripcion": "Alquiler medio de los contratos firmados cada año (2016 a 2023) y cada trimestre (desde 2024), al mes y por m².",
-      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Trimestral (informes en PDF)"
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL), tablas estadísticas",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (tablas en Excel)"
     },
     "dss_alquiler_barrio": {
       "grupo": "donostia",
       "titulo": "Alquiler de los contratos en curso por barrio",
-      "descripcion": "Alquiler medio al mes y por m² y número de contratos en curso a 31 de diciembre, por barrio y año.",
-      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Anual (informe en PDF)",
+      "descripcion": "Alquiler medio al mes y por m² y número de contratos en curso a 31 de diciembre, por barrio y año. Cada actualización sustituye el último año; los años anteriores se conservan.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL), tablas estadísticas",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (tablas en Excel)",
       "pivot": {
         "filas": "barrio",
         "columnas": "year",
@@ -483,10 +485,10 @@
       "grupo": "donostia",
       "titulo": "Alquiler de los contratos nuevos por barrio",
       "descripcion": "Alquiler medio al mes de los contratos firmados cada año, por barrio.",
-      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Anual (informe en PDF)",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL), tablas estadísticas",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (tablas en Excel)",
       "pivot": {
         "filas": "barrio",
         "columnas": "year",
@@ -499,10 +501,10 @@
       "grupo": "donostia",
       "titulo": "Alquiler de los contratos nuevos en Donostia y su comarca",
       "descripcion": "Alquiler medio al mes de los contratos nuevos por municipio y año.",
-      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Anual (informe en PDF)",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL), tablas estadísticas",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (tablas en Excel)",
       "pivot": {
         "filas": "municipio",
         "columnas": "year",
@@ -515,10 +517,10 @@
       "grupo": "donostia",
       "titulo": "Contratos de alquiler nuevos firmados cada año en Donostia",
       "descripcion": "Número de contratos de alquiler libre firmados en el año (fianzas depositadas).",
-      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Anual (informe en PDF)"
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL), tablas estadísticas",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (tablas en Excel)"
     },
     "dss_temporada_gip": {
       "grupo": "donostia",
@@ -532,20 +534,20 @@
     "dss_compraventa_ciudad": {
       "grupo": "donostia",
       "titulo": "Precio de compra por m² en Donostia",
-      "descripcion": "Precio medio de las viviendas vendidas en los 12 meses anteriores.",
-      "fuente": "Gobierno Vasco, informes del mercado inmobiliario con datos de Registradores",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/sectorvivienda_ecvi_2025t4/es_def/Euskadi-25T4.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Trimestral (informes en PDF)"
+      "descripcion": "Precio medio por metro cuadrado construido de la vivienda libre vendida en Donostia, número de viviendas vendidas y precio medio. Cada trimestre es la media de los 12 meses anteriores.",
+      "fuente": "Gobierno Vasco, Estadística de Compraventa de Inmuebles (cifras interanuales), con datos del Colegio de Registradores",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-estadistica-de-compraventa-de-inmuebles-ecvi/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Anual (Excel con el 4.º trimestre)"
     },
     "dss_compraventa_barrio": {
       "grupo": "donostia",
       "titulo": "Precio de compra por m² por barrio",
-      "descripcion": "Precio medio de las viviendas vendidas en los 12 meses anteriores; solo barrios con al menos 30 ventas.",
-      "fuente": "Gobierno Vasco, informes del mercado inmobiliario con datos de Registradores",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/sectorvivienda_ecvi_2025t4/es_def/Euskadi-25T4.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Trimestral (informes en PDF)",
+      "descripcion": "Precio medio por metro cuadrado de la vivienda libre vendida en los 12 meses anteriores, a finales de los tres últimos años. Solo barrios con al menos 30 ventas.",
+      "fuente": "Gobierno Vasco, Estadística de Compraventa de Inmuebles (cifras interanuales), con datos del Colegio de Registradores",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-estadistica-de-compraventa-de-inmuebles-ecvi/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Anual (Excel con el 4.º trimestre)",
       "pivot": {
         "filas": "barrio",
         "columnas": "period",
@@ -561,8 +563,8 @@
       "descripcion": "Renta disponible media (después de impuestos) por persona, por edad, por hogar y por nacionalidad.",
       "fuente": "Eustat, vía datos abiertos del Ayuntamiento de Donostia",
       "url": "https://www.donostia.eus/datosabiertos/catalogo/eustat_renta",
-      "actualizacion": "manual",
-      "frecuencia": "Anual (datos abiertos sin API estable)"
+      "actualizacion": "auto",
+      "frecuencia": "Anual (CSV del portal de datos abiertos)"
     },
     "dss_renta_barrio": {
       "grupo": "donostia",
@@ -570,8 +572,8 @@
       "descripcion": "Renta disponible media por persona y de 18 a 39 años, por barrio y año.",
       "fuente": "Eustat, vía datos abiertos del Ayuntamiento de Donostia",
       "url": "https://www.donostia.eus/datosabiertos/catalogo/eustat_renta",
-      "actualizacion": "manual",
-      "frecuencia": "Anual (datos abiertos sin API estable)",
+      "actualizacion": "auto",
+      "frecuencia": "Anual (CSV del portal de datos abiertos)",
       "pivot": {
         "filas": "barrio",
         "columnas": "year",
@@ -605,8 +607,8 @@
       "descripcion": "Población empadronada por grupo de edad, por barrio y año. «Donostia» es el total de la ciudad.",
       "fuente": "Ayuntamiento de Donostia, padrón por edad y barrio (datos abiertos)",
       "url": "https://www.donostia.eus/datosabiertos/catalogo/demografia-piramideedad",
-      "actualizacion": "manual",
-      "frecuencia": "Anual (datos abiertos sin API estable)"
+      "actualizacion": "auto",
+      "frecuencia": "Anual (CSV del portal de datos abiertos)"
     },
     "dss_desahucios": {
       "grupo": "donostia",
@@ -614,8 +616,8 @@
       "descripcion": "Lanzamientos practicados cada año, por causa.",
       "fuente": "Consejo General del Poder Judicial, efectos de la crisis en los órganos judiciales",
       "url": "https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estudios-e-Informes/Efecto-de-la-Crisis-en-los-organos-judiciales/",
-      "actualizacion": "manual",
-      "frecuencia": "Trimestral (hoja de cálculo)"
+      "actualizacion": "auto",
+      "frecuencia": "Anual (Excel de lanzamientos por partido judicial)"
     },
     "dss_vpo_udalmap": {
       "grupo": "donostia",
@@ -623,8 +625,8 @@
       "descripcion": "Viviendas de protección oficial terminadas en los últimos cinco años por cada 1.000 habitantes.",
       "fuente": "Gobierno Vasco, Udalmap (indicador 73)",
       "url": "https://www.euskadi.eus/web01-a2kulond/es/contenidos/estadistica/udalmap_indicador_73/es_def/index.shtml",
-      "actualizacion": "manual",
-      "frecuencia": "Anual"
+      "actualizacion": "auto",
+      "frecuencia": "Anual (CSV de Udalmap)"
     },
     "dss_no_principales": {
       "grupo": "donostia",
@@ -659,8 +661,8 @@
       "descripcion": "Cada fila es un piso o una habitación de uso turístico que sigue activo en el registro vasco (REATE), con su año de alta, barrio, superficie y capacidad.",
       "fuente": "Gobierno Vasco, registro de empresas y actividades turísticas (REATE), Open Data Euskadi",
       "url": "https://opendata.euskadi.eus/catalogo/-/viviendas-y-habitaciones-de-vivienda-particular-para-uso-turistico-en-euskadi/",
-      "actualizacion": "manual",
-      "frecuencia": "Continua (hay que situar cada piso en el callejero)"
+      "actualizacion": "auto",
+      "frecuencia": "Mensual: los pisos nuevos se sitúan solos con el callejero de portales del Ayuntamiento"
     },
     "dss_airbnb": {
       "grupo": "donostia",
@@ -668,8 +670,8 @@
       "descripcion": "Cada fila es un anuncio activo en septiembre de 2026: tipo, plazas, precio, año de la primera reseña, ocupación estimada, número de anuncios del anfitrión y si tiene licencia.",
       "fuente": "Inside Airbnb (licencia CC BY 4.0)",
       "url": "https://insideairbnb.com/get-the-data/",
-      "actualizacion": "manual",
-      "frecuencia": "Trimestral (copia de Inside Airbnb)",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (última copia de Inside Airbnb)",
       "periodo": "2026-09"
     },
     "dss_cambios_uso": {
@@ -769,8 +771,8 @@
       "descripcion": "Número de anuncios activos en cada fecha.",
       "fuente": "Haritik Hirira, «Airbnb efektua Donostian» (2023); Inside Airbnb",
       "url": "https://haritikhirira.eus/wp-content/uploads/2023/07/Airbnb-efektua-Donostian.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Cuando sale un dato nuevo"
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral: cada copia nueva de Inside Airbnb añade un punto; 2019-2022, de Haritik Hirira"
     },
     "dss_plazas_turisticas": {
       "grupo": "donostia",
@@ -894,19 +896,19 @@
       "grupo": "gipuzkoa",
       "titulo": "Alquiler de los contratos nuevos en las capitales de la CAV",
       "descripcion": "Renta mensual media de los contratos nuevos con fianza depositada.",
-      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler 2025",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Anual"
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL), tablas estadísticas",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (tablas en Excel)"
     },
     "heh_alquiler_comarca": {
       "grupo": "gipuzkoa",
       "titulo": "Alquiler medio por comarca (CAV)",
-      "descripcion": "Renta mensual media de los contratos en curso a 31-12-2025.",
-      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler 2025",
-      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
-      "actualizacion": "manual",
-      "frecuencia": "Anual"
+      "descripcion": "Renta mensual media de los contratos en curso a 31 de diciembre del último año, por área funcional. La fila «Euskadi (CAV)» es la media de toda la comunidad.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL), tablas estadísticas",
+      "url": "https://www.euskadi.eus/estadistica/tablas-estadisticas-de-la-estadistica-del-mercado-de-alquiler-emal/web01-tramite/es/",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral (tablas en Excel)"
     },
     "heh_caseros_empresas": {
       "grupo": "gipuzkoa",

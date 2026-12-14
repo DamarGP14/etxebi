@@ -9,6 +9,7 @@ import csv
 import datetime
 import json
 import os
+import re
 import statistics
 from collections import defaultdict
 
@@ -542,4 +543,433 @@ def hoteles_precio(c, hoy):
     }
 
 
-PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo), ('hego', hego)]
+# ---------------------------------------------------------------- Alquiler (EMAL, Gobierno Vasco)
+AREAS = {'01': 'Álava Central', '02': 'Encartaciones', '03': 'Goierri', '04': 'Bilbao Metropolitano',
+         '05': 'Donostialdea-Bajo Bidasoa', '06': 'Durangaldea', '07': 'Bajo Deba', '08': 'Busturialdea-Artibai',
+         '09': 'Arratia', '10': 'Rioja Alavesa', '11': 'Ayala', '12': 'Alto Deba', '13': 'Mungialdea',
+         '14': 'Tolosaldea', '15': 'Urola Kosta'}
+ENTORNO = {'20009': 'Andoain', '20903': 'Astigarraga', '20067': 'Errenteria', '20040': 'Hernani', '20036': 'Hondarribia',
+           '20045': 'Irun', '20902': 'Lasarte-Oria', '20053': 'Lezo', '20063': 'Oiartzun', '20064': 'Pasaia',
+           '20072': 'Urnieta', '20073': 'Usurbil', '20069': 'Donostia / San Sebastián'}
+GIP_NOMBRES = {1: 'Aiete', 2: 'Altza', 3: 'Amara Berri', 4: 'Antiguo', 5: 'Añorga', 6: 'Ategorrieta-Ulia',
+               7: 'Erdialdea / Centro', 8: 'Egia', 9: 'Gros', 10: 'Ibaeta', 12: 'Intxaurrondo', 13: 'Loiola',
+               14: 'Martutene', 15: 'Mirakruz-Bidebieta', 16: 'Miramon-Zorroaga'}
+
+
+class Hoja:
+    """Una tabla de la EMAL: filas con etiquetas a la izquierda y una columna por año, trimestre o fecha."""
+
+    def __init__(self, c, archivo, nombre):
+        import openpyxl
+        if not hasattr(c, '_xlsx'):
+            c._xlsx = {}
+        if archivo not in c._xlsx:
+            c._xlsx[archivo] = openpyxl.load_workbook(c.ruta(archivo), read_only=True, data_only=True)
+        self.filas = [list(r) for r in c._xlsx[archivo][nombre].iter_rows(values_only=True)]
+        cab = next(i for i, r in enumerate(self.filas) if any(str(x or '').strip().isdigit() and len(str(x).strip()) == 4 for x in r))
+        self.cols, anyo = {}, None
+        sub = self.filas[cab + 1] if cab + 1 < len(self.filas) else []
+        vig = None
+        for j, x in enumerate(self.filas[cab]):
+            s = str(x or '').strip()
+            if len(s) == 4 and s.isdigit():
+                anyo = int(s)
+            elif 'vigentes' in s.lower():
+                vig, anyo = j, None
+            q = str((sub[j] if j < len(sub) else None) or '').strip()
+            if vig is not None and j >= vig and re.fullmatch(r'\d\d/\d\d/\d{4}', q):
+                self.cols[j] = ('vigente', q[6:] + '-' + q[3:5] + '-' + q[:2])
+            elif anyo and q in ('I', 'II', 'III', 'IV'):
+                self.cols[j] = ('trimestre', f"{anyo}-T{['I', 'II', 'III', 'IV'].index(q) + 1}")
+            elif anyo and len(s) == 4:
+                self.cols[j] = ('año', anyo)
+        if not self.cols:
+            raise ValueError(f'{archivo} {nombre}: no se encuentran las columnas de años')
+
+    def fila(self, prueba):
+        for r in self.filas:
+            if prueba([str(x).strip() if x is not None else '' for x in r]):
+                return r
+        return None
+
+    def valores(self, r, tipo):
+        out = {}
+        for j, (k, clave) in self.cols.items():
+            v = r[j] if j < len(r) else None
+            if k == tipo and isinstance(v, (int, float)):
+                out[clave] = v
+        return out
+
+    def vigente(self, r):
+        """Último 31 de diciembre de los contratos en curso: (año, valor)."""
+        v = {k: x for k, x in self.valores(r, 'vigente').items() if k.endswith('-12-31')}
+        if not v:
+            return None, None
+        k = max(v)
+        return int(k[:4]), v[k]
+
+
+def _emal_ok(nombre, v, lo, hi):
+    if v is None or not lo <= v <= hi:
+        raise ValueError(f'{nombre}: valor fuera de lo razonable ({v})')
+    return v
+
+
+def _ciudad(f):
+    return f(lambda r: r[0].startswith('Donostia'))
+
+
+def alquiler_dss(c):
+    """Alquiler en Donostia y su entorno, desde las tablas en Excel de la EMAL."""
+    D = {}
+    T81, T82, T83 = (Hoja(c, 'emal_barrios.xlsx', h) for h in ('T8.1', 'T8.2', 'T8.3'))
+    T72, T73 = Hoja(c, 'emal_barrios.xlsx', 'T7.2'), Hoja(c, 'emal_barrios.xlsx', 'T7.3')
+    an_r, an_m = T82.valores(_ciudad(T82.fila), 'año'), T83.valores(_ciudad(T83.fila), 'año')
+    tr_r, tr_m = T72.valores(_ciudad(T72.fila), 'trimestre'), T73.valores(_ciudad(T73.fila), 'trimestre')
+    _emal_ok('Donostia, renta', an_r.get(max(an_r)), 400, 3000)
+    ciudad = [{'period': str(y), 'date': f'{y}-07-01', 'kind': 'año', 'new_rent_eur_month': round(an_r[y], 1),
+               'new_rent_eur_m2': round(an_m[y], 1) if y in an_m else None} for y in sorted(an_r) if y < 2024]
+    mes = {1: '02', 2: '05', 3: '08', 4: '11'}
+    ciudad += [{'period': k, 'date': f'{k[:4]}-{mes[int(k[-1])]}-15', 'kind': 'trimestre', 'new_rent_eur_month': round(tr_r[k], 1),
+                'new_rent_eur_m2': round(tr_m[k], 1) if k in tr_m else None} for k in sorted(tr_r) if int(k[:4]) >= 2024]
+    D['dss_alquiler_ciudad'] = ciudad
+    D['dss_contratos_nuevos'] = [{'year': y, 'contratos_nuevos': int(v)} for y, v in sorted(T81.valores(_ciudad(T81.fila), 'año').items())]
+
+    previo = c.previo['donostia']['datasets']
+    nombres = {r['code']: r['barrio'] for r in previo.get('dss_alquiler_barrio', []) + previo.get('dss_alquiler_nuevos_barrio', [])}
+    barrios = [r for r in T82.filas if r[1] and str(r[1]).strip().isdigit() and len(str(r[1]).strip()) == 3]
+    if len(barrios) < 15:
+        raise ValueError('EMAL: faltan barrios de Donostia')
+    nuevos, vigentes, anyo = [], {}, None
+    for r in barrios:
+        cod = int(r[1])
+        nombre = nombres.get(cod, str(r[2]).strip())
+        nuevos += [{'year': y, 'code': cod, 'barrio': nombre, 'new_rent_eur_month': round(v, 1)} for y, v in sorted(T82.valores(r, 'año').items())]
+        y, renta = T82.vigente(r)
+        r81 = T81.fila(lambda x: x[1] == str(r[1]).strip())
+        r83 = T83.fila(lambda x: x[1] == str(r[1]).strip())
+        _, n = T81.vigente(r81)
+        _, m2 = T83.vigente(r83)
+        if renta is not None:
+            anyo = y
+            vigentes[cod] = {'year': y, 'code': cod, 'barrio': nombre, 'rent_eur_month': round(renta, 1),
+                             'rent_eur_m2': round(m2, 2) if m2 is not None else None, 'contracts': int(n) if n is not None else None}
+    D['dss_alquiler_nuevos_barrio'] = nuevos
+    antes = [r for r in previo.get('dss_alquiler_barrio', []) if r['year'] != anyo]
+    D['dss_alquiler_barrio'] = sorted(antes + list(vigentes.values()), key=lambda r: (r['code'], r['year']))
+
+    T22 = Hoja(c, 'emal_barrios.xlsx', 'T2.2')
+    ent = []
+    for cod, nombre in ENTORNO.items():
+        r = T22.fila(lambda x, cod=cod: x[0] == cod)
+        if r is None:
+            raise ValueError(f'EMAL: falta el municipio {nombre}')
+        ent += [{'municipio': nombre, 'year': y, 'new_rent_eur_month': round(v, 1)} for y, v in sorted(T22.valores(r, 'año').items())]
+    D['dss_alquiler_entorno'] = sorted(ent, key=lambda r: (r['municipio'], r['year']))
+    return D
+
+
+def alquiler_heh(c):
+    """Alquiler en las capitales y las áreas funcionales de la CAV, y por barrio de Donostia (EMAL)."""
+    D = {}
+    T22 = Hoja(c, 'emal_barrios.xlsx', 'T2.2')
+    cap = {k: T22.valores(T22.fila(lambda x, cod=cod: x[0] == cod), 'año') for k, cod in (('bilbao', '48020'), ('vitoria', '01059'), ('donostia', '20069'))}
+    D['heh_alquiler_capitales'] = [{'year': y, **{k: round(cap[k][y], 1) if y in cap[k] else None for k in ('bilbao', 'vitoria', 'donostia')}}
+                                   for y in sorted(cap['donostia'])]
+    T42 = Hoja(c, 'emal.xlsx', 'T4.2')
+    com = []
+    for cod, nombre in AREAS.items():
+        y, v = T42.vigente(T42.fila(lambda x, cod=cod: x[1] == cod))
+        if v is not None:
+            com.append({'comarca': nombre, 'renta_eur_mes': round(v, 1), 'year': y})
+    y, v = T42.vigente(T42.fila(lambda x: x[0] == 'Euskadi'))
+    _emal_ok('Euskadi, renta', v, 300, 2000)
+    com.append({'comarca': 'Euskadi (CAV)', 'renta_eur_mes': round(v, 1), 'year': y})
+    D['heh_alquiler_comarca'] = sorted(com, key=lambda r: -r['renta_eur_mes'])
+
+    # Resumen por barrio de Donostia (tabla de la pestaña Gipuzkoa del Excel de descargas)
+    T81, T82, T83 = (Hoja(c, 'emal_barrios.xlsx', h) for h in ('T8.1', 'T8.2', 'T8.3'))
+    gip = []
+    for cod, nombre in GIP_NOMBRES.items():
+        k = f'{cod:03d}'
+        r1, r2, r3 = (h.fila(lambda x, k=k: x[1] == k) for h in (T81, T82, T83))
+        nuevos = T82.valores(r2, 'año')
+        a, b = nuevos.get(2016), nuevos.get(2025)
+        gip.append({'neighbourhood': nombre, 'contracts': int(T81.vigente(r1)[1]), 'rent_eur_month': round(T82.vigente(r2)[1], 1),
+                    'rent_eur_m2': round(T83.vigente(r3)[1], 2), 'new_rent_2016': round(a, 1) if a else None,
+                    'new_rent_2025': round(b, 1) if b else None,
+                    'new_rent_change_2016_2025_pct': round((b / a - 1) * 100, 1) if a and b else None})
+    D['gip_alquiler_barrios'] = gip
+    return D
+
+
+# ---------------------------------------------------------------- Datos de Donostia que antes se copiaban a mano
+NOMBRE_BARRIO = {1: 'Aiete', 2: 'Altza', 3: 'Amara Berri', 4: 'Antiguo', 5: 'Añorga', 6: 'Ategorrieta-Ulia', 7: 'Centro',
+                 8: 'Egia', 9: 'Gros', 10: 'Ibaeta', 11: 'Igeldo', 12: 'Intxaurrondo', 13: 'Loiola', 14: 'Martutene',
+                 15: 'Mirakruz-Bidebieta', 16: 'Miramon-Zorroaga', 17: 'Zubieta', 18: 'Landerbaso', 19: 'Oarain'}
+BARRIO_ECVI = {'Aiete': 1, 'Altza': 2, 'Amara Berri': 3, 'Antiguo': 4, 'Añorga': 5, 'Ategorrieta-Ulia': 6, 'Centro': 7,
+               'Egia': 8, 'Gros': 9, 'Ibaeta': 10, 'Igeldo': 11, 'Intxaurrondo': 12, 'Loiola': 13, 'Martutene': 14,
+               'Miracruz-Bidebieta': 15, 'Mirakruz-Bidebieta': 15, 'Miramon-Zorroaga': 16, 'Zubieta': 17,
+               'Landarbaso': 18, 'Landerbaso': 18}
+TRIM = {'I': 1, 'II': 2, 'III': 3, 'IV': 4}
+
+
+def _csv(c, nombre):
+    with open(c.ruta(nombre), encoding='utf-8-sig') as f:
+        return list(csv.DictReader(f))
+
+
+def _filas_xlsx(c, archivo, hoja=None):
+    import openpyxl
+    wb = openpyxl.load_workbook(c.ruta(archivo), read_only=True, data_only=True)
+    ws = wb[hoja] if hoja else wb.worksheets[0]
+    return [list(r) for r in ws.iter_rows(values_only=True)]
+
+
+def _trimestres(filas):
+    """Tablas de la ECVI: una fila con el año y debajo una fila por trimestre (IV, III, II, I)."""
+    anyo = None
+    for r in filas:
+        x = r[0]
+        if isinstance(x, (int, float)) and 1990 < x < 2100:
+            anyo = int(x)
+        elif anyo and str(x or '').strip() in TRIM:
+            yield anyo, TRIM[str(x).strip()], r
+
+
+def _n(v):
+    return v if isinstance(v, (int, float)) else None
+
+
+def compraventas(c):
+    """Precio por m² de la vivienda libre vendida en Donostia y sus barrios (cifras interanuales de la ECVI)."""
+    D = {}
+    T2 = _filas_xlsx(c, 'ecvi_interanual.xlsx', 'T2')
+    cab = next(r for r in T2 if any(str(x or '').startswith('Donostia') for x in r))
+    j = next(i for i, x in enumerate(cab) if str(x or '').startswith('Donostia'))  # columnas: viviendas, precio medio, precio m²
+    ciudad = []
+    for y, q, r in _trimestres(T2):
+        m2, n = _n(r[j + 2]), _n(r[j])
+        if m2 is not None:
+            ciudad.append({'period': f'{q}T {y}', 't': y + (q - 1) / 4, 'price_eur_m2': round(m2), 'ventas': int(n) if n is not None else None,
+                           'precio_medio': round(r[j + 1]) if _n(r[j + 1]) is not None else None})
+    ciudad.sort(key=lambda r: r['t'])
+    _emal_ok('Donostia, precio de venta', ciudad[-1]['price_eur_m2'], 2000, 15000)
+    D['dss_compraventa_ciudad'] = ciudad
+
+    # Barrios: los finales de los tres últimos años, solo con al menos 30 ventas en los 12 meses
+    precio, ventas = _filas_xlsx(c, 'ecvi_interanual.xlsx', 'T5.3'), _filas_xlsx(c, 'ecvi_interanual.xlsx', 'T5.1')
+
+    def tabla(filas):
+        cab = next(r for r in filas if 'Aiete' in [str(x or '').strip() for x in r])
+        cols = {i: BARRIO_ECVI[str(x).strip()] for i, x in enumerate(cab) if str(x or '').strip() in BARRIO_ECVI}
+        return {(y, q): {cod: _n(r[i]) for i, cod in cols.items()} for y, q, r in _trimestres(filas)}
+    P, N = tabla(precio), tabla(ventas)
+    if len(set(c for v in P.values() for c in v)) < 15:
+        raise ValueError('ECVI: faltan barrios de Donostia')
+    ultimo = max(y for (y, q) in P if q == 4)
+    barrios = []
+    for y in range(ultimo - 2, ultimo + 1):
+        for cod, v in sorted(P.get((y, 4), {}).items()):
+            if v is not None and (N.get((y, 4), {}).get(cod) or 0) >= 30:
+                barrios.append({'t': y + 0.75, 'period': f'4T {y}', 'code': cod, 'barrio': NOMBRE_BARRIO[cod], 'price_eur_m2': round(v),
+                                'ventas': int(N[(y, 4)][cod])})
+    D['dss_compraventa_barrio'] = barrios
+    return D
+
+
+def donostia_abiertos(c):
+    """Renta, padrón, desahucios, VPO e Inside Airbnb (antes se copiaban a mano)."""
+    D = {}
+    D['dss_renta'] = [{'year': int(r['Anyo']), 'renta_persona': int(r['RentaPer_Total']), 'renta_18_39': int(r['RentaPer_18_39']),
+                       'renta_40_64': int(r['RentaPer_40_64']), 'renta_familia': int(r['RentaFam_Total']),
+                       'renta_espanola': int(r['RentaPer_Espanyola']), 'renta_extranjera': int(r['RentaPer_Extranjera'])}
+                      for r in _csv(c, 'renta_ciudad.csv')]
+    D['dss_renta_barrio'] = [{'year': int(r['Anyo']), 'code': int(r['CodBarrio']), 'barrio': NOMBRE_BARRIO.get(int(r['CodBarrio']), r['DesBarrio'].title()),
+                              'renta_persona': int(r['RentaPer_Total']) if r['RentaPer_Total'] else None,
+                              'renta_18_39': int(r['RentaPer_18_39']) if r['RentaPer_18_39'] else None} for r in _csv(c, 'renta_barrio.csv')]
+
+    acc = defaultdict(lambda: defaultdict(int))
+    for r in _csv(c, 'padron_barrio.csv'):
+        if not r['AuzoKodea'] or not r['AdinTartea'][0].isdigit():
+            continue
+        lo = int(r['AdinTartea'].split('-')[0].strip())
+        k = 'p0_19' if lo < 20 else 'p20_39' if lo < 40 else 'p40_64' if lo < 65 else 'p65'
+        n = int(r['PertsonenKop'])
+        acc[(int(r['Urtea']), int(r['AuzoKodea']))][k] += n
+        acc[(int(r['Urtea']), 0)][k] += n
+    padron = []
+    for (y, cod), v in sorted(acc.items()):
+        tot = sum(v.values())
+        padron.append({'year': y, 'code': cod, 'barrio': 'Donostia' if cod == 0 else NOMBRE_BARRIO.get(cod, str(cod)), 'total': tot, **v,
+                       'pct_20_39': round(v['p20_39'] / tot * 100, 1), 'pct_65': round(v['p65'] / tot * 100, 1)})
+    D['dss_padron_barrio'] = padron
+
+    for vals in _filas_xlsx(c, 'cgpj_pj.xlsx'):
+        vals = [v for v in vals if v is not None]
+        if vals and str(vals[0]).strip() == 'DONOSTIA-SAN SEBASTIAN':
+            nums = [int(x) for x in vals[1:]]
+            D['dss_desahucios'] = [{'year': 2013 + i, 'total': nums[4 * i], 'ejecucion_hipotecaria': nums[4 * i + 1],
+                                    'impago_alquiler': nums[4 * i + 2], 'otros': nums[4 * i + 3]} for i in range(len(nums) // 4)]
+    if 'dss_desahucios' not in D:
+        raise ValueError('CGPJ: no está el partido judicial de Donostia')
+
+    with open(c.ruta('udalmap73.csv'), encoding='latin-1') as f:
+        for line in f:
+            parts = line.strip().split(';')
+            if parts[0] == 'Entidad':
+                years = [int(x) for x in parts[2:] if x]
+            if parts[0] == '20069':
+                vals = [float(x.replace(',', '.')) if x else None for x in parts[2:2 + len(years)]]
+                D['dss_vpo_udalmap'] = sorted([{'year': y, 'vpo_5y_per_1000': v} for y, v in zip(years, vals) if v is not None], key=lambda r: r['year'])
+
+    import gzip
+    rows, fecha = [], ''
+    with gzip.open(c.ruta('airbnb_listings.csv.gz'), 'rt', encoding='utf-8') as fh:
+        for r in csv.DictReader(fh):
+            if 'Donostia' not in r['neighbourhood_cleansed'] and 'San Sebasti' not in r['neighbourhood_cleansed']:
+                continue
+            fecha = max(fecha, r.get('last_scraped') or '')
+            try:
+                price = float(r['price'].replace('$', '').replace(',', '')) if r['price'] else None
+            except ValueError:
+                price = None
+            bed = float(r['bedrooms']) if r['bedrooms'] else None
+            rows.append({'id': r['id'], 'lon': round(float(r['longitude']), 5), 'lat': round(float(r['latitude']), 5),
+                         'room_type': r['room_type'], 'bedrooms': bed, 'accommodates': int(r['accommodates'] or 0),
+                         'price_night': price, 'price_per_bedroom': round(price / bed, 1) if price and bed else None,
+                         'first_review_year': int(r['first_review'][:4]) if r['first_review'] else None,
+                         'est_occupancy_days': int(r['estimated_occupancy_l365d'] or 0),
+                         'host_listings': int(r['calculated_host_listings_count'] or 1),
+                         'licensed': bool(r['license'].strip()) if r.get('license') else False,
+                         'minimum_nights': int(r['minimum_nights'] or 1)})
+    if len(rows) < 300:
+        raise ValueError('Inside Airbnb: muy pocos anuncios de Donostia')
+    D['dss_airbnb'] = rows
+    serie = [r for r in c.previo['donostia']['datasets'].get('dss_airbnb_serie', []) if r['fecha'] != fecha[:7]]
+    D['dss_airbnb_serie'] = sorted(serie + [{'fecha': fecha[:7], 'anuncios': len(rows), 'fuente': 'Inside Airbnb'}], key=lambda r: r['fecha'])
+    return D
+
+
+# ---------------------------------------------------------------- Pisos turísticos del registro vasco, situados en el callejero
+_TIPOS_CALLE = (r'\b(kalea|kale|etorbidea|etorb|pasealekua|pasealeku|plaza|enparantza|bidea|bide|camino|calle|c|avenida|avda|av|paseo|pso|'
+                r'plazuela|zeharkalea|travesia|errepidea|carretera|ctra|aldapa|cuesta|ibilbidea|kalezuloa|parque|parkea|auzoa|barrio|baserria|'
+                r'kaia|muelle|de|del|la|el|los|las|eta|y|kalexka|plazatxoa|hiribidea|hiribide|k|pz|ps|cm|gr|tr|bo|zh|pl|ib|et|bd|al|ka|ur|kl)\b')
+_ALIAS_CALLE = {'agosto': 'abuztuaren'}  # «31 de Agosto» = Abuztuaren 31 kalea
+
+
+def _clave_calle(s):
+    import unicodedata
+    s = unicodedata.normalize('NFD', s.lower())
+    s = re.sub(r'[^a-z0-9 ]', ' ', ''.join(ch for ch in s if unicodedata.category(ch) != 'Mn'))
+    s = re.sub(r'\b[a-z]\b', ' ', re.sub(_TIPOS_CALLE, ' ', s))
+    return ' '.join(sorted(w for w in s.split() if len(w) > 2 and not w.isdigit()))
+
+
+def pisos_turisticos(c):
+    """Registro vasco de pisos y habitaciones turísticas de Donostia, con su portal en el callejero municipal.
+
+    Los pisos que ya estaban en la web conservan su posición; solo se sitúan los nuevos.
+    Los que no se encuentran en el callejero quedan fuera del mapa (se cuentan en «sin_situar»)."""
+    import difflib
+    portal, nombres = {}, {}
+    for r in _csv(c, 'helbideak.csv'):
+        try:
+            lon, lat = float(r['Lon']), float(r['Lat'])
+        except ValueError:
+            continue
+        k = (r['Kale_Kodea'], r['Atari_ZK'].lstrip('0') or '0')
+        if k not in portal or not r['AtariBis']:
+            portal[k] = (lon, lat, int(r['Auzo_Kodea']) if r['Auzo_Kodea'].isdigit() else None)
+        for col in ('Kale_IzenLuzea_es', 'Kale_IzenLuzea_eu', 'Kale_IzenMotza'):
+            for parte in [r[col]] + r[col].split('/'):
+                nombres.setdefault(_clave_calle(parte.replace(',', ' ')), r['Kale_Kodea'])
+    if len(portal) < 10000:
+        raise ValueError('callejero municipal incompleto')
+    cache = {}
+
+    def situar(direccion):
+        d = re.sub(r'\(Donostia.*?\)', '', direccion)
+        d = d.split('/')[-1] if re.match(r'^\w+/\w+ ', d) else d
+        m = re.match(r'\s*([^,]+?),?\s+(?:n[ºo°]\s*)?(\d+)', d) or re.match(r'\s*([^,]+),\s*(\d+)', d)
+        if not m:
+            return None
+        k = _clave_calle(m.group(1))
+        k = _ALIAS_CALLE.get(k, k)
+        if k not in cache:
+            parecida = difflib.get_close_matches(k, list(nombres), n=1, cutoff=0.8)
+            cache[k] = nombres.get(k) or (nombres[parecida[0]] if parecida else None)
+        return portal.get((cache[k], m.group(2).lstrip('0') or '0')) if cache[k] else None
+
+    antes = {r['id']: r for r in c.previo['donostia']['datasets'].get('dss_vut_registro', [])}
+    filas, sin = [], 0
+    for archivo in ('oe_vut_viviendas.json', 'oe_vut_habitaciones.json'):
+        for x in c.json(archivo):
+            if 'Donostia' not in x.get('Municipio', ''):
+                continue
+            if x['Nregistro'] in antes:
+                filas.append(antes[x['Nregistro']])
+                continue
+            g = situar(x['Direccion'])
+            if not g:
+                sin += 1
+                continue
+            lon, lat, cod = g
+            d = datetime.datetime.strptime(x['FechainscripcionREATE'], '%d/%m/%Y')
+            m2 = x.get('Superficietotalviviendasm2')
+            filas.append({'id': x['Nregistro'], 'type': 'Vivienda' if x['Tipoalojamiento'].startswith('Vivienda') else 'Habitación',
+                          'year': d.year, 'code': cod, 'barrio': NOMBRE_BARRIO.get(cod), 'lon': round(lon, 5), 'lat': round(lat, 5),
+                          'm2': float(m2) if m2 else None, 'capacity': int(x['Capacidad']) if x.get('Capacidad') else None})
+    if sin > 0.1 * (len(filas) + sin):
+        raise ValueError(f'{sin} pisos sin situar en el callejero: hay que revisar las direcciones')
+    print(f'   pisos turísticos: {len(filas)} en el mapa, {sin} sin situar en el callejero')
+
+    # Cruce con el censo municipal de licencias: ¿hay una licencia en el mismo portal?
+    def portal_de(calle, num):
+        k = _clave_calle(calle)
+        k = _ALIAS_CALLE.get(k, k)
+        if k not in cache:
+            parecida = difflib.get_close_matches(k, list(nombres), n=1, cutoff=0.8)
+            cache[k] = nombres.get(k) or (nombres[parecida[0]] if parecida else None)
+        return (cache[k] or 'x:' + k, num.lstrip('0') or '0')
+
+    def dir_reate(d):
+        d = re.sub(r'\(Donostia.*?\)', '', d)
+        d = d.split('/')[-1] if re.match(r'^\w+/\w+ ', d) else d
+        m = re.match(r'\s*([^,]+),\s*(\d+)', d)
+        return portal_de(m.group(1), m.group(2)) if m else None
+    licencias, calles_censo = defaultdict(int), set()
+    for r in _csv(c, 'dss_censo_vt.csv'):
+        m = re.match(r'\s*(.+?)\s+(\d+)\b', r['helbidea'])
+        if m:
+            k = portal_de(m.group(1), m.group(2))
+            licencias[k] += 1
+            calles_censo.add(k[0])
+    por_portal = defaultdict(list)
+    for archivo in ('oe_vut_viviendas.json', 'oe_vut_habitaciones.json'):
+        for x in c.json(archivo):
+            if 'Donostia' in x.get('Municipio', ''):
+                por_portal[dir_reate(x['Direccion'])].append(x)
+    res = []
+    for k, lista in por_portal.items():
+        lista.sort(key=lambda x: x['FechainscripcionREATE'][-4:] + x['FechainscripcionREATE'][3:5])
+        n = licencias.get(k, 0) if k else 0
+        for i, x in enumerate(lista):  # los más antiguos se emparejan primero
+            res.append((int(x['FechainscripcionREATE'][-4:]), i < n, bool(k) and k[0] in calles_censo))
+    total, con = len(res), sum(r[1] for r in res)
+    hoy = datetime.date.today()
+    MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+    valores = {'cruce_reate': total, 'cruce_con_licencia': con, 'cruce_sin_licencia': total - con,
+               'cruce_sin_licencia_pct': round((total - con) / total * 100, 1),
+               'cruce_calle_dudosa': sum(1 for r in res if not r[1] and not r[2]),
+               'cruce_sin_2024_2025': sum(1 for r in res if r[0] in (2024, 2025) and not r[1]),
+               'cruce_altas_2024_2025': sum(1 for r in res if r[0] in (2024, 2025))}
+    ref = [dict(r) for r in c.previo['donostia']['datasets'].get('dss_referencia', [])]
+    for r in ref:
+        if r['id'] in valores:
+            r['value'] = valores[r['id']]
+            r['source'] = re.sub(r', \w+ de \d{4}$', f', {MESES[hoy.month - 1]} de {hoy.year}', r['source'])
+    return {'dss_vut_registro': filas, 'dss_referencia': ref}
+
+
+PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo), ('hego', hego), ('alquiler_dss', alquiler_dss), ('alquiler_heh', alquiler_heh), ('compraventas', compraventas), ('donostia_abiertos', donostia_abiertos), ('pisos_turisticos', pisos_turisticos)]

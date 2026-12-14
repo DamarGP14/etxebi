@@ -19,13 +19,29 @@ Pestaña **Actions** → **Actualizar datos** → **Run workflow**. Tarda unos 5
 
 ## Qué se actualiza solo y qué no
 - **Solo:** tablas del INE, Eurostat y la OCDE (tienen API pública), y las de alojamiento turístico de Donostia (Open Data Euskadi y el censo municipal de viviendas turísticas; el portal del Ayuntamiento a veces responde «429, demasiadas peticiones»: el script espera y reintenta, y si falla conserva la tabla anterior).
-- **A mano:** datos del Gobierno Vasco (EMAL, REATE), Ayuntamiento, Inside Airbnb y
-  las cifras sacadas de informes y noticias. `catalogo.json` marca cada tabla.
+- **Solo, desde Excel:** los alquileres del Gobierno Vasco (EMAL): Donostia y sus barrios, los municipios
+  de alrededor, las capitales y las áreas funcionales. El nombre del archivo cambia cada año, así que se busca
+  en la página de las tablas. Cuando sale un año nuevo, la tabla de contratos en curso por barrio añade ese año
+  y conserva los anteriores.
+- **A mano:** compraventas por barrio, encuesta de viviendas vacías, desahucios, Udalmap, renta y padrón por
+  barrio, Inside Airbnb, el registro de pisos turísticos situado en el callejero y las cifras sacadas de informes.
+  `catalogo.json` marca cada tabla.
+
+## Avisos de datos manuales nuevos
+`vigilar.py` mira cada mes (en el mismo proceso de GitHub) si ha salido una edición nueva de las fuentes
+de `vigilancia.json`. Si la hay, abre un aviso (issue) en GitHub, que llega por correo, con la fuente, las
+tablas afectadas y qué hay que hacer. Con ese aviso se le pide a Claude «actualiza con…»; después se pone la
+edición nueva en `"edicion_en_la_web"` y se cierra el aviso. `datos/vigilancia.json` guarda lo último que vio,
+para no avisar dos veces. Los informes puntuales (memoria de zona tensionada, respuesta parlamentaria…) no se
+vigilan: están en `vigilancia.json`, en «sin_aviso», con el motivo.
+
+    python actualizar/vigilar.py            # solo dice lo que ve, sin abrir avisos
 
 Antes de guardar, el script comprueba cada tabla (no puede perder filas ni columnas);
 si algo falla, deja la tabla anterior y lo apunta en `datos/estado.json`.
 
 ## Archivos
+- `vigilar.py`, `vigilancia.json` avisos de informes nuevos para los datos manuales
 - `descargar.py` fuentes y direcciones de las API · `transformar.py` paso a tablas de la web
 - `catalogo.json` título, descripción, fuente y columnas de cada tabla
 - `exportar.py` Excel, CSV y `datos/estado.js`
