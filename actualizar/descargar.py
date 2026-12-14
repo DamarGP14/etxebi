@@ -96,7 +96,7 @@ def bajar(url, intentos=5):
         except Exception as e:  # noqa: BLE001 - se reintenta cualquier fallo de red
             ultimo = e
             # «429 Too Many Requests» (el portal del Ayuntamiento): esperar más antes de reintentar
-            time.sleep(45 if getattr(e, 'code', None) == 429 else 5 * (i + 1))
+            time.sleep(60 * (i + 1) if getattr(e, 'code', None) == 429 else 5 * (i + 1))
     raise ultimo
 
 
@@ -125,22 +125,22 @@ def airbnb():
 def ckan(conjunto, archivo):
     """Dirección de un CSV del portal de datos abiertos del Ayuntamiento de Donostia."""
     r = json.loads(bajar(CKAN.format(id=conjunto)))['result']
-    time.sleep(10)  # el portal limita las peticiones seguidas
+    time.sleep(20)  # el portal limita las peticiones seguidas
     for x in r['resources']:
         if (x.get('url') or '').endswith('/' + archivo):
             return x['url']
     raise ValueError(f'el conjunto {conjunto} ya no tiene {archivo}')
 
 
-def descargar(carpeta, solo=None):
+def descargar(carpeta, solo=None, solo_reintento=False):
     os.makedirs(carpeta, exist_ok=True)
     resultado = {}
     for nombre, (url, desc) in FUENTES.items():
         if solo and nombre not in solo:
             continue
         try:
-            if 'donostia' in nombre or nombre in ('renta_ciudad.csv', 'renta_barrio.csv', 'padron_barrio.csv', 'helbideak.csv'):
-                time.sleep(10)  # el portal del Ayuntamiento limita las peticiones seguidas
+            if 'donostia' in nombre or nombre in ('dss_censo_vt.csv', 'renta_ciudad.csv', 'renta_barrio.csv', 'padron_barrio.csv', 'helbideak.csv'):
+                time.sleep(30)  # el portal del Ayuntamiento limita las peticiones seguidas
             direccion = url() if callable(url) else url
             b = bajar(direccion)
             if nombre.endswith('.json'):
@@ -152,6 +152,11 @@ def descargar(carpeta, solo=None):
         except Exception as e:  # noqa: BLE001
             resultado[nombre] = {'ok': False, 'descripcion': desc, 'error': str(e)[:300]}
             print(f'  ✗ {desc}: {e}')
+    # Segundo intento, con calma, para lo que el portal del Ayuntamiento rechazó por exceso de peticiones
+    otra = [n for n, v in resultado.items() if not v['ok'] and '429' in v.get('error', '')]
+    if otra and not solo_reintento:
+        time.sleep(180)
+        resultado.update(descargar(carpeta, solo=otra, solo_reintento=True))
     return resultado
 
 

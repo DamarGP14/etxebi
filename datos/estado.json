@@ -419,8 +419,8 @@
       "frecuencia": "Anual (CSV del portal de datos abiertos)",
       "filas": 494,
       "ultimo_periodo": "2025",
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_desahucios": {
       "titulo": "Desahucios en el partido judicial de Donostia",
@@ -431,8 +431,8 @@
       "frecuencia": "Anual (Excel de lanzamientos por partido judicial)",
       "filas": 13,
       "ultimo_periodo": "2025",
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_vpo_udalmap": {
       "titulo": "Vivienda protegida terminada en Donostia",
@@ -443,8 +443,8 @@
       "frecuencia": "Anual (CSV de Udalmap)",
       "filas": 21,
       "ultimo_periodo": "2024",
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_no_principales": {
       "titulo": "Viviendas sin nadie empadronado en Donostia",
@@ -503,8 +503,8 @@
       "frecuencia": "Trimestral (última copia de Inside Airbnb)",
       "filas": 1626,
       "ultimo_periodo": "2026-09",
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_cambios_uso": {
       "titulo": "Edificios y suelo público que han cambiado de uso",
@@ -534,7 +534,7 @@
       "titulo": "Hoteles de Donostia",
       "grupo": "hoteles",
       "fuente": "Gobierno Vasco, Open Data Euskadi, «Hoteles de Euskadi»; año de apertura: ficha de turismo.euskadi.eus, prensa o estimación",
-      "url": "https://opendata.euskadi.eus/catalogo/-/alojamientos-turisticos-de-euskadi/",
+      "url": "https://opendata.euskadi.eus/catalogo/-/hoteles-de-euskadi/",
       "actualizacion": "manual",
       "frecuencia": "Continua",
       "filas": 178,
@@ -635,8 +635,8 @@
       "frecuencia": "Trimestral: cada copia nueva de Inside Airbnb añade un punto; 2019-2022, de Haritik Hirira",
       "filas": 6,
       "ultimo_periodo": null,
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_plazas_turisticas": {
       "titulo": "Plazas turísticas de Donostia por tipo de alojamiento",
@@ -809,8 +809,7 @@
   },
   "ultima_comprobacion": "2026-12-14",
   "errores": [
-    "donostia_abiertos: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/etxebizitza-9ims6sup/renta_ciudad.csv'",
-    "descarga de Eustat, renta de Donostia (datos abiertos del Ayuntamiento): HTTP Error 429: Too Many Requests",
-    "descarga de Eustat, renta por barrio (datos abiertos del Ayuntamiento): HTTP Error 429: Too Many Requests"
+    "renta: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/etxebizitza-4edgj1pr/renta_ciudad.csv'",
+    "descarga de Eustat, renta de Donostia (datos abiertos del Ayuntamiento): HTTP Error 429: Too Many Requests"
   ]
 }

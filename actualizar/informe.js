@@ -34,6 +34,7 @@ window.__informe = function (cfg) {
   };
   function tr(s) {
     if (!EU) return s;
+    if (/^https?:\/\//.test(String(s))) return s;  // las direcciones web no se traducen
     const k = norm(s);
     if (!k || /^[\d\s.,%€+−\-–/()²·:k]*$/.test(k)) return num(k);
     if (DIC[k] != null) return DIC[k];

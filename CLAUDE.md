@@ -42,7 +42,7 @@ En este ordenador no hay venv: las librerías (playwright, pypdf, openpyxl) se c
 
 ## Datos que se añaden a mano
 
-Las tablas con `"actualizacion": "manual"` en `catalogo.json` salen de informes: la memoria municipal de zona tensionada (2025), la EUV 2023, Haritik Hirira y la respuesta parlamentaria sobre fianzas (2025). Los alquileres del Gobierno Vasco (EMAL) ya son automáticos, desde sus tablas en Excel. `actualizar/vigilar.py` abre un aviso (issue) en GitHub cuando sale una edición nueva de una fuente manual (lista en `actualizar/vigilancia.json`). Al atender un aviso: actualizar la tabla, poner la edición en `"edicion_en_la_web"` y decirle a Marian que cierre el aviso. Al añadir una tabla:
+Las tablas con `"actualizacion": "manual"` en `catalogo.json` salen de informes: la memoria municipal de zona tensionada (2025), la EUV 2023, Haritik Hirira y la respuesta parlamentaria sobre fianzas (2025). Son automáticos: alquileres (EMAL) y compraventas (ECVI) del Gobierno Vasco, renta y padrón por barrio, desahucios (CGPJ), Udalmap, Inside Airbnb y el registro de pisos turísticos situado con el callejero (más su cruce con las licencias). El portal del Ayuntamiento responde a menudo «429»: las descargas esperan y reintentan, y si fallan se conserva la tabla anterior. `actualizar/vigilar.py` abre un aviso (issue) en GitHub cuando sale una edición nueva de una fuente manual (lista en `actualizar/vigilancia.json`). Al atender un aviso: actualizar la tabla, poner la edición en `"edicion_en_la_web"` y decirle a Marian que cierre el aviso. Al añadir una tabla:
 
 1. Meterla en el `.json` y el `.js` del bundle con `guardar_bundle` de `actualizar.py`.
 2. Darla de alta en `catalogo.json`, con sus columnas.

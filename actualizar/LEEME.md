@@ -23,9 +23,13 @@ Pestaña **Actions** → **Actualizar datos** → **Run workflow**. Tarda unos 5
   de alrededor, las capitales y las áreas funcionales. El nombre del archivo cambia cada año, así que se busca
   en la página de las tablas. Cuando sale un año nuevo, la tabla de contratos en curso por barrio añade ese año
   y conserva los anteriores.
-- **A mano:** compraventas por barrio, encuesta de viviendas vacías, desahucios, Udalmap, renta y padrón por
-  barrio, Inside Airbnb, el registro de pisos turísticos situado en el callejero y las cifras sacadas de informes.
-  `catalogo.json` marca cada tabla.
+- **Solo, desde otros archivos abiertos:** compraventas de Donostia y sus barrios (Excel anual de la ECVI),
+  renta y padrón por barrio (CSV del portal del Ayuntamiento), desahucios (Excel del CGPJ por partido judicial),
+  VPO terminadas (CSV de Udalmap) e Inside Airbnb (última copia de Euskadi). Los pisos del registro vasco se
+  sitúan solos en el mapa con el callejero de portales del Ayuntamiento (los que ya estaban conservan su
+  posición), y el cruce con las licencias municipales se recalcula cada mes.
+- **A mano:** la encuesta de viviendas vacías (EUV, cada dos años, con aviso), los años de apertura de los
+  hoteles y las cifras sacadas de informes puntuales. `catalogo.json` marca cada tabla.
 
 ## Avisos de datos manuales nuevos
 `vigilar.py` mira cada mes (en el mismo proceso de GitHub) si ha salido una edición nueva de las fuentes

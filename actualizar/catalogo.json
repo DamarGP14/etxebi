@@ -698,7 +698,7 @@
       "titulo": "Hoteles de Donostia",
       "descripcion": "Cada fila es un hotel, hostal o pensión registrado: categoría, plazas, barrio, ubicación y año de apertura. Sin año: ya existía antes de 2016. Parte de los años de apertura son estimaciones.",
       "fuente": "Gobierno Vasco, Open Data Euskadi, «Hoteles de Euskadi»; año de apertura: ficha de turismo.euskadi.eus, prensa o estimación",
-      "url": "https://opendata.euskadi.eus/catalogo/-/alojamientos-turisticos-de-euskadi/",
+      "url": "https://opendata.euskadi.eus/catalogo/-/hoteles-de-euskadi/",
       "actualizacion": "manual",
       "frecuencia": "Continua"
     },

@@ -778,8 +778,8 @@ def compraventas(c):
     return D
 
 
-def donostia_abiertos(c):
-    """Renta, padrón, desahucios, VPO e Inside Airbnb (antes se copiaban a mano)."""
+def renta(c):
+    """Renta personal y familiar de Donostia y por barrio (Eustat, vía el portal del Ayuntamiento)."""
     D = {}
     D['dss_renta'] = [{'year': int(r['Anyo']), 'renta_persona': int(r['RentaPer_Total']), 'renta_18_39': int(r['RentaPer_18_39']),
                        'renta_40_64': int(r['RentaPer_40_64']), 'renta_familia': int(r['RentaFam_Total']),
@@ -788,7 +788,12 @@ def donostia_abiertos(c):
     D['dss_renta_barrio'] = [{'year': int(r['Anyo']), 'code': int(r['CodBarrio']), 'barrio': NOMBRE_BARRIO.get(int(r['CodBarrio']), r['DesBarrio'].title()),
                               'renta_persona': int(r['RentaPer_Total']) if r['RentaPer_Total'] else None,
                               'renta_18_39': int(r['RentaPer_18_39']) if r['RentaPer_18_39'] else None} for r in _csv(c, 'renta_barrio.csv')]
+    return D
 
+
+def donostia_abiertos(c):
+    """Padrón, desahucios, VPO e Inside Airbnb (antes se copiaban a mano)."""
+    D = {}
     acc = defaultdict(lambda: defaultdict(int))
     for r in _csv(c, 'padron_barrio.csv'):
         if not r['AuzoKodea'] or not r['AdinTartea'][0].isdigit():
@@ -972,4 +977,4 @@ def pisos_turisticos(c):
     return {'dss_vut_registro': filas, 'dss_referencia': ref}
 
 
-PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo), ('hego', hego), ('alquiler_dss', alquiler_dss), ('alquiler_heh', alquiler_heh), ('compraventas', compraventas), ('donostia_abiertos', donostia_abiertos), ('pisos_turisticos', pisos_turisticos)]
+PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo), ('hego', hego), ('alquiler_dss', alquiler_dss), ('alquiler_heh', alquiler_heh), ('compraventas', compraventas), ('renta', renta), ('donostia_abiertos', donostia_abiertos), ('pisos_turisticos', pisos_turisticos)]
