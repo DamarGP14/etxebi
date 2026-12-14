@@ -208,7 +208,7 @@
     "ine_house_prices": {
       "grupo": "estado",
       "titulo": "Precio de la vivienda en el Estado español por trimestre",
-      "descripcion": "Índice de Precios de Vivienda del INE (base: media de 2015 = 100 en origen; la web lo muestra tal cual). Vivienda nueva, de segunda mano y total, y variación anual.",
+      "descripcion": "Índice de Precios de Vivienda del INE (100 = media de 2025). Vivienda nueva, de segunda mano y total, y variación anual del índice general respecto al mismo trimestre del año anterior.",
       "fuente": "INE, Índice de Precios de Vivienda (tabla 80270)",
       "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80270",
       "actualizacion": "auto",
@@ -393,7 +393,7 @@
     "gip_precios_pv": {
       "grupo": "gipuzkoa",
       "titulo": "Precio de la vivienda en el País Vasco y en el Estado español por trimestre",
-      "descripcion": "Índice de Precios de Vivienda del INE para el País Vasco comparado con el del Estado español, y variación anual del País Vasco.",
+      "descripcion": "Índice de Precios de Vivienda del INE (100 = media de 2025) para el País Vasco comparado con el del Estado español, y variación anual del País Vasco.",
       "fuente": "INE, Índice de Precios de Vivienda (tabla 80270)",
       "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80270",
       "actualizacion": "auto",
@@ -822,7 +822,7 @@
     "heh_ipv": {
       "grupo": "gipuzkoa",
       "titulo": "Índice de precios de vivienda: Comunidad Autónoma Vasca, Nafarroa y Estado",
-      "descripcion": "Índice general (2015 = 100) y su variación anual.",
+      "descripcion": "Índice general (100 = media de 2025) y su variación anual respecto al mismo trimestre del año anterior.",
       "fuente": "INE, Índice de Precios de Vivienda",
       "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80270",
       "actualizacion": "auto",
