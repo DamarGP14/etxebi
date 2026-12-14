@@ -13,6 +13,7 @@ import time
 import urllib.request
 
 INE = 'https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/{t}?tip=A&nult=400'
+INE_META = 'https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/{t}?tip=AM&nult=1'
 INE_SERIE = 'https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/{s}?nult=600'
 EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{ds}?format=JSON&lang=EN&{f}'
 OCDE = ('https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/'
@@ -47,6 +48,9 @@ FUENTES = {
     'es_permits.json': (EUROSTAT.format(ds='sts_cobp_a', f='geo=ES&indic_bt=BPRM_DW&cpa2_1=CPA_F41001_X_410014&unit=THS'), 'Eurostat, licencias de obra'),
     # OCDE
     'oecd.csv': (OCDE, 'OCDE, indicadores de precios de la vivienda'),
+    # INE con metadatos (código de municipio): solo el último dato, para el ranking de Hego Euskal Herria
+    'vt_mun_n_m.json': (INE_META.format(t=39363), 'INE, viviendas turísticas por municipio (con códigos)'),
+    'vt_mun_pct_m.json': (INE_META.format(t=39366), 'INE, porcentaje de viviendas turísticas por municipio (con códigos)'),
     # Gobierno Vasco, Open Data Euskadi: alojamientos turísticos registrados
     'oe_hoteles.json': (OE.format(d='hoteles_de_euskadi', f='alojamientos'), 'Gobierno Vasco, hoteles, pensiones y apartamentos'),
     'oe_albergues.json': (OE.format(d='albergues_de_euskadi', f='alojamientos'), 'Gobierno Vasco, albergues'),

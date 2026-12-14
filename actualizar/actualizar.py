@@ -31,7 +31,7 @@ import descargar  # noqa: E402
 import transformar  # noqa: E402
 from comun import escribir_json, leer_json, ruta  # noqa: E402
 
-ARCHIVOS = {'estado': 'espana', 'gipuzkoa': 'espana', 'donostia': 'donostia', 'turismo': 'donostia'}
+ARCHIVOS = {'estado': 'espana', 'gipuzkoa': 'espana', 'donostia': 'donostia', 'turismo': 'donostia', 'hego': 'espana'}
 VARIABLE = {'espana': 'HS_DATA_ES', 'donostia': 'HS_DATA_DSS'}
 
 

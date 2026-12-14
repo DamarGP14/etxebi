@@ -450,6 +450,10 @@
     "n_hoteles": {
       "es": "Hoteles",
       "eu": "Hotelak"
+    },
+    "pdf_min": {
+      "es": "En este informe solo salen los que tienen # o más; el CSV y el Excel los tienen todos.",
+      "eu": "Txosten honetan # edo gehiago dituztenak bakarrik agertzen dira; CSV eta Excel fitxategietan denak daude."
     }
   },
   "como_usar": {

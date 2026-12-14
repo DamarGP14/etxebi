@@ -27,11 +27,17 @@ window.__informe = function (cfg) {
       .replace(/(\d)\.º trim\. (\d{4})/g, (_, q, y) => y + urtekoa(y) + ' ' + q + '. hiruhil.')
       .replace(/€\/año/g, '€/urte').replace(/€\/mes/g, '€/hilean').replace(/\/noche/g, '/gaua');
   }
+  let NOMBRES = null;
+  const nombresPropios = () => {
+    if (!NOMBRES) { const d = (window.HS_DATA_ES || {}).datasets || {}; NOMBRES = new Set((d.heh_vt_municipios || []).map((r) => r.municipio)); }
+    return NOMBRES;
+  };
   function tr(s) {
     if (!EU) return s;
     const k = norm(s);
     if (!k || /^[\d\s.,%€+−\-–/()²·:k]*$/.test(k)) return num(k);
     if (DIC[k] != null) return DIC[k];
+    if (nombresPropios().has(k)) return k;  // municipios: no se traducen
     // con las cifras sustituidas por «#»: sirve para frases cuyas cifras cambian con los datos
     const nums = [];
     const g = k.replace(/\{\d+\}|[+−-]?\d[\d.,]*\d|\d/g, (m) => { if (m[0] === '{') return m; nums.push(m); return '#'; });
@@ -131,7 +137,7 @@ window.__informe = function (cfg) {
     const orig = HS[k];
     HS[k] = function (el, a, b, c) { capt.set(el, {k, a, b, c}); return orig.apply(this, arguments); };
   });
-  const panelIds = ['espana', 'donostia', 'mapa'];
+  const panelIds = ['espana', 'hego', 'donostia', 'mapa'];
   document.querySelectorAll('.hs-panel').forEach((p) => { p.hidden = !panelIds.includes(p.id); });
   document.body.style.width = '860px';
   dash.draw();
@@ -142,7 +148,7 @@ window.__informe = function (cfg) {
     if (c.k === 'hbar') {
       const extra = o.tip ? o.tip(c.a[0]).map((x) => x[0]) : [];
       return tabla([t('concepto'), t('valor')].concat(extra.map(tr)),
-        c.a.map((d) => [tr(o.label(d)), num(o.fmt(o.value(d)))].concat(o.tip ? o.tip(d).map((x) => num(x[1])) : [])),
+        c.a.map((d) => [tr(o.label(d)), num(o.fmt(o.value(d)))].concat(o.tip ? o.tip(d).map((x) => (/^[A-Za-zÁÉÍÓÚáéíóúñ]/.test(x[1]) ? tr(x[1]) : num(x[1]))) : [])),
         {num: [false, true, true, true, true]});
     }
     if (c.k === 'vbar') {
@@ -212,7 +218,7 @@ window.__informe = function (cfg) {
   add(cab(1, t('cifras_clave'), 'cifras'));
   add(mk('p', 'in-intro', t('cifras_intro')));
   const tiles = [];
-  [['espana', T.etiquetas.estado[L]], ['donostia', 'Donostia']].forEach(([id, amb]) => {
+  [['espana', T.etiquetas.estado[L]], ['hego', 'Hego Euskal Herria'], ['donostia', 'Donostia']].forEach(([id, amb]) => {
     document.querySelectorAll('#' + id + ' .hs-tile').forEach((tile) => {
       const k = tile.querySelector('.hs-tile-k');
       const v = tile.querySelector('.hs-tile-v');
@@ -224,7 +230,7 @@ window.__informe = function (cfg) {
   add(tabla([t('ambito'), t('dato'), t('cifra'), t('detalle')], tiles, {cls: 'in-t-cifras', num: [false, false, true, false]}));
 
   // Pestañas Estado y Donostia
-  const titulos = {espana: T.etiquetas.estado[L], donostia: 'Donostia'};
+  const titulos = {espana: T.etiquetas.estado[L], hego: 'Hego Euskal Herria', donostia: 'Donostia'};
   function fuentesDe(el) {
     const ul = mk('ul', 'in-fuentes');
     const pre = norm(el.childNodes[0] && el.childNodes[0].nodeType === 3 ? el.childNodes[0].textContent : '');
@@ -303,7 +309,7 @@ window.__informe = function (cfg) {
       Array.from(node.children).forEach((x) => { if (x !== tag && x !== h2) bloque(x, dest); });
     }
   }
-  ['espana', 'donostia'].forEach((id) => {
+  ['espana', 'hego', 'donostia'].forEach((id) => {
     const sec = mk('section', 'in-parte');
     sec.append(cab(1, titulos[id], 'parte-' + id));
     Array.from(document.querySelector('#' + id + ' .hs-panel-in').children).forEach((n) => bloque(n, sec));
@@ -490,10 +496,10 @@ window.__informe = function (cfg) {
   Object.keys(CAT.conjuntos).forEach((id) => {
     if (CAT.no_tabular.includes(id) || !todos[id]) return;
     const info = CAT.conjuntos[id];
-    const filas = todos[id];
+    const filas = info.pdf_min ? todos[id].filter((r) => r[info.pdf_min.campo] >= info.pdf_min.min) : todos[id];
     const box = mk('div', 'in-anexo');
     box.append(cab(2, 'A' + (++na) + '. ' + tr(info.titulo), 'an-' + id));
-    box.append(mk('p', 'in-p', tr(info.descripcion)));
+    box.append(mk('p', 'in-p', tr(info.descripcion) + (info.pdf_min ? ' ' + t('pdf_min').replace('#', info.pdf_min.min) : '')));
     const meta = mk('p', 'in-meta');
     meta.append(mk('b', null, t('fuente') + ': '), info.url ? enlace(tr(info.fuente), info.url) : document.createTextNode(tr(info.fuente)));
     const st = ES[id] || {};
@@ -532,6 +538,7 @@ window.__informe = function (cfg) {
         if (['quarter', 'period', 'as_of'].includes(c)) return periodoLeg(v);
         if (c === 'month') return MESES[(+v) - 1];
         if (c === 'year') return String(v);
+        if (c === 'municipio' || c === 'codigo_ine') { const s = String(v); return DIC[s] != null ? DIC[s] : s; }  // nombres propios
         if (/_url$/.test(c) || c === 'url') return v;
         return valCat(v);
       }));

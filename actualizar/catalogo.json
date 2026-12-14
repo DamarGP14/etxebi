@@ -2,7 +2,7 @@
   "_nota": "Descripción de cada tabla de datos de la web. La usan la pestaña «Datos y descargas», los CSV y los PDF. Los textos están en castellano; la traducción al euskera está en eu.json.",
   "grupos": {
     "estado": "Estado español y Europa",
-    "gipuzkoa": "Gipuzkoa y Euskadi",
+    "gipuzkoa": "Hego Euskal Herria",
     "donostia": "Donostia",
     "hoteles": "Hoteles de Donostia"
   },
@@ -55,7 +55,7 @@
     "as_of": "Fecha del dato",
     "news": "Noticia",
     "news_url": "Enlace a la noticia",
-    "pais_vasco": "Índice País Vasco",
+    "pais_vasco": "Comunidad Autónoma Vasca (índice)",
     "espana": "Índice España",
     "pais_vasco_yoy_pct": "Variación anual País Vasco (%)",
     "contracts": "Contratos",
@@ -110,7 +110,7 @@
     "poblacion": "Población",
     "contratos_nuevos": "Contratos nuevos",
     "habitual": "Contratos de vivienda habitual",
-    "temporada": "Contratos de temporada",
+    "temporada": "Segundas residencias",
     "p0_19": "De 0 a 19 años",
     "p20_39": "De 20 a 39 años",
     "p40_64": "De 40 a 64 años",
@@ -155,7 +155,30 @@
     "plazas_100hab": "Plazas por cada 100 habitantes",
     "pisos": "Pisos",
     "habitaciones": "Habitaciones",
-    "que_cuenta": "Qué cuenta"
+    "que_cuenta": "Qué cuenta",
+    "navarra": "Nafarroa (índice)",
+    "estado": "Media del Estado (índice)",
+    "pais_vasco_anual_pct": "CAV: variación anual (%)",
+    "navarra_anual_pct": "Nafarroa: variación anual (%)",
+    "estado_anual_pct": "Estado: variación anual (%)",
+    "territorio": "Territorio",
+    "nueva": "Nuevas",
+    "usada": "Usadas",
+    "ambito": "Ámbito",
+    "deshabitadas": "Vacías",
+    "principales": "Principales",
+    "pct_temporada": "Segundas residencias (%)",
+    "pct_deshabitadas": "Vacías (%)",
+    "comarca": "Comarca (área funcional)",
+    "pct_no_principales": "No principales (%)",
+    "pct_temporada_de_no_principales": "De ellas, segundas residencias (%)",
+    "bilbao": "Bilbao (€/mes)",
+    "vitoria": "Vitoria-Gasteiz (€/mes)",
+    "donostia": "Donostia (€/mes)",
+    "renta_eur_mes": "Renta media (€/mes)",
+    "contratos": "Contratos",
+    "nota": "Tipo",
+    "codigo_ine": "Código de municipio (INE)"
   },
   "valores": {
     "Spain": "España",
@@ -793,6 +816,106 @@
       "url": "https://www.donostia.eus/datosabiertos/catalogo/censo-viviendas-turisticas",
       "actualizacion": "auto",
       "frecuencia": "Mensual"
+    },
+    "heh_ipv": {
+      "grupo": "gipuzkoa",
+      "titulo": "Índice de precios de vivienda: Comunidad Autónoma Vasca, Nafarroa y Estado",
+      "descripcion": "Índice general (2015 = 100) y su variación anual.",
+      "fuente": "INE, Índice de Precios de Vivienda",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80270",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral"
+    },
+    "heh_vt_territorio": {
+      "grupo": "gipuzkoa",
+      "titulo": "Pisos turísticos por territorio de Hego Euskal Herria",
+      "descripcion": "Pisos, plazas y porcentaje sobre las viviendas de cada territorio.",
+      "fuente": "INE, medición de viviendas turísticas",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39364",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral",
+      "pivot": {
+        "filas": "period",
+        "columnas": "territorio",
+        "valores": [
+          "viviendas",
+          "pct"
+        ]
+      }
+    },
+    "heh_vt_municipios": {
+      "grupo": "gipuzkoa",
+      "titulo": "Pisos turísticos por municipio de Hego Euskal Herria",
+      "descripcion": "Último recuento del INE para cada municipio de Araba, Bizkaia, Gipuzkoa y Nafarroa.",
+      "fuente": "INE, medición de viviendas turísticas",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39363",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral",
+      "pdf_min": {
+        "campo": "viviendas",
+        "min": 20
+      }
+    },
+    "heh_compraventas": {
+      "grupo": "gipuzkoa",
+      "titulo": "Compraventas de vivienda por territorio",
+      "descripcion": "Viviendas vendidas cada año, nuevas y usadas.",
+      "fuente": "INE, Estadística de Transmisiones de Derechos de la Propiedad",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=6150",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "pivot": {
+        "filas": "year",
+        "columnas": "territorio",
+        "valores": [
+          "total"
+        ]
+      }
+    },
+    "heh_vacias_territorio": {
+      "grupo": "gipuzkoa",
+      "titulo": "Viviendas vacías y de temporada por territorio y capital (CAV)",
+      "descripcion": "Encuesta sobre el Uso de la Vivienda 2023.",
+      "fuente": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023",
+      "url": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cada dos años"
+    },
+    "heh_no_principales_comarca": {
+      "grupo": "gipuzkoa",
+      "titulo": "Viviendas no principales por comarca (CAV)",
+      "descripcion": "Porcentaje de viviendas vacías o de temporada por área funcional, 2023.",
+      "fuente": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023",
+      "url": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cada dos años"
+    },
+    "heh_alquiler_capitales": {
+      "grupo": "gipuzkoa",
+      "titulo": "Alquiler de los contratos nuevos en las capitales de la CAV",
+      "descripcion": "Renta mensual media de los contratos nuevos con fianza depositada.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler 2025",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual"
+    },
+    "heh_alquiler_comarca": {
+      "grupo": "gipuzkoa",
+      "titulo": "Alquiler medio por comarca (CAV)",
+      "descripcion": "Renta mensual media de los contratos en curso a 31-12-2025.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler 2025",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual"
+    },
+    "heh_caseros_empresas": {
+      "grupo": "gipuzkoa",
+      "titulo": "Empresas y entidades con más contratos de alquiler en la CAV",
+      "descripcion": "Contratos con fianza depositada, junio de 2025. Sin particulares.",
+      "fuente": "Gobierno Vasco, respuesta parlamentaria de julio de 2025 (publicada por El Salto)",
+      "url": "https://www.elsaltodiario.com/vivienda/blackstone-azora-jesuitas-familias-pnv-pse-grandes-caseros-euskadi",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual"
     }
   },
   "no_tabular": [

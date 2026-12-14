@@ -298,6 +298,78 @@ def donostia(c):
     return D
 
 
+# ---------------------------------------------------------------- Hego Euskal Herria
+TERRITORIOS = {'Araba/Álava': 'Araba', 'Bizkaia': 'Bizkaia', 'Gipuzkoa': 'Gipuzkoa', 'Navarra': 'Nafarroa'}
+PROV = {'01': 'Araba', '48': 'Bizkaia', '20': 'Gipuzkoa', '31': 'Nafarroa'}
+
+
+def hego(c):
+    """Precios, pisos turísticos y compraventas de Araba, Bizkaia, Gipuzkoa y Nafarroa (INE)."""
+    D = {}
+    # Índice de precios de vivienda: País Vasco, Navarra y el total del Estado
+    ser = {}
+    for s in c.json('ipv2.json'):
+        p = [x.strip() for x in s['Nombre'].split('. ')]
+        if len(p) >= 3 and p[1] == 'General' and p[2].startswith('Índice'):
+            k = {'Nacional': 'estado', 'País Vasco': 'pais_vasco', 'Navarra, Comunidad Foral de': 'navarra'}.get(p[0])
+            if k:
+                ser[k] = {f"{d['Anyo']}-Q{trimestre(d)}": d['Valor'] for d in s['Data'] if d['Valor'] is not None}
+    qs = sorted(set(ser['estado']) & set(ser['pais_vasco']) & set(ser['navarra']))
+    D['heh_ipv'] = [{'quarter': q, 'date': f"{q[:4]}-{int(q[-1]) * 3 - 1:02d}-15", 'pais_vasco': round(ser['pais_vasco'][q], 3),
+                     'navarra': round(ser['navarra'][q], 3), 'estado': round(ser['estado'][q], 3)} for q in qs]
+    for r in D['heh_ipv']:
+        prev = next((x for x in D['heh_ipv'] if x['quarter'] == f"{int(r['quarter'][:4]) - 1}{r['quarter'][4:]}"), None)
+        for k in ('pais_vasco', 'navarra', 'estado'):
+            r[k + '_anual_pct'] = round((r[k] / prev[k] - 1) * 100, 1) if prev else None
+
+    # Pisos turísticos por territorio (INE, cada seis meses)
+    def por_terr(fn, etiqueta):
+        out = defaultdict(dict)
+        for s in c.json(fn):
+            p = [x.strip() for x in s['Nombre'].split('. ')]
+            if p[0] in TERRITORIOS and (p[1] == etiqueta or (etiqueta != 'Plazas' and p[1].startswith(etiqueta))):
+                for d in s['Data']:
+                    if d['Valor'] is not None:
+                        out[(fecha(d).strftime('%Y-%m'), TERRITORIOS[p[0]])] = d['Valor']
+        return out
+    n, pl, pc = por_terr('vt_n.json', 'Viviendas turísticas'), por_terr('vt_n.json', 'Plazas'), por_terr('vt_pct.json', 'Porcentaje')
+    D['heh_vt_territorio'] = [{'period': k[0], 'territorio': k[1], 'viviendas': int(v), 'plazas': entero(pl.get(k)), 'pct': pc.get(k)}
+                              for k, v in sorted(n.items())]
+
+    # Ranking de municipios (último dato)
+    def mun(fn):
+        out = {}
+        for s in c.json(fn):
+            if fn.startswith('vt_mun_n') and '. Viviendas turísticas.' not in s['Nombre']:
+                continue
+            md = next((m for m in s.get('MetaData', []) if m.get('T3_Variable') == 'Municipios'), None)
+            if md and md.get('Codigo', '')[:2] in PROV and s['Data'] and s['Data'][0]['Valor'] is not None:
+                out[md['Codigo']] = (md['Nombre'], s['Data'][0]['Valor'], fecha(s['Data'][0]).strftime('%Y-%m'))
+        return out
+    mn, mp = mun('vt_mun_n_m.json'), mun('vt_mun_pct_m.json')
+    D['heh_vt_municipios'] = sorted([{'codigo_ine': k, 'municipio': v[0], 'territorio': PROV[k[:2]], 'period': v[2], 'viviendas': int(v[1]),
+                                      'pct': mp.get(k, (None, None))[1]} for k, v in mn.items()], key=lambda r: -r['viviendas'])
+    if len(D['heh_vt_municipios']) < 100:
+        raise ValueError('pocos municipios de Hego Euskal Herria en la tabla del INE')
+
+    # Compraventas por territorio y año (solo años completos)
+    acc = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
+    meses = defaultdict(set)
+    for s in c.json('cv.json'):
+        p = [x.strip() for x in s['Nombre'].split('. ')]
+        if p[0] in TERRITORIOS:
+            k = {'General': 'total', 'Vivienda nueva': 'nueva', 'Vivienda segunda mano': 'usada'}.get(p[1])
+            if k:
+                for d in s['Data']:
+                    if d['Valor'] is not None:
+                        acc[TERRITORIOS[p[0]]][d['Anyo']][k] += d['Valor']
+                        if k == 'total':
+                            meses[(TERRITORIOS[p[0]], d['Anyo'])].add(d['T3_Periodo'])
+    D['heh_compraventas'] = [{'year': y, 'territorio': t, 'total': int(v['total']), 'nueva': int(v['nueva']), 'usada': int(v['usada'])}
+                             for t, ys in acc.items() for y, v in sorted(ys.items()) if len(meses[(t, y)]) == 12]
+    return D
+
+
 # ---------------------------------------------------------------- Alojamiento turístico en Donostia
 # Nombres del censo municipal -> código de barrio del mapa
 CENSO_BARRIO = {'AIETE': 1, 'ALTZA': 2, 'AMARABERRI': 3, 'ANTIGUA': 4, 'AÑORGA': 5, 'ATEGORRIETA - ULIA': 6,
@@ -470,4 +542,4 @@ def hoteles_precio(c, hoy):
     }
 
 
-PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo)]
+PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo), ('hego', hego)]

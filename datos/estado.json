@@ -647,8 +647,8 @@
       "frecuencia": "Mensual",
       "filas": 7,
       "ultimo_periodo": null,
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_plazas_tur_total": {
       "titulo": "Total de plazas turísticas de Donostia",
@@ -659,8 +659,8 @@
       "frecuencia": "Mensual",
       "filas": 1,
       "ultimo_periodo": null,
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_plazas_barrio": {
       "titulo": "Plazas turísticas por barrio",
@@ -671,8 +671,8 @@
       "frecuencia": "Mensual",
       "filas": 17,
       "ultimo_periodo": "2026",
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_vt_censo_barrio": {
       "titulo": "Pisos y habitaciones turísticas con licencia, por barrio",
@@ -683,8 +683,8 @@
       "frecuencia": "Mensual",
       "filas": 17,
       "ultimo_periodo": "2026",
-      "descargado": "2026-11-21",
-      "comprobado": "2026-11-21"
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
     },
     "dss_vt_fuentes": {
       "titulo": "Pisos turísticos en Donostia según cada fuente",
@@ -694,6 +694,114 @@
       "actualizacion": "auto",
       "frecuencia": "Mensual",
       "filas": 6,
+      "ultimo_periodo": null,
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
+    },
+    "heh_ipv": {
+      "titulo": "Índice de precios de vivienda: Comunidad Autónoma Vasca, Nafarroa y Estado",
+      "grupo": "gipuzkoa",
+      "fuente": "INE, Índice de Precios de Vivienda",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80270",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral",
+      "filas": 79,
+      "ultimo_periodo": "2026-Q3",
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
+    },
+    "heh_vt_territorio": {
+      "titulo": "Pisos turísticos por territorio de Hego Euskal Herria",
+      "grupo": "gipuzkoa",
+      "fuente": "INE, medición de viviendas turísticas",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39364",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral",
+      "filas": 52,
+      "ultimo_periodo": "2026-05",
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
+    },
+    "heh_vt_municipios": {
+      "titulo": "Pisos turísticos por municipio de Hego Euskal Herria",
+      "grupo": "gipuzkoa",
+      "fuente": "INE, medición de viviendas turísticas",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39363",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral",
+      "filas": 523,
+      "ultimo_periodo": "2026-05",
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
+    },
+    "heh_compraventas": {
+      "titulo": "Compraventas de vivienda por territorio",
+      "grupo": "gipuzkoa",
+      "fuente": "INE, Estadística de Transmisiones de Derechos de la Propiedad",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=6150",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "filas": 76,
+      "ultimo_periodo": "2025",
+      "descargado": "2026-12-14",
+      "comprobado": "2026-12-14"
+    },
+    "heh_vacias_territorio": {
+      "titulo": "Viviendas vacías y de temporada por territorio y capital (CAV)",
+      "grupo": "gipuzkoa",
+      "fuente": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023",
+      "url": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cada dos años",
+      "filas": 7,
+      "ultimo_periodo": null,
+      "descargado": "2026-11-21",
+      "comprobado": "2026-11-21"
+    },
+    "heh_no_principales_comarca": {
+      "titulo": "Viviendas no principales por comarca (CAV)",
+      "grupo": "gipuzkoa",
+      "fuente": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023",
+      "url": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cada dos años",
+      "filas": 15,
+      "ultimo_periodo": null,
+      "descargado": "2026-11-21",
+      "comprobado": "2026-11-21"
+    },
+    "heh_alquiler_capitales": {
+      "titulo": "Alquiler de los contratos nuevos en las capitales de la CAV",
+      "grupo": "gipuzkoa",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler 2025",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual",
+      "filas": 10,
+      "ultimo_periodo": "2025",
+      "descargado": "2026-11-21",
+      "comprobado": "2026-11-21"
+    },
+    "heh_alquiler_comarca": {
+      "titulo": "Alquiler medio por comarca (CAV)",
+      "grupo": "gipuzkoa",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler 2025",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual",
+      "filas": 14,
+      "ultimo_periodo": null,
+      "descargado": "2026-11-21",
+      "comprobado": "2026-11-21"
+    },
+    "heh_caseros_empresas": {
+      "titulo": "Empresas y entidades con más contratos de alquiler en la CAV",
+      "grupo": "gipuzkoa",
+      "fuente": "Gobierno Vasco, respuesta parlamentaria de julio de 2025 (publicada por El Salto)",
+      "url": "https://www.elsaltodiario.com/vivienda/blackstone-azora-jesuitas-familias-pnv-pse-grandes-caseros-euskadi",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual",
+      "filas": 12,
       "ultimo_periodo": null,
       "descargado": "2026-11-21",
       "comprobado": "2026-11-21"

@@ -267,6 +267,7 @@
     </div>
     <nav class="hs-tabs" role="tablist" aria-label="Apartados del estudio">
       <button type="button" class="hs-tab" role="tab" data-tab="espana" aria-controls="espana" aria-selected="true">Estado español</button>
+      <button type="button" class="hs-tab" role="tab" data-tab="hego" aria-controls="hego" aria-selected="false">Hego Euskal Herria</button>
       <button type="button" class="hs-tab" role="tab" data-tab="donostia" aria-controls="donostia" aria-selected="false">Donostia</button>
       <button type="button" class="hs-tab" role="tab" data-tab="mapa" aria-controls="mapa" aria-selected="false">Mapas</button>
       <button type="button" class="hs-tab" role="tab" data-tab="fuentes" aria-controls="fuentes" aria-selected="false">Fuentes útiles</button>
@@ -365,6 +366,146 @@
     </div>
   </div>
 
+  <div class="hs-panel" id="hego" role="tabpanel" aria-label="Hego Euskal Herria" hidden>
+    <div class="hs-panel-in">
+      <p class="hs-lede" data-read lang="es">Araba, Bizkaia, Gipuzkoa y Nafarroa: precios, pisos turísticos, grandes caseros, viviendas vacías y compraventas. Algunos datos solo existen para la Comunidad Autónoma Vasca; cuando Nafarroa no tiene un dato equivalente, se dice.</p>
+
+      <section class="hs-tiles" aria-label="Cifras principales de Hego Euskal Herria">
+        <div class="hs-tile" data-eu="Erosteko prezioaren igoera urtebetean, EAE">
+          <div class="hs-tile-k">Subida del precio de compra en un año, Comunidad Autónoma Vasca</div>
+          <div class="hs-tile-v"><span data-draw="num" data-source="heh_resumen" data-field="pv_yoy" data-row="0" data-fmt="pct1">—</span></div>
+          <div class="hs-tile-n" data-eu="Nafarroa: {0}. Estatua: {1}">Nafarroa: <span data-draw="num" data-source="heh_resumen" data-field="na_yoy" data-row="0" data-fmt="pct1">—</span>. Estado: <span data-draw="num" data-source="heh_resumen" data-field="es_yoy" data-row="0" data-fmt="pct1">—</span></div>
+        </div>
+        <div class="hs-tile" data-eu="Pisu turistikoak Hego Euskal Herrian">
+          <div class="hs-tile-k">Pisos turísticos en Hego Euskal Herria</div>
+          <div class="hs-tile-v"><span data-draw="num" data-source="heh_resumen" data-field="vt_total" data-row="0" data-fmt="int">—</span></div>
+          <div class="hs-tile-n" data-eu="INE. Proportzioz gehien dituen herria: {0}">INE. El municipio con más en proporción: <span data-draw="num" data-source="heh_resumen" data-field="vt_top" data-row="0" data-fmt="text">—</span></div>
+        </div>
+        <div class="hs-tile" data-eu="Etxebizitza hutsak EAEn">
+          <div class="hs-tile-k">Viviendas vacías en la Comunidad Autónoma Vasca</div>
+          <div class="hs-tile-v"><span data-draw="num" data-source="heh_vacias_territorio" data-field="deshabitadas" data-where="tipo=total" data-fmt="int">—</span></div>
+          <div class="hs-tile-n" data-eu="Etxebizitzen {0}, 2023">El <span data-draw="num" data-source="heh_vacias_territorio" data-field="pct_deshabitadas" data-where="tipo=total" data-fmt="pct1">—</span> de las viviendas, 2023</div>
+        </div>
+        <div class="hs-tile" data-eu="5 pisu edo gehiago alokatuta dituzten partikularrak EAEn">
+          <div class="hs-tile-k">Particulares con 5 pisos alquilados o más en la Comunidad Autónoma Vasca</div>
+          <div class="hs-tile-v"><span data-draw="num" data-source="dss_caseros_euskadi" data-field="particulares_5mas" data-where="year=2025" data-fmt="int">—</span></div>
+          <div class="hs-tile-n" data-eu="2025. 2016an: {0}">2025. En 2016: <span data-draw="num" data-source="dss_caseros_euskadi" data-field="particulares_5mas" data-where="year=2016" data-fmt="int">—</span></div>
+        </div>
+      </section>
+
+      <section class="hs-sec" id="heh-precios">
+        <div class="hs-sec-tag"><i>1</i> · Precios</div>
+        <h2 class="hs-h2">Comprar y alquilar, cada año más caro</h2>
+        <p class="hs-p" data-read lang="es">Entre el <b data-draw="num" data-source="heh_resumen" data-field="q_prev" data-row="0" data-fmt="quarter">—</b> y el <b data-draw="num" data-source="heh_resumen" data-field="q_last" data-row="0" data-fmt="quarter">—</b>, el precio de compra subió un <b data-draw="num" data-source="heh_resumen" data-field="pv_yoy" data-row="0" data-fmt="pct1">—</b> en la Comunidad Autónoma Vasca y un <b data-draw="num" data-source="heh_resumen" data-field="na_yoy" data-row="0" data-fmt="pct1">—</b> en Nafarroa. Un contrato de alquiler nuevo costaba de media <b data-draw="num" data-source="heh_alquiler_capitales" data-field="donostia" data-where="year=2025" data-fmt="int">—</b> € al mes en Donostia, <b data-draw="num" data-source="heh_alquiler_capitales" data-field="bilbao" data-where="year=2025" data-fmt="int">—</b> € en Bilbao y <b data-draw="num" data-source="heh_alquiler_capitales" data-field="vitoria" data-where="year=2025" data-fmt="int">—</b> € en Gasteiz en 2025; en 2016 eran <b data-draw="num" data-source="heh_alquiler_capitales" data-field="donostia" data-where="year=2016" data-fmt="int">—</b>, <b data-draw="num" data-source="heh_alquiler_capitales" data-field="bilbao" data-where="year=2016" data-fmt="int">—</b> y <b data-draw="num" data-source="heh_alquiler_capitales" data-field="vitoria" data-where="year=2016" data-fmt="int">—</b> €.</p>
+        <p class="hs-srcline">Fuentes: <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=80270" target="_blank" rel="noopener">INE, Índice de Precios de Vivienda</a> · <a href="https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf" target="_blank" rel="noopener">Gobierno Vasco, Estadística del Mercado de Alquiler 2025</a>.</p>
+        <div class="hs-grid2">
+          <div class="hs-fig">
+            <h3 class="hs-h3">Precio de compra: índice del INE (2015 = 100)</h3>
+            <div class="hs-chart" id="chart-heh-ipv" data-draw="heh_ipv" data-source="heh_ipv"></div>
+            <p class="hs-cap">El índice compara la evolución de cada territorio, no el precio: un 110 significa un 10 % más caro que en 2015.</p>
+          </div>
+          <div class="hs-fig">
+            <h3 class="hs-h3">Alquiler de los contratos nuevos en las capitales (€ al mes)</h3>
+            <div class="hs-chart" id="chart-heh-alq" data-draw="heh_alquiler_capitales" data-source="heh_alquiler_capitales"></div>
+            <p class="hs-cap">Media de los contratos firmados cada año con la fianza depositada. Iruñea no tiene una estadística pública equivalente.</p>
+          </div>
+        </div>
+        <div class="hs-fig">
+          <h3 class="hs-h3">Donostialdea, la comarca con el alquiler más caro (€ al mes)</h3>
+          <div class="hs-chart" id="chart-heh-alq-comarca" data-draw="heh_alquiler_comarca" data-source="heh_alquiler_comarca"></div>
+          <p class="hs-cap">Renta media de todos los contratos en curso a 31 de diciembre de 2025, por área funcional de la Comunidad Autónoma Vasca. Media de Euskadi: 801 €.</p>
+        </div>
+      </section>
+
+      <section class="hs-sec" id="heh-turismo">
+        <div class="hs-sec-tag"><i>2</i> · Pisos turísticos</div>
+        <h2 class="hs-h2">La costa y las capitales concentran los pisos turísticos</h2>
+        <p class="hs-p" data-read lang="es">Según el INE, en <b data-draw="num" data-source="heh_resumen" data-field="vt_period" data-row="0" data-fmt="text">—</b> había <b data-draw="num" data-source="heh_resumen" data-field="vt_total" data-row="0" data-fmt="int">—</b> pisos turísticos en Araba, Bizkaia, Gipuzkoa y Nafarroa. En proporción a sus viviendas, los municipios más turísticos están en la costa de Bizkaia y Gipuzkoa; Donostia es el que más tiene en número.</p>
+        <p class="hs-srcline">Fuente: <a href="https://www.ine.es/experimental/viv_turistica/experimental_viv_turistica.htm" target="_blank" rel="noopener">INE, medición de viviendas turísticas</a>, a partir de los anuncios de Airbnb, Booking y Vrbo.</p>
+        <div class="hs-grid2">
+          <div class="hs-fig">
+            <h3 class="hs-h3">Los 15 municipios con más pisos turísticos en proporción</h3>
+            <div class="hs-chart" id="chart-heh-vt-mun" data-draw="heh_vt_municipios" data-source="heh_vt_municipios"></div>
+            <p class="hs-cap">Pisos turísticos por cada 100 viviendas. Solo municipios con 30 pisos turísticos o más. Colores: naranja, Bizkaia; azul, Gipuzkoa; verde, Nafarroa; rojo, Araba.</p>
+          </div>
+          <div class="hs-fig">
+            <h3 class="hs-h3">Pisos turísticos por territorio</h3>
+            <div class="hs-chart" id="chart-heh-vt-terr" data-draw="heh_vt_territorio" data-source="heh_vt_territorio"></div>
+            <p class="hs-cap">Recuento del INE dos veces al año.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hs-sec" id="heh-caseros">
+        <div class="hs-sec-tag"><i>3</i> · Grandes caseros</div>
+        <h2 class="hs-h2">Fondos, bancos, Iglesia y cada vez más particulares</h2>
+                <p class="hs-p" data-read lang="es">Según el depósito de fianzas del Gobierno Vasco, en junio de 2025 había en Euskadi <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_5mas" data-fmt="int">—</b> arrendadores con 5 viviendas alquiladas o más. De ellos, <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_particulares" data-fmt="int">—</b> eran particulares, con <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_part_contratos" data-fmt="int">—</b> contratos, y <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_empresas" data-fmt="int">—</b> empresas privadas, con <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_emp_contratos" data-fmt="int">—</b>. En 2016 solo había un particular en esa situación.</p>
+        <div class="hs-fig">
+          <h3 class="hs-h3">Particulares con 5 viviendas alquiladas o más en Euskadi</h3>
+          <div class="hs-chart" id="chart-eus-caseros" data-draw="eus_caseros" data-source="dss_caseros_euskadi"></div>
+          <p class="hs-cap">Solo cuentan los alquileres con la fianza depositada. Datos dados por el Gobierno Vasco en una respuesta parlamentaria (julio de 2025), publicados por <a href="https://www.elsaltodiario.com/vivienda/blackstone-azora-jesuitas-familias-pnv-pse-grandes-caseros-euskadi" target="_blank" rel="noopener">El Salto</a>.</p>
+        </div>
+              <div class="hs-fig">
+          <h3 class="hs-h3">Las empresas y entidades con más contratos de alquiler en la Comunidad Autónoma Vasca</h3>
+          <div class="hs-chart" id="chart-heh-empresas" data-draw="heh_caseros_empresas" data-source="heh_caseros_empresas"></div>
+          <p class="hs-cap">Contratos de alquiler con fianza depositada, no viviendas: algunas tienen más viviendas que contratos registrados. Lista del Gobierno Vasco publicada por <a href="https://www.elsaltodiario.com/vivienda/blackstone-azora-jesuitas-familias-pnv-pse-grandes-caseros-euskadi" target="_blank" rel="noopener">El Salto</a>. Nunca se publican nombres de particulares. En Nafarroa no hay datos equivalentes publicados.</p>
+        </div>
+      </section>
+
+      <section class="hs-sec" id="heh-vacias">
+        <div class="hs-sec-tag"><i>4</i> · Viviendas vacías y segundas residencias</div>
+        <h2 class="hs-h2">Más vacías en Bizkaia, más segundas residencias en la costa y en Rioja Alavesa</h2>
+        <p class="hs-p" data-read lang="es">En 2023 había <b data-draw="num" data-source="heh_vacias_territorio" data-field="deshabitadas" data-where="tipo=total" data-fmt="int">—</b> viviendas vacías en la Comunidad Autónoma Vasca, el <b data-draw="num" data-source="heh_vacias_territorio" data-field="pct_deshabitadas" data-where="tipo=total" data-fmt="pct1">—</b>, y <b data-draw="num" data-source="heh_vacias_territorio" data-field="temporada" data-where="tipo=total" data-fmt="int">—</b> segundas residencias. Bilbao tiene <b data-draw="num" data-source="heh_vacias_territorio" data-field="deshabitadas" data-where="ambito=Bilbao" data-fmt="int">—</b> viviendas vacías; Donostia es la capital con más segundas residencias (<b data-draw="num" data-source="heh_vacias_territorio" data-field="temporada" data-where="ambito=Donostia" data-fmt="int">—</b>).</p>
+        <p class="hs-srcline">Fuente: <a href="https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf" target="_blank" rel="noopener">Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023</a>.</p>
+        <div class="hs-grid2">
+          <div class="hs-fig">
+            <h3 class="hs-h3">Viviendas vacías y segundas residencias (% de las viviendas)</h3>
+            <div class="hs-chart" id="chart-heh-vacias" data-draw="heh_vacias" data-source="heh_vacias_territorio"></div>
+            <p class="hs-cap">«Vacías»: nadie vive en ellas ni se usan de temporada. Nafarroa no tiene una encuesta equivalente.</p>
+          </div>
+          <div class="hs-fig">
+            <h3 class="hs-h3">Viviendas que no son la residencia de nadie, por comarca (%)</h3>
+            <div class="hs-chart" id="chart-heh-comarcas" data-draw="heh_comarcas" data-source="heh_no_principales_comarca"></div>
+            <p class="hs-cap">Vacías más segundas residencias, por área funcional. En Goierri, Arratia, Alto Deba y Tolosaldea la muestra es pequeña.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hs-sec" id="heh-compraventas">
+        <div class="hs-sec-tag"><i>5</i> · Compraventas</div>
+        <h2 class="hs-h2">Viviendas vendidas cada año por territorio</h2>
+        <p class="hs-p" data-read lang="es">En <b data-draw="num" data-source="heh_resumen" data-field="cv_year" data-row="0" data-fmt="text">—</b> se vendieron <b data-draw="num" data-source="heh_resumen" data-field="cv_total" data-row="0" data-fmt="int">—</b> viviendas en Araba, Bizkaia, Gipuzkoa y Nafarroa; <b data-draw="num" data-source="heh_resumen" data-field="cv_nueva" data-row="0" data-fmt="int">—</b> eran nuevas.</p>
+        <p class="hs-srcline">Fuente: <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=6150" target="_blank" rel="noopener">INE, Estadística de Transmisiones de Derechos de la Propiedad</a>.</p>
+        <div class="hs-fig">
+          <h3 class="hs-h3">Compraventas de vivienda por territorio</h3>
+          <div class="hs-chart" id="chart-heh-cv" data-draw="heh_compraventas" data-source="heh_compraventas"></div>
+          <p class="hs-cap">Nuevas y usadas, inscritas en los registros de la propiedad.</p>
+        </div>
+      </section>
+
+      <section class="hs-sec" id="heh-temporada">
+        <div class="hs-sec-tag"><i>6</i> · Alquiler de temporada</div>
+        <h2 class="hs-h2">Contratos de temporada en Gipuzkoa</h2>
+        <p class="hs-p" data-read lang="es">Los contratos de temporada (por meses, para estudiantes o trabajadores desplazados) no tienen las protecciones del alquiler de vivienda habitual. El Gobierno Vasco solo publica su número por territorio.</p>
+        <p class="hs-srcline">Fuente: <a href="https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf" target="_blank" rel="noopener">Gobierno Vasco, Estadística del Mercado de Alquiler 2025</a>.</p>
+        <div class="hs-fig">
+            <h3 class="hs-h3">Contratos de temporada registrados en Gipuzkoa</h3>
+            <div class="hs-chart" id="chart-dss-temporada" data-draw="dss_temporada" data-source="dss_temporada_gip"></div>
+            <p class="hs-cap">Gobierno Vasco, EMAL 2021 a 2025, contratos en curso a 31 de diciembre. El informe no da esta cifra solo para Donostia.</p>
+          </div>
+      </section>
+
+      <details class="hs-foot-in" id="heh-faltan">
+        <summary>Datos que no están publicados para Hego Euskal Herria</summary>
+        <ul class="hs-list">
+          <li>Precio del alquiler en Nafarroa: el registro foral de contratos (RECA) no publica una serie abierta, y el índice de alquiler del INE no incluye ni Nafarroa ni la Comunidad Autónoma Vasca, porque sus datos fiscales son forales.</li>
+          <li>Viviendas vacías y grandes caseros en Nafarroa.</li>
+          <li>Iparralde: sus datos son del Estado francés y no se comparan bien con estos.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
   <div class="hs-panel" id="donostia" role="tabpanel" aria-label="Donostia" hidden>
     <div class="hs-panel-in">
       <p class="hs-lede" data-read lang="es">Datos sobre la vivienda en Donostia y su comarca: alquiler, ingresos, viviendas y propietarios, vivienda protegida, desahucios, edad de la población, alojamiento turístico, cambios de uso de edificios y precio de compra. Debajo de cada introducción se citan sus fuentes. Si una cifra se conoció por una noticia, se enlazan la noticia y el documento original.</p>
@@ -432,11 +573,6 @@
             <h3 class="hs-h3">Contratos de alquiler nuevos firmados cada año en Donostia</h3>
             <div class="hs-chart" id="chart-dss-contracts" data-draw="dss_contracts" data-source="dss_contratos_nuevos"></div>
             <p class="hs-cap">Gobierno Vasco, EMAL 2025: contratos de alquiler libre registrados (con fianza depositada).</p>
-          </div>
-          <div class="hs-fig">
-            <h3 class="hs-h3">Contratos de temporada registrados en Gipuzkoa</h3>
-            <div class="hs-chart" id="chart-dss-temporada" data-draw="dss_temporada" data-source="dss_temporada_gip"></div>
-            <p class="hs-cap">Gobierno Vasco, EMAL 2021 a 2025, contratos en curso a 31 de diciembre. El informe no da esta cifra solo para Donostia.</p>
           </div>
         </div>
         <h3 class="hs-h3">Habitaciones y estancias cortas</h3>
@@ -522,14 +658,7 @@
             <p class="hs-cap">Lista inicial de la memoria municipal (2025). Benta Berri es propiedad de Testa Residencial, del fondo Blackstone, según una <a href="https://www.donostia.eus/secretaria/AsuntosPleno.nsf/vResolutivaId/D0C2B8E809E05471C1258DBD00394552/$file/12.- 245-Mocion Ordinaria sobre VPO de Benta Berri-signed.pdf" target="_blank" rel="noopener">moción del pleno municipal</a>; el Gobierno Vasco anunció en octubre de 2026 que la comprará. Inmobiliaria Vascongada la administran sociedades de Azora, según el <a href="https://www.boe.es/diario_borme/" target="_blank" rel="noopener">Boletín Oficial del Registro Mercantil</a>.</p>
           </div>
         </div>
-        <h3 class="hs-h3">En Euskadi: cada vez más particulares con muchos pisos alquilados</h3>
-        <p class="hs-p" data-read lang="es">Según el depósito de fianzas del Gobierno Vasco, en junio de 2025 había en Euskadi <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_5mas" data-fmt="int">—</b> arrendadores con 5 viviendas alquiladas o más. De ellos, <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_particulares" data-fmt="int">—</b> eran particulares, con <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_part_contratos" data-fmt="int">—</b> contratos, y <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_empresas" data-fmt="int">—</b> empresas privadas, con <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_emp_contratos" data-fmt="int">—</b>. En 2016 solo había un particular en esa situación.</p>
-        <div class="hs-fig">
-          <h3 class="hs-h3">Particulares con 5 viviendas alquiladas o más en Euskadi</h3>
-          <div class="hs-chart" id="chart-eus-caseros" data-draw="eus_caseros" data-source="dss_caseros_euskadi"></div>
-          <p class="hs-cap">Solo cuentan los alquileres con la fianza depositada. Datos dados por el Gobierno Vasco en una respuesta parlamentaria (julio de 2025), publicados por <a href="https://www.elsaltodiario.com/vivienda/blackstone-azora-jesuitas-familias-pnv-pse-grandes-caseros-euskadi" target="_blank" rel="noopener">El Salto</a>.</p>
-        </div>
-      </section>
+</section>
 
       <section class="hs-sec" id="dss-protegida">
         <div class="hs-sec-tag"><i>5</i> · Vivienda protegida y ayudas</div>
@@ -1142,6 +1271,23 @@ dash.calc('supply_gap', {
     return [{homes_per_household: Math.round(v('completions_2025') / v('households_2025') * 100) / 100, permits_vs_2006_pct: Math.round(p(2025) / p(2006) * 100)}];
   }
 });
+dash.calc('heh_resumen', {
+  title: 'Hego Euskal Herria: última subida del precio, pisos turísticos y compraventas',
+  description: 'Último trimestre del índice de precios del INE para la Comunidad Autónoma Vasca, Navarra y el Estado; pisos turísticos del último recuento del INE; compraventas del último año completo.',
+  inputs: ['heh_ipv', 'heh_vt_territorio', 'heh_vt_municipios', 'heh_compraventas'],
+  fn: (ipv, vt, mun, cv) => {
+    if (!ipv.length || !vt.length) return [];
+    const last = ipv[ipv.length - 1];
+    const per = vt.map((r) => r.period).sort().pop();
+    const top = mun.filter((r) => r.viviendas >= 30 && r.pct != null).sort((a, b) => b.pct - a.pct)[0];
+    const y = d3.max(cv, (r) => r.year), cvy = cv.filter((r) => r.year === y);
+    const M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    return [{q_last: last.quarter, q_prev: String(+last.quarter.slice(0, 4) - 1) + last.quarter.slice(4), pv_yoy: last.pais_vasco_anual_pct, na_yoy: last.navarra_anual_pct, es_yoy: last.estado_anual_pct,
+      vt_period: M[+per.slice(5) - 1] + ' de ' + per.slice(0, 4), vt_total: d3.sum(vt.filter((r) => r.period === per), (r) => r.viviendas),
+      vt_top: top ? top.municipio + ' (' + HS.fmt.pct1(top.pct) + ')' : '—',
+      cv_year: String(y), cv_total: d3.sum(cvy, (r) => r.total), cv_nueva: d3.sum(cvy, (r) => r.nueva)}];
+  }
+});
 </script>
 
 <script>
@@ -1312,7 +1458,7 @@ window.HS = (() => {
     const labs = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'hs-lab').text(o.label).attr('y', (d, i) => top + i * rh + rh / 2 + 4);
     let lw = 0; labs.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
     labs.attr('x', lw).attr('text-anchor', 'end');
-    const x = d3.scaleLinear().domain([0, 100]).range([lw + 10, w - 4]);
+    const x = d3.scaleLinear().domain([0, o.max || 100]).range([lw + 10, w - 4]);
     let lx = lw + 10;
     parts.forEach((p, j) => {
       const g = svg.append('g');
@@ -1698,6 +1844,61 @@ dash.draw('dss_plazas_precio', (el) => {
     {name: 'Plazas', color: HS.C(1), values: base(h, 'hotel_beds_avg')},
   ], {time: false, h: 260, yFmt: HS.fmt.num0, xFmt: d3.format('d'), aria: 'Gráfico de líneas que compara la subida del precio por noche, las noches vendidas y las plazas de los hoteles de Donostia desde 2021'});
 });
+/* Hego Euskal Herria */
+const TERR_C = {Araba: 3, Bizkaia: 0, Gipuzkoa: 1, Nafarroa: 2};
+dash.draw('heh_ipv', (el) => {
+  const got = HS.status(el, 'heh_ipv'); if (!got) return;
+  const s = (k) => got[0].map((r) => ({x: new Date(r.date + 'T00:00:00Z'), y: r[k]}));
+  HS.lines(el, [
+    {name: 'Comunidad Autónoma Vasca', color: HS.C(0), values: s('pais_vasco')},
+    {name: 'Nafarroa', color: HS.C(2), values: s('navarra')},
+    {name: 'Media del Estado', color: HS.MUTED, values: s('estado')},
+  ], {time: true, yFmt: HS.fmt.num0, xFmt: d3.utcFormat('%Y'), tipX: (t) => { const d = new Date(t); return (Math.floor(d.getUTCMonth() / 3) + 1) + '.º trim. ' + d.getUTCFullYear(); }, aria: 'Gráfico de líneas del índice de precios de vivienda de la Comunidad Autónoma Vasca, Nafarroa y la media del Estado desde 2007'});
+});
+dash.draw('heh_alquiler_capitales', (el) => {
+  const got = HS.status(el, 'heh_alquiler_capitales'); if (!got) return;
+  const s = (k) => got[0].map((r) => ({x: r.year, y: r[k]}));
+  HS.lines(el, [{name: 'Donostia', color: HS.C(1), values: s('donostia')}, {name: 'Bilbao', color: HS.C(0), values: s('bilbao')}, {name: 'Vitoria-Gasteiz', color: HS.C(3), values: s('vitoria')}],
+    {time: false, h: 260, yFmt: HS.fmt.num0, xFmt: d3.format('d'), aria: 'Gráfico de líneas del alquiler medio de los contratos nuevos en Donostia, Bilbao y Vitoria-Gasteiz entre 2016 y 2025'});
+});
+dash.draw('heh_alquiler_comarca', (el) => {
+  const got = HS.status(el, 'heh_alquiler_comarca'); if (!got) return;
+  HS.hbar(el, got[0].slice().sort((a, b) => b.renta_eur_mes - a.renta_eur_mes), {label: (d) => d.comarca, value: (d) => d.renta_eur_mes, fmt: (v) => HS.fmt.num0(v) + ' €',
+    color: (d) => (d.comarca.startsWith('Donostialdea') ? HS.C(1) : HS.MUTED), aria: 'Gráfico de barras del alquiler medio por comarca de la Comunidad Autónoma Vasca en 2025'});
+});
+dash.draw('heh_vt_municipios', (el) => {
+  const got = HS.status(el, 'heh_vt_municipios'); if (!got) return;
+  const rows = got[0].filter((r) => r.viviendas >= 30 && r.pct != null).sort((a, b) => b.pct - a.pct).slice(0, 15);
+  HS.hbar(el, rows, {label: (d) => d.municipio, value: (d) => d.pct, fmt: HS.fmt.pct1, color: (d) => HS.C(TERR_C[d.territorio]),
+    tip: (d) => [['Territorio', d.territorio], ['Pisos turísticos', HS.fmt.num0(d.viviendas)]], aria: 'Gráfico de barras de los 15 municipios de Hego Euskal Herria con más pisos turísticos en proporción a sus viviendas'});
+});
+dash.draw('heh_vt_territorio', (el) => {
+  const got = HS.status(el, 'heh_vt_territorio'); if (!got) return;
+  const T = ['Gipuzkoa', 'Bizkaia', 'Nafarroa', 'Araba'];
+  HS.lines(el, T.map((k) => ({name: k, color: HS.C(TERR_C[k]), values: got[0].filter((r) => r.territorio === k).map((r) => ({x: new Date(r.period + '-01T00:00:00Z'), y: r.viviendas}))})),
+    {time: true, h: 260, yFmt: HS.fmt.num0, xFmt: d3.utcFormat('%Y'), tipX: (t) => { const d = new Date(t); return (d.getUTCMonth() + 1) + '/' + d.getUTCFullYear(); }, aria: 'Gráfico de líneas de los pisos turísticos por territorio desde 2020'});
+});
+dash.draw('heh_caseros_empresas', (el) => {
+  const got = HS.status(el, 'heh_caseros_empresas'); if (!got) return;
+  HS.hbar(el, got[0].slice().sort((a, b) => b.contratos - a.contratos), {label: (d) => d.entidad, value: (d) => d.contratos, fmt: HS.fmt.num0,
+    color: (d) => (d.nota && d.nota.startsWith('Fondo') ? HS.C(1) : HS.C(0)), tip: (d) => [['Tipo', d.nota || 'Empresa']], aria: 'Gráfico de barras de las empresas y entidades con más contratos de alquiler en la Comunidad Autónoma Vasca'});
+});
+dash.draw('heh_vacias', (el) => {
+  const got = HS.status(el, 'heh_vacias_territorio'); if (!got) return;
+  HS.stack(el, got[0], [{key: 'pct_deshabitadas', name: 'Vacías'}, {key: 'pct_temporada', name: 'Segundas residencias'}],
+    {label: (d) => d.ambito, max: 12, aria: 'Gráfico de barras apiladas del porcentaje de viviendas vacías y de segundas residencias por territorio y capital'});
+});
+dash.draw('heh_comarcas', (el) => {
+  const got = HS.status(el, 'heh_no_principales_comarca'); if (!got) return;
+  HS.hbar(el, got[0].slice().sort((a, b) => b.pct_no_principales - a.pct_no_principales), {label: (d) => d.comarca, value: (d) => d.pct_no_principales, fmt: HS.fmt.pct1, color: () => HS.C(0),
+    tip: (d) => [['Viviendas', HS.fmt.num0(d.viviendas)], ['De ellas, segundas residencias', HS.fmt.pct1(d.pct_temporada_de_no_principales)]], aria: 'Gráfico de barras del porcentaje de viviendas que no son residencia principal por comarca'});
+});
+dash.draw('heh_compraventas', (el) => {
+  const got = HS.status(el, 'heh_compraventas'); if (!got) return;
+  const T = ['Bizkaia', 'Nafarroa', 'Gipuzkoa', 'Araba'];
+  HS.lines(el, T.map((k) => ({name: k, color: HS.C(TERR_C[k]), values: got[0].filter((r) => r.territorio === k).map((r) => ({x: r.year, y: r.total}))})),
+    {time: false, h: 280, yFmt: HS.fmt.num0, xFmt: d3.format('d'), aria: 'Gráfico de líneas de las compraventas de vivienda por territorio y año'});
+});
 dash.draw('dss_uso', (el) => {
   const got = HS.status(el, 'dss_uso_parque'); if (!got) return;
   HS.hbar(el, got[0], {label: (d) => d.uso, value: (d) => d.pct, fmt: HS.fmt.pct1, color: (d) => (d.uso.includes('propiedad') ? HS.MUTED : HS.C(0)),
@@ -2020,7 +2221,7 @@ dash.draw('dss_precio_tipo', (el) => {
     const p = $('dd-errores'); p.hidden = false;
     p.textContent = 'En la última comprobación no se pudieron actualizar algunas tablas, que conservan sus datos anteriores: ' + E.errores.join(' · ');
   }
-  const GR = {estado: 'Estado español y Europa', gipuzkoa: 'Gipuzkoa y Euskadi', donostia: 'Donostia', hoteles: 'Hoteles de Donostia'};
+  const GR = {estado: 'Estado español y Europa', gipuzkoa: 'Hego Euskal Herria', donostia: 'Donostia', hoteles: 'Hoteles de Donostia'};
   const tb = $('dd-tabla').tBodies[0];
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   Object.keys(GR).forEach((g) => {
