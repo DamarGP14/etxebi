@@ -1783,7 +1783,6 @@ dash.calc('dss_venta_resumen', {
       top_barrio: sube.b || '—', top_a: sube.a, top_b: sube.z}];
   }
 });
-});
 dash.draw('dss_tramos', (el) => {
   const got = HS.status(el, 'dss_salario_tramos'); if (!got) return;
   HS.hbar(el, got[0], {label: (d) => d.label, value: (d) => d.growth_eur, fmt: (v) => '+' + HS.fmt.num0(v) + ' €', color: () => HS.C(0),
