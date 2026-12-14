@@ -1,5 +1,5 @@
 /*
- * Mini-motor de la web «Etxebizitzaren arazoa».
+ * Mini-motor de la web «Etxebizitzaren auzia».
  * Sustituye a la plataforma de claude.ai donde se creó la página: carga los datos
  * (definidos en datos/espana.js y datos/donostia.js), ejecuta los cálculos y dibuja
  * cada elemento marcado con data-draw="nombre".

@@ -34,7 +34,7 @@
       mar: '#141f40', tierra: '#2a3765', linea: 'rgba(244,238,223,.3)', punto: '#f39a2e', estrella: '#f4eedf', borde: '#141f40', panel: 'rgba(244,238,223,.06)'},
   };
   const SANS = "'Inter', system-ui, sans-serif", SERIF = "'Source Serif 4', Georgia, serif";
-  const HASHTAGS = {es: '#etxebizitza #vivienda #donostia #etxebizitzarenarazoa', eu: '#etxebizitza #alokairua #donostia #etxebizitzarenarazoa'};
+  const HASHTAGS = {es: '#etxebizitza #vivienda #donostia #etxebizitzarenauzia', eu: '#etxebizitza #alokairua #donostia #etxebizitzarenauzia'};
 
   /* Textos fijos de las imágenes. Las traducciones al euskera conviene revisarlas. */
   const L = {
@@ -447,7 +447,7 @@
     }
     const eu = idioma() === 'eu';
     return {
-      kicker: eu && d.panel.id === 'espana' ? 'Espainia' : (d.panel.getAttribute('aria-label') || ''),
+      kicker: eu && d.panel.id === 'espana' ? 'Espainiar Estatua' : (d.panel.getAttribute('aria-label') || ''),
       cifra: localiza(clean(tile.querySelector('.hs-tile-v') && tile.querySelector('.hs-tile-v').textContent).replace(/^—$/, '')),
       titulo: (eu && tile.dataset.eu) || clean(tile.querySelector('.hs-tile-k').textContent),
       detalle: eu ? notaEu(tile) : nota,

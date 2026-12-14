@@ -1,4 +1,4 @@
-# Etxebizitzaren arazoa · web
+# Etxebizitzaren auzia · web
 
 Web estática (sin servidor ni base de datos) sobre la problemática de la vivienda en Donostia y España.
 
@@ -25,7 +25,7 @@ Haz doble clic en `index.html`. Se abre en el navegador y no hace falta conexió
 ### Opción 1: Netlify Drop (la más fácil)
 1. Entra en https://app.netlify.com/drop y crea una cuenta gratuita.
 2. Arrastra la carpeta `etxebizitza-web` entera a la página.
-3. En un minuto tendrás un enlace del tipo `https://nombre-aleatorio.netlify.app`. En «Site configuration → Change site name» puedes cambiar el nombre, por ejemplo `etxebizitzarenarazoa.netlify.app`.
+3. En un minuto tendrás un enlace del tipo `https://nombre-aleatorio.netlify.app`. En «Site configuration → Change site name» puedes cambiar el nombre, por ejemplo `etxebizitzarenauzia.netlify.app`.
 4. Para actualizarla, vuelve a arrastrar la carpeta en la pestaña «Deploys» del sitio.
 
 ### Opción 2: GitHub Pages
