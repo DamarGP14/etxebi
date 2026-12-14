@@ -1,0 +1,678 @@
+{
+  "_nota": "Descripción de cada tabla de datos de la web. La usan la pestaña «Datos y descargas», los CSV y los PDF. Los textos están en castellano; la traducción al euskera está en eu.json.",
+  "grupos": {
+    "estado": "Estado español y Europa",
+    "gipuzkoa": "Gipuzkoa y Euskadi",
+    "donostia": "Donostia",
+    "hoteles": "Hoteles de Donostia"
+  },
+  "columnas": {
+    "year": "Año",
+    "quarter": "Trimestre",
+    "date": "Fecha",
+    "period": "Periodo",
+    "t": "Periodo (número)",
+    "country": "País",
+    "region": "Comunidad autónoma",
+    "province": "Provincia",
+    "area": "Territorio",
+    "municipio": "Municipio",
+    "code": "Código de barrio",
+    "barrio": "Barrio",
+    "neighbourhood": "Barrio",
+    "age": "Edad media (años)",
+    "permits_thousands": "Viviendas con licencia (miles)",
+    "flat_pct": "Viven en piso (%)",
+    "house_pct": "Viven en casa (%)",
+    "tenure": "Régimen de tenencia",
+    "overburden_pct": "Gastan más del 40 % de sus ingresos en vivienda (%)",
+    "owner_pct": "Propiedad (%)",
+    "renter_market_pct": "Alquiler a precio de mercado (%)",
+    "renter_reduced_or_free_pct": "Alquiler reducido o vivienda cedida (%)",
+    "company_buyer_pct": "Compras hechas por empresas (%)",
+    "company_seller_pct": "Ventas hechas por empresas (%)",
+    "total": "Total",
+    "new_build": "Vivienda nueva",
+    "second_hand": "Vivienda de segunda mano",
+    "protected": "Vivienda protegida",
+    "general": "Índice general",
+    "yoy_pct": "Variación anual (%)",
+    "change_since_2019_pct": "Variación desde 2019 (%)",
+    "index_2015_100": "Índice (2015 = 100)",
+    "tourist_dwellings": "Viviendas turísticas",
+    "pct_of_dwellings": "Sobre el total de viviendas (%)",
+    "nominal_price_index": "Precio nominal (2015 = 100)",
+    "real_price_index": "Precio real, sin inflación (2015 = 100)",
+    "rent_index": "Alquiler (2015 = 100)",
+    "price_to_income": "Precio frente a ingresos (2015 = 100)",
+    "price_to_rent": "Precio frente a alquiler (2015 = 100)",
+    "id": "Identificador",
+    "figure": "Dato",
+    "value": "Valor",
+    "unit": "Unidad",
+    "source": "Fuente",
+    "url": "Enlace a la fuente",
+    "as_of": "Fecha del dato",
+    "news": "Noticia",
+    "news_url": "Enlace a la noticia",
+    "pais_vasco": "Índice País Vasco",
+    "espana": "Índice Estado español",
+    "pais_vasco_yoy_pct": "Variación anual País Vasco (%)",
+    "contracts": "Contratos",
+    "rent_eur_month": "Alquiler medio (€/mes)",
+    "rent_eur_m2": "Alquiler por m² (€/mes)",
+    "new_rent_2016": "Alquiler nuevo 2016 (€/mes)",
+    "new_rent_2025": "Alquiler nuevo 2025 (€/mes)",
+    "new_rent_change_2016_2025_pct": "Subida 2016-2025 (%)",
+    "new_rent_eur_month": "Alquiler de contratos nuevos (€/mes)",
+    "new_rent_eur_m2": "Alquiler de contratos nuevos (€/m² al mes)",
+    "kind": "Tipo de periodo",
+    "price_eur_m2": "Precio de compra (€/m²)",
+    "type": "Tipo",
+    "lon": "Longitud",
+    "lat": "Latitud",
+    "m2": "Superficie (m²)",
+    "capacity": "Capacidad (personas)",
+    "room_type": "Tipo de anuncio",
+    "bedrooms": "Dormitorios",
+    "accommodates": "Plazas",
+    "price_night": "Precio por noche (€)",
+    "price_per_bedroom": "Precio por noche y dormitorio (€)",
+    "first_review_year": "Año de la primera reseña",
+    "est_occupancy_days": "Noches ocupadas al año (estimación)",
+    "host_listings": "Anuncios del mismo anfitrión",
+    "licensed": "Con número de licencia",
+    "minimum_nights": "Noches mínimas",
+    "hotel_establishments_avg": "Hoteles abiertos (media del año)",
+    "hotel_beds_avg": "Plazas hoteleras (media del año)",
+    "overnight_stays": "Pernoctaciones",
+    "travellers": "Viajeros",
+    "name": "Nombre",
+    "before": "Antes",
+    "after": "Ahora",
+    "status": "Estado",
+    "note": "Nota",
+    "primary": "Fuente original",
+    "primary_url": "Enlace a la fuente original",
+    "event": "Medida",
+    "renta_persona": "Renta por persona (€/año)",
+    "renta_18_39": "Renta de 18 a 39 años (€/año)",
+    "renta_40_64": "Renta de 40 a 64 años (€/año)",
+    "renta_familia": "Renta por hogar (€/año)",
+    "renta_espanola": "Renta de nacionalidad española (€/año)",
+    "renta_extranjera": "Renta de nacionalidad extranjera (€/año)",
+    "salario_medio": "Salario medio (€/año)",
+    "salario_p10": "Salario del 10 % peor pagado (€/año)",
+    "salario_p25": "Salario del 25 % peor pagado (€/año)",
+    "salario_mediano": "Salario mediano (€/año)",
+    "salario_p75": "Salario del 25 % mejor pagado (€/año)",
+    "salario_p90": "Salario del 10 % mejor pagado (€/año)",
+    "poblacion": "Población",
+    "contratos_nuevos": "Contratos nuevos",
+    "habitual": "Contratos de vivienda habitual",
+    "temporada": "Contratos de temporada",
+    "p0_19": "De 0 a 19 años",
+    "p20_39": "De 20 a 39 años",
+    "p40_64": "De 40 a 64 años",
+    "p65": "De 65 años o más",
+    "pct_20_39": "De 20 a 39 años (%)",
+    "pct_65": "De 65 años o más (%)",
+    "ejecucion_hipotecaria": "Por impago de hipoteca",
+    "impago_alquiler": "Por impago de alquiler",
+    "otros": "Otros",
+    "vpo_5y_per_1000": "VPO terminadas en 5 años por cada 1.000 habitantes",
+    "viviendas_no_principales": "Viviendas sin nadie empadronado",
+    "nombre": "Nombre",
+    "tipo": "Tipo",
+    "categoria": "Categoría (estrellas)",
+    "plazas": "Plazas",
+    "apertura": "Año de apertura",
+    "fuente_apertura": "Fuente del año de apertura",
+    "adr_eur": "Precio medio por habitación y noche (€)",
+    "meses": "Meses con datos",
+    "mes": "Mes",
+    "month": "Mes"
+  },
+  "valores": {
+    "Spain": "Estado español",
+    "EU-27": "UE-27",
+    "Germany": "Alemania",
+    "France": "Francia",
+    "Italy": "Italia",
+    "Netherlands": "Países Bajos",
+    "Portugal": "Portugal",
+    "Sweden": "Suecia",
+    "OWN_L": "Propietario con hipoteca",
+    "OWN_NL": "Propietario sin hipoteca",
+    "RENT_MKT": "Alquiler a precio de mercado",
+    "RENT_FR": "Alquiler reducido o cedida",
+    "TOTAL": "Total",
+    "Y15-29": "15 a 29 años",
+    "Entire home/apt": "Piso entero",
+    "Private room": "Habitación privada",
+    "Shared room": "Habitación compartida",
+    "Hotel room": "Habitación de hotel",
+    "True": "Sí",
+    "False": "No"
+  },
+  "conjuntos": {
+    "ine_house_prices": {
+      "grupo": "estado",
+      "titulo": "Precio de la vivienda en el Estado español por trimestre",
+      "descripcion": "Índice de Precios de Vivienda del INE (base: media de 2015 = 100 en origen; la web lo muestra tal cual). Vivienda nueva, de segunda mano y total, y variación anual.",
+      "fuente": "INE, Índice de Precios de Vivienda (tabla 80270)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80270",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral"
+    },
+    "ine_prices_by_region": {
+      "grupo": "estado",
+      "titulo": "Precio de la vivienda por comunidad autónoma",
+      "descripcion": "Variación anual del último trimestre y variación acumulada desde el mismo trimestre de 2019.",
+      "fuente": "INE, Índice de Precios de Vivienda (tabla 80270)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80270",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral"
+    },
+    "ine_rent_index_by_region": {
+      "grupo": "estado",
+      "titulo": "Precio del alquiler por comunidad autónoma",
+      "descripcion": "Índice de Precios de la Vivienda en Alquiler del INE (2015 = 100) y variación anual. «Estado español» es el total nacional. El País Vasco y Navarra no están incluidos porque el INE no tiene sus datos fiscales.",
+      "fuente": "INE, Índice de Precios de Vivienda en Alquiler (tabla 59057)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59057",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "pivot": {
+        "filas": "region",
+        "columnas": "year",
+        "valores": [
+          "index_2015_100"
+        ]
+      }
+    },
+    "ine_home_sales_annual": {
+      "grupo": "estado",
+      "titulo": "Compraventas de vivienda en el Estado español por año",
+      "descripcion": "Viviendas vendidas cada año completo: total, nuevas, de segunda mano y protegidas.",
+      "fuente": "INE, Estadística de Transmisiones de Derechos de la Propiedad (tabla 6150)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=6150",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual (se suma por año)"
+    },
+    "ine_company_buyers": {
+      "grupo": "estado",
+      "titulo": "Compras y ventas de vivienda hechas por empresas",
+      "descripcion": "Porcentaje de compraventas en las que compra o vende una persona jurídica (empresa u otra entidad).",
+      "fuente": "INE, Estadística de Transmisiones de Derechos de la Propiedad (tabla 50256)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=50256",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual (se promedia por año)"
+    },
+    "ine_tourist_dwellings_spain": {
+      "grupo": "estado",
+      "titulo": "Viviendas turísticas en el Estado español",
+      "descripcion": "Viviendas anunciadas en las grandes plataformas, contadas por el INE en febrero y agosto de cada año, y su peso sobre el total de viviendas.",
+      "fuente": "INE, Medición del número de viviendas turísticas (tablas 39364 y 39365)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39364",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral"
+    },
+    "ine_tourist_dwellings_by_region": {
+      "grupo": "estado",
+      "titulo": "Viviendas turísticas por comunidad autónoma",
+      "descripcion": "Último recuento del INE por comunidad autónoma.",
+      "fuente": "INE, Medición del número de viviendas turísticas (tablas 39364 y 39365)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39364",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral"
+    },
+    "ine_tourist_dwellings_top_provinces": {
+      "grupo": "estado",
+      "titulo": "Las 12 provincias con más peso de vivienda turística",
+      "descripcion": "Último recuento del INE, ordenado por el porcentaje de viviendas turísticas sobre el total.",
+      "fuente": "INE, Medición del número de viviendas turísticas (tablas 39364 y 39365)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39365",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral"
+    },
+    "oecd_house_price_ratios": {
+      "grupo": "estado",
+      "titulo": "Precio de la vivienda frente a ingresos y alquileres (OCDE)",
+      "descripcion": "Indicadores de la OCDE por país y año, con 2015 = 100: precio nominal, precio real (sin inflación), alquiler, precio frente a ingresos y precio frente a alquiler.",
+      "fuente": "OCDE, Analytical house price indicators",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/ESP.A..?format=csvfilewithlabels",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "pivot": {
+        "filas": "year",
+        "columnas": "country",
+        "valores": [
+          "nominal_price_index",
+          "real_price_index",
+          "rent_index",
+          "price_to_income",
+          "price_to_rent"
+        ]
+      }
+    },
+    "eurostat_overburden_by_tenure": {
+      "grupo": "estado",
+      "titulo": "Población que gasta más del 40 % de sus ingresos en vivienda, por régimen de tenencia",
+      "descripcion": "Tasa de sobrecarga por gastos de vivienda de Eurostat, por país, año y régimen de tenencia (propietarios con y sin hipoteca, alquiler de mercado, alquiler reducido o cedida, total).",
+      "fuente": "Eurostat (ilc_lvho07c)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07c/default/table",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "pivot": {
+        "filas": "year",
+        "columnas": "country",
+        "valores": [
+          "overburden_pct"
+        ],
+        "separar": "tenure"
+      }
+    },
+    "eurostat_overburden_young": {
+      "grupo": "estado",
+      "titulo": "Sobrecarga por gastos de vivienda: total y jóvenes de 15 a 29 años",
+      "descripcion": "Porcentaje de la población que gasta más del 40 % de sus ingresos en vivienda, para toda la población y para los jóvenes de 15 a 29 años.",
+      "fuente": "Eurostat (ilc_lvho07a)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "pivot": {
+        "filas": "year",
+        "columnas": "country",
+        "valores": [
+          "overburden_pct"
+        ],
+        "separar": "age"
+      }
+    },
+    "eurostat_tenure": {
+      "grupo": "estado",
+      "titulo": "Propiedad y alquiler por país",
+      "descripcion": "Reparto de la población según viva en vivienda propia, de alquiler a precio de mercado o de alquiler reducido o cedida. Último año disponible.",
+      "fuente": "Eurostat (ilc_lvho02)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho02/default/table",
+      "actualizacion": "auto",
+      "frecuencia": "Anual"
+    },
+    "eurostat_dwelling_type": {
+      "grupo": "estado",
+      "titulo": "Piso o casa, por país",
+      "descripcion": "Porcentaje de la población que vive en un piso o en una casa. Último año disponible.",
+      "fuente": "Eurostat (ilc_lvho01)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho01/default/table",
+      "actualizacion": "auto",
+      "frecuencia": "Anual"
+    },
+    "eurostat_age_leaving_home": {
+      "grupo": "estado",
+      "titulo": "Edad media a la que los jóvenes se van de casa de sus padres",
+      "descripcion": "Estimación de Eurostat por país y año.",
+      "fuente": "Eurostat (yth_demo_030)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "pivot": {
+        "filas": "year",
+        "columnas": "country",
+        "valores": [
+          "age"
+        ]
+      }
+    },
+    "eurostat_building_permits_spain": {
+      "grupo": "estado",
+      "titulo": "Viviendas con licencia de obra en el Estado español por año",
+      "descripcion": "Viviendas nuevas autorizadas cada año, en miles.",
+      "fuente": "Eurostat (sts_cobp_a)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_a/default/table",
+      "actualizacion": "auto",
+      "frecuencia": "Anual"
+    },
+    "reference_figures": {
+      "grupo": "estado",
+      "titulo": "Cifras de referencia del Estado (informes y noticias)",
+      "descripcion": "Cifras sacadas de informes y noticias e introducidas a mano, cada una con su fuente original y, si se conoció por una noticia, también la noticia.",
+      "fuente": "Banco de España, INE (Censo 2021), Housing Europe, Funcas, Colegio de Registradores, Fedea, idealista",
+      "url": "",
+      "actualizacion": "manual",
+      "frecuencia": "Cuando sale un informe nuevo"
+    },
+    "gip_precios_pv": {
+      "grupo": "gipuzkoa",
+      "titulo": "Precio de la vivienda en el País Vasco y en el Estado español por trimestre",
+      "descripcion": "Índice de Precios de Vivienda del INE para el País Vasco comparado con el del Estado español, y variación anual del País Vasco.",
+      "fuente": "INE, Índice de Precios de Vivienda (tabla 80270)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80270",
+      "actualizacion": "auto",
+      "frecuencia": "Trimestral"
+    },
+    "gip_compraventas": {
+      "grupo": "gipuzkoa",
+      "titulo": "Compraventas de vivienda en Gipuzkoa por año",
+      "descripcion": "Viviendas vendidas cada año completo en Gipuzkoa: total, nuevas y de segunda mano.",
+      "fuente": "INE, Estadística de Transmisiones de Derechos de la Propiedad (tabla 6150)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=6150",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual (se suma por año)"
+    },
+    "gip_viviendas_turisticas": {
+      "grupo": "gipuzkoa",
+      "titulo": "Viviendas turísticas en Donostia y Gipuzkoa",
+      "descripcion": "Recuento semestral del INE a partir de las plataformas.",
+      "fuente": "INE, Medición del número de viviendas turísticas (tablas 39363 a 39366)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39364",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral",
+      "pivot": {
+        "filas": "period",
+        "columnas": "area",
+        "valores": [
+          "tourist_dwellings",
+          "pct_of_dwellings"
+        ]
+      }
+    },
+    "gip_alquiler_barrios": {
+      "grupo": "gipuzkoa",
+      "titulo": "Alquiler por barrio de Donostia, 2025 (resumen)",
+      "descripcion": "Contratos en curso, alquiler medio y por m² a 31 de diciembre de 2025, y alquiler de los contratos nuevos de 2016 y 2025 con su subida.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL) 2025",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual (informe en PDF)",
+      "periodo": "2025"
+    },
+    "gip_referencia": {
+      "grupo": "gipuzkoa",
+      "titulo": "Cifras de referencia de Gipuzkoa (informes y noticias)",
+      "descripcion": "Cifras sacadas de informes y noticias e introducidas a mano, cada una con su fuente.",
+      "fuente": "COAPI Gipuzkoa, Gobierno Vasco (EMAL)",
+      "url": "",
+      "actualizacion": "manual",
+      "frecuencia": "Cuando sale un informe nuevo"
+    },
+    "dss_referencia": {
+      "grupo": "donostia",
+      "titulo": "Cifras de referencia de Donostia (informes y noticias)",
+      "descripcion": "Cifras sacadas de informes oficiales y noticias e introducidas a mano, cada una con su fuente.",
+      "fuente": "Ayuntamiento de Donostia, Gobierno Vasco, Etxebide, Observatorio Vasco de la Juventud, INE (Censo 2011), Ministerio de Consumo e IFS-CSIC, idealista",
+      "url": "",
+      "actualizacion": "manual",
+      "frecuencia": "Cuando sale un informe nuevo",
+      "periodo": "2026"
+    },
+    "dss_alquiler_ciudad": {
+      "grupo": "donostia",
+      "titulo": "Alquiler de los contratos nuevos en Donostia",
+      "descripcion": "Alquiler medio de los contratos firmados cada año (2016 a 2023) y cada trimestre (desde 2024), al mes y por m².",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Trimestral (informes en PDF)"
+    },
+    "dss_alquiler_barrio": {
+      "grupo": "donostia",
+      "titulo": "Alquiler de los contratos en curso por barrio",
+      "descripcion": "Alquiler medio al mes y por m² y número de contratos en curso a 31 de diciembre, por barrio y año.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual (informe en PDF)",
+      "pivot": {
+        "filas": "barrio",
+        "columnas": "year",
+        "valores": [
+          "rent_eur_month",
+          "rent_eur_m2",
+          "contracts"
+        ]
+      }
+    },
+    "dss_alquiler_nuevos_barrio": {
+      "grupo": "donostia",
+      "titulo": "Alquiler de los contratos nuevos por barrio",
+      "descripcion": "Alquiler medio al mes de los contratos firmados cada año, por barrio.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual (informe en PDF)",
+      "pivot": {
+        "filas": "barrio",
+        "columnas": "year",
+        "valores": [
+          "new_rent_eur_month"
+        ]
+      }
+    },
+    "dss_alquiler_entorno": {
+      "grupo": "donostia",
+      "titulo": "Alquiler de los contratos nuevos en Donostia y su comarca",
+      "descripcion": "Alquiler medio al mes de los contratos nuevos por municipio y año.",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual (informe en PDF)",
+      "pivot": {
+        "filas": "municipio",
+        "columnas": "year",
+        "valores": [
+          "new_rent_eur_month"
+        ]
+      }
+    },
+    "dss_contratos_nuevos": {
+      "grupo": "donostia",
+      "titulo": "Contratos de alquiler nuevos firmados cada año en Donostia",
+      "descripcion": "Número de contratos de alquiler libre firmados en el año (fianzas depositadas).",
+      "fuente": "Gobierno Vasco, Estadística del Mercado de Alquiler (EMAL)",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/informe_emal_2025t4/es_def/Informe-EMAL-anual-2025_cas.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Anual (informe en PDF)"
+    },
+    "dss_temporada_gip": {
+      "grupo": "donostia",
+      "titulo": "Contratos de alquiler de temporada y de vivienda habitual en Gipuzkoa",
+      "descripcion": "Contratos en curso de cada tipo, por año.",
+      "fuente": "Ministerio de Consumo y CSIC, informe sobre el alquiler de temporada",
+      "url": "https://www.dsca.gob.es/sites/default/files/consumo_masinfo/Informe4-El_alquiler_de_temporada.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual"
+    },
+    "dss_compraventa_ciudad": {
+      "grupo": "donostia",
+      "titulo": "Precio de compra por m² en Donostia",
+      "descripcion": "Precio medio de las viviendas vendidas en los 12 meses anteriores.",
+      "fuente": "Gobierno Vasco, informes del mercado inmobiliario con datos de Registradores",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/sectorvivienda_ecvi_2025t4/es_def/Euskadi-25T4.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Trimestral (informes en PDF)"
+    },
+    "dss_compraventa_barrio": {
+      "grupo": "donostia",
+      "titulo": "Precio de compra por m² por barrio",
+      "descripcion": "Precio medio de las viviendas vendidas en los 12 meses anteriores; solo barrios con al menos 30 ventas.",
+      "fuente": "Gobierno Vasco, informes del mercado inmobiliario con datos de Registradores",
+      "url": "https://www.euskadi.eus/contenidos/documentacion/sectorvivienda_ecvi_2025t4/es_def/Euskadi-25T4.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Trimestral (informes en PDF)",
+      "pivot": {
+        "filas": "barrio",
+        "columnas": "period",
+        "valores": [
+          "price_eur_m2"
+        ],
+        "orden": "t"
+      }
+    },
+    "dss_renta": {
+      "grupo": "donostia",
+      "titulo": "Renta disponible en Donostia",
+      "descripcion": "Renta disponible media (después de impuestos) por persona, por edad, por hogar y por nacionalidad.",
+      "fuente": "Eustat, vía datos abiertos del Ayuntamiento de Donostia",
+      "url": "https://www.donostia.eus/datosabiertos/catalogo/eustat_renta",
+      "actualizacion": "manual",
+      "frecuencia": "Anual (datos abiertos sin API estable)"
+    },
+    "dss_renta_barrio": {
+      "grupo": "donostia",
+      "titulo": "Renta disponible por barrio",
+      "descripcion": "Renta disponible media por persona y de 18 a 39 años, por barrio y año.",
+      "fuente": "Eustat, vía datos abiertos del Ayuntamiento de Donostia",
+      "url": "https://www.donostia.eus/datosabiertos/catalogo/eustat_renta",
+      "actualizacion": "manual",
+      "frecuencia": "Anual (datos abiertos sin API estable)",
+      "pivot": {
+        "filas": "barrio",
+        "columnas": "year",
+        "valores": [
+          "renta_persona",
+          "renta_18_39"
+        ]
+      }
+    },
+    "dss_salario_pv": {
+      "grupo": "donostia",
+      "titulo": "Salario bruto anual en el País Vasco",
+      "descripcion": "Salario medio, mediano y por tramos (percentiles 10, 25, 75 y 90) en el País Vasco.",
+      "fuente": "INE, Encuesta Anual de Estructura Salarial (tabla 28191)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=28191",
+      "actualizacion": "auto",
+      "frecuencia": "Anual"
+    },
+    "dss_poblacion": {
+      "grupo": "donostia",
+      "titulo": "Población de Donostia",
+      "descripcion": "Población empadronada a 1 de enero.",
+      "fuente": "INE, padrón municipal (tabla 2873)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2873",
+      "actualizacion": "auto",
+      "frecuencia": "Anual"
+    },
+    "dss_padron_barrio": {
+      "grupo": "donostia",
+      "titulo": "Población por edad y barrio",
+      "descripcion": "Población empadronada por grupo de edad, por barrio y año. «Donostia» es el total de la ciudad.",
+      "fuente": "Ayuntamiento de Donostia, padrón por edad y barrio (datos abiertos)",
+      "url": "https://www.donostia.eus/datosabiertos/catalogo/demografia-piramideedad",
+      "actualizacion": "manual",
+      "frecuencia": "Anual (datos abiertos sin API estable)"
+    },
+    "dss_desahucios": {
+      "grupo": "donostia",
+      "titulo": "Desahucios en el partido judicial de Donostia",
+      "descripcion": "Lanzamientos practicados cada año, por causa.",
+      "fuente": "Consejo General del Poder Judicial, efectos de la crisis en los órganos judiciales",
+      "url": "https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estudios-e-Informes/Efecto-de-la-Crisis-en-los-organos-judiciales/",
+      "actualizacion": "manual",
+      "frecuencia": "Trimestral (hoja de cálculo)"
+    },
+    "dss_vpo_udalmap": {
+      "grupo": "donostia",
+      "titulo": "Vivienda protegida terminada en Donostia",
+      "descripcion": "Viviendas de protección oficial terminadas en los últimos cinco años por cada 1.000 habitantes.",
+      "fuente": "Gobierno Vasco, Udalmap (indicador 73)",
+      "url": "https://www.euskadi.eus/web01-a2kulond/es/contenidos/estadistica/udalmap_indicador_73/es_def/index.shtml",
+      "actualizacion": "manual",
+      "frecuencia": "Anual"
+    },
+    "dss_no_principales": {
+      "grupo": "donostia",
+      "titulo": "Viviendas sin nadie empadronado en Donostia",
+      "descripcion": "Incluye segundas residencias, viviendas vacías y viviendas usadas para actividades económicas.",
+      "fuente": "Ayuntamiento de Donostia, memoria de la zona tensionada (Estadística Municipal de Viviendas)",
+      "url": "https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual"
+    },
+    "dss_hoteles_ine": {
+      "grupo": "donostia",
+      "titulo": "Hoteles, plazas, viajeros y pernoctaciones en Donostia",
+      "descripcion": "Media anual de hoteles abiertos y de plazas, y total de viajeros y pernoctaciones.",
+      "fuente": "INE, Encuesta de Ocupación Hotelera (tabla 2076)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2076",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual (se resume por año)"
+    },
+    "dss_vt_ine": {
+      "grupo": "donostia",
+      "titulo": "Viviendas turísticas en Donostia (INE)",
+      "descripcion": "Recuento semestral del INE a partir de las plataformas y su peso sobre el total de viviendas.",
+      "fuente": "INE, Medición del número de viviendas turísticas",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39364",
+      "actualizacion": "auto",
+      "frecuencia": "Semestral"
+    },
+    "dss_vut_registro": {
+      "grupo": "donostia",
+      "titulo": "Pisos y habitaciones turísticos registrados en Donostia",
+      "descripcion": "Cada fila es un piso o una habitación de uso turístico que sigue activo en el registro vasco (REATE), con su año de alta, barrio, superficie y capacidad.",
+      "fuente": "Gobierno Vasco, registro de empresas y actividades turísticas (REATE), Open Data Euskadi",
+      "url": "https://opendata.euskadi.eus/catalogo/-/viviendas-y-habitaciones-de-vivienda-particular-para-uso-turistico-en-euskadi/",
+      "actualizacion": "manual",
+      "frecuencia": "Continua (hay que situar cada piso en el callejero)"
+    },
+    "dss_airbnb": {
+      "grupo": "donostia",
+      "titulo": "Anuncios de Airbnb en Donostia",
+      "descripcion": "Cada fila es un anuncio activo en septiembre de 2026: tipo, plazas, precio, año de la primera reseña, ocupación estimada, número de anuncios del anfitrión y si tiene licencia.",
+      "fuente": "Inside Airbnb (licencia CC BY 4.0)",
+      "url": "https://insideairbnb.com/get-the-data/",
+      "actualizacion": "manual",
+      "frecuencia": "Trimestral (copia de Inside Airbnb)",
+      "periodo": "2026-09"
+    },
+    "dss_cambios_uso": {
+      "grupo": "donostia",
+      "titulo": "Edificios y suelo público que han cambiado de uso",
+      "descripcion": "Casos documentados de edificios y parcelas públicas destinados a hoteles, residencias de lujo o sedes privadas. No es una lista completa.",
+      "fuente": "Prensa y documentos municipales (cada caso lleva su fuente)",
+      "url": "",
+      "actualizacion": "manual",
+      "frecuencia": "Cuando hay casos nuevos",
+      "periodo": "2026"
+    },
+    "dss_politica": {
+      "grupo": "donostia",
+      "titulo": "Medidas del Ayuntamiento sobre alojamiento turístico",
+      "descripcion": "Medidas por año, con la noticia y la fuente original cuando se ha encontrado.",
+      "fuente": "Prensa y documentos municipales (cada medida lleva su fuente)",
+      "url": "",
+      "actualizacion": "manual",
+      "frecuencia": "Cuando hay medidas nuevas"
+    },
+    "dss_hoteles_geo": {
+      "grupo": "hoteles",
+      "titulo": "Hoteles de Donostia",
+      "descripcion": "Cada fila es un hotel, hostal o pensión registrado: categoría, plazas, barrio, ubicación y año de apertura. Sin año: ya existía antes de 2016. Parte de los años de apertura son estimaciones.",
+      "fuente": "Gobierno Vasco, Open Data Euskadi, «Hoteles de Euskadi»; año de apertura: ficha de turismo.euskadi.eus, prensa o estimación",
+      "url": "https://opendata.euskadi.eus/catalogo/-/alojamientos-turisticos-de-euskadi/",
+      "actualizacion": "manual",
+      "frecuencia": "Continua"
+    },
+    "hoteles_precio_anual": {
+      "grupo": "hoteles",
+      "titulo": "Precio medio de una habitación de hotel en Donostia por año",
+      "descripcion": "Tarifa media diaria (precio por habitación ocupada y noche). Mediana de los 12 meses del año; solo años completos.",
+      "fuente": "INE, Indicadores de Rentabilidad del Sector Hotelero (tabla 46298)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=46298",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual"
+    },
+    "hoteles_precio_mensual": {
+      "grupo": "hoteles",
+      "titulo": "Precio medio de una habitación de hotel en Donostia por mes",
+      "descripcion": "Tarifa media diaria de cada mes (precio por habitación ocupada y noche).",
+      "fuente": "INE, Indicadores de Rentabilidad del Sector Hotelero (tabla 46298)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=46298",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual"
+    }
+  },
+  "no_tabular": [
+    "dss_barrios_geo"
+  ]
+}

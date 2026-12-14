@@ -103,10 +103,13 @@
     if (!m) return NaN;
     return parseFloat(m[0].replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
   };
+  /* Atzizkia urteari: 2025eko, 2026ko (bat, bost eta hamar(r)-ekin amaitzen direnak: -eko) */
+  const urtekoa = (y) => { const s = String(y); return /[15]$/.test(s) || /[13579]0$/.test(s) ? 'eko' : 'ko'; };
   /* «12,5 %» de la web pasa a «% 12,5» en euskera */
   const localiza = (txt) => {
     if (idioma() !== 'eu') return txt;
-    return txt.replace(/^([+−-]?[\d.,]+)\s*%$/, '% $1').replace(/\saños$/, ' urte');
+    return txt.replace(/^([+−-]?[\d.,]+)\s*%$/, '% $1').replace(/\saños$/, ' urte')
+      .replace(/(\d)\.º trimestre de (\d{4})/g, (_, q, y) => y + urtekoa(y) + ' ' + q + '. hiruhilekoa');
   };
 
   /* ---------- Utilidades de dibujo ---------- */

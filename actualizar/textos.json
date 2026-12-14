@@ -1,0 +1,1252 @@
+{
+  "_nota": "Textos propios del informe en PDF, en castellano (es) y en euskera (eu). Las cifras entre llaves {tabla:columna:fila:formato} se rellenan con los datos de la web al generar el PDF.",
+  "meses": {
+    "es": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "eu": [
+      "urtarrila",
+      "otsaila",
+      "martxoa",
+      "apirila",
+      "maiatza",
+      "ekaina",
+      "uztaila",
+      "abuztua",
+      "iraila",
+      "urria",
+      "azaroa",
+      "abendua"
+    ]
+  },
+  "etiquetas": {
+    "titulo_doc": {
+      "es": "Etxebizitzaren auzia · Informe completo",
+      "eu": "Etxebizitzaren auzia · Txosten osoa"
+    },
+    "kicker": {
+      "es": "Problemática de la vivienda · Estado español y Donostia",
+      "eu": "Etxebizitzaren arazoak · Espainiar Estatua eta Donostia"
+    },
+    "subtitulo": {
+      "es": "Informe completo: todos los datos de la web, ordenados para consultarlos rápido y preparar una charla",
+      "eu": "Txosten osoa: webguneko datu guztiak, azkar kontsultatzeko eta hitzaldi bat prestatzeko antolatuta"
+    },
+    "datos_a": {
+      "es": "Datos actualizados el",
+      "eu": "Datuak eguneratuta:"
+    },
+    "comprobado": {
+      "es": "fuentes comprobadas el",
+      "eu": "iturriak egiaztatuta:"
+    },
+    "como_usar": {
+      "es": "Cómo usar este documento",
+      "eu": "Nola erabili dokumentu hau"
+    },
+    "indice": {
+      "es": "Índice",
+      "eu": "Aurkibidea"
+    },
+    "cifras_clave": {
+      "es": "Cifras clave",
+      "eu": "Datu nagusiak"
+    },
+    "cifras_intro": {
+      "es": "Las cifras destacadas de la web en una sola tabla. Cada una se explica con detalle en su apartado.",
+      "eu": "Webguneko datu nabarmenenak taula bakarrean. Bakoitza bere atalean azaltzen da xehetasunez."
+    },
+    "estado": {
+      "es": "Estado español",
+      "eu": "Espainiar Estatua"
+    },
+    "ambito": {
+      "es": "Ámbito",
+      "eu": "Eremua"
+    },
+    "dato": {
+      "es": "Dato",
+      "eu": "Datua"
+    },
+    "cifra": {
+      "es": "Cifra",
+      "eu": "Zifra"
+    },
+    "detalle": {
+      "es": "Periodo, comparación y fuente",
+      "eu": "Aldia, konparazioa eta iturria"
+    },
+    "fuentes": {
+      "es": "Fuentes",
+      "eu": "Iturriak"
+    },
+    "fuente": {
+      "es": "Fuente",
+      "eu": "Iturria"
+    },
+    "fuente_original": {
+      "es": "Fuente original",
+      "eu": "Jatorrizko iturria"
+    },
+    "noticia": {
+      "es": "Noticia",
+      "eu": "Albistea"
+    },
+    "datos_grafico": {
+      "es": "Datos del gráfico",
+      "eu": "Grafikoaren datuak"
+    },
+    "datos_capa": {
+      "es": "Datos de todos los años, por barrio",
+      "eu": "Urte guztietako datuak, auzoka"
+    },
+    "concepto": {
+      "es": "Concepto",
+      "eu": "Kontzeptua"
+    },
+    "valor": {
+      "es": "Valor",
+      "eu": "Balioa"
+    },
+    "periodo": {
+      "es": "Periodo",
+      "eu": "Aldia"
+    },
+    "diferencia": {
+      "es": "Diferencia",
+      "eu": "Aldea"
+    },
+    "cambio": {
+      "es": "Cambio",
+      "eu": "Aldaketa"
+    },
+    "fecha": {
+      "es": "Fecha",
+      "eu": "Data"
+    },
+    "que_paso": {
+      "es": "Qué pasó",
+      "eu": "Zer gertatu zen"
+    },
+    "anio": {
+      "es": "Año",
+      "eu": "Urtea"
+    },
+    "caso": {
+      "es": "Caso",
+      "eu": "Kasua"
+    },
+    "antes": {
+      "es": "Antes",
+      "eu": "Lehen"
+    },
+    "ahora": {
+      "es": "Ahora",
+      "eu": "Orain"
+    },
+    "situacion": {
+      "es": "Situación",
+      "eu": "Egoera"
+    },
+    "nota": {
+      "es": "Nota",
+      "eu": "Oharra"
+    },
+    "medida": {
+      "es": "Medida",
+      "eu": "Neurria"
+    },
+    "mapa": {
+      "es": "Mapa de Donostia por barrios",
+      "eu": "Donostiako mapa, auzoka"
+    },
+    "mapa_intro": {
+      "es": "La pestaña «Mapas» de la web permite elegir un dato y moverse por los años. Aquí está cada capa del mapa en su último año, y debajo una tabla con los valores de todos los barrios en todos los años disponibles.",
+      "eu": "Webguneko «Mapak» fitxan datu bat aukeratu eta urteetan zehar mugi daiteke. Hemen mapako geruza bakoitza dago bere azken urtean, eta azpian auzo guztien balioak dituen taula bat, eskuragarri dauden urte guztietakoak."
+    },
+    "mapa_de": {
+      "es": "Año mostrado:",
+      "eu": "Erakutsitako urtea:"
+    },
+    "barrio": {
+      "es": "Barrio",
+      "eu": "Auzoa"
+    },
+    "pisos": {
+      "es": "Pisos",
+      "eu": "Etxebizitzak"
+    },
+    "habitaciones": {
+      "es": "Habitaciones",
+      "eu": "Logelak"
+    },
+    "total": {
+      "es": "Total",
+      "eu": "Guztira"
+    },
+    "plazas": {
+      "es": "Plazas",
+      "eu": "Plazak"
+    },
+    "tipo_anuncio": {
+      "es": "Tipo de anuncio",
+      "eu": "Iragarki mota"
+    },
+    "anuncios": {
+      "es": "Anuncios",
+      "eu": "Iragarkiak"
+    },
+    "pct": {
+      "es": "% del total",
+      "eu": "Guztizkoaren %"
+    },
+    "anio_resena": {
+      "es": "Año de la primera reseña",
+      "eu": "Lehen iruzkinaren urtea"
+    },
+    "sin_resenas": {
+      "es": "Sin reseñas",
+      "eu": "Iruzkinik gabe"
+    },
+    "anuncios_anfitrion": {
+      "es": "Anuncios que tiene el mismo anfitrión",
+      "eu": "Ostalari berak dituen iragarkiak"
+    },
+    "anf0": {
+      "es": "Solo uno",
+      "eu": "Bakarra"
+    },
+    "anf1": {
+      "es": "De 2 a 4",
+      "eu": "2tik 4ra"
+    },
+    "anf2": {
+      "es": "De 5 a 9",
+      "eu": "5etik 9ra"
+    },
+    "anf3": {
+      "es": "10 o más",
+      "eu": "10 edo gehiago"
+    },
+    "noches_min": {
+      "es": "Noches mínimas de estancia",
+      "eu": "Gutxieneko gau kopurua"
+    },
+    "noch0": {
+      "es": "Menos de 7",
+      "eu": "7 baino gutxiago"
+    },
+    "noch1": {
+      "es": "De 7 a 30",
+      "eu": "7tik 30era"
+    },
+    "noch2": {
+      "es": "31 o más (alquiler de un mes o más)",
+      "eu": "31 edo gehiago (hilabete edo gehiagoko alokairua)"
+    },
+    "licencia": {
+      "es": "Con número de licencia",
+      "eu": "Lizentzia-zenbakiarekin"
+    },
+    "mediana": {
+      "es": "Valor del medio (mediana)",
+      "eu": "Erdiko balioa (mediana)"
+    },
+    "precio_noche": {
+      "es": "Precio por noche",
+      "eu": "Gaueko prezioa"
+    },
+    "precio_dorm": {
+      "es": "Precio por noche y dormitorio",
+      "eu": "Gaueko eta logelako prezioa"
+    },
+    "ocupacion": {
+      "es": "Noches ocupadas al año (estimación)",
+      "eu": "Urtean okupatutako gauak (zenbatespena)"
+    },
+    "ver_cambios": {
+      "es": "Cada caso está en la tabla del apartado «Cambios de uso» de Donostia, con su fuente.",
+      "eu": "Kasu bakoitza Donostiako «Erabilera-aldaketak» ataleko taulan dago, bere iturriarekin."
+    },
+    "hoteles": {
+      "es": "Hoteles de Donostia",
+      "eu": "Donostiako hotelak"
+    },
+    "hoteles_intro": {
+      "es": "Datos de los hoteles que usa la pestaña Propa: precio medio de una habitación por noche y lista de los hoteles, hostales y pensiones registrados, con su barrio y su año de apertura.",
+      "eu": "Propa fitxak erabiltzen dituen hotelen datuak: logela baten batez besteko prezioa gaueko, eta erregistratutako hotel, ostatu eta pentsioen zerrenda, auzoarekin eta irekiera-urtearekin."
+    },
+    "hoteles_precio": {
+      "es": "Precio medio de una habitación de hotel por noche",
+      "eu": "Hotel-logela baten batez besteko prezioa gaueko"
+    },
+    "precio_hab": {
+      "es": "Precio por habitación y noche",
+      "eu": "Logela eta gaueko prezioa"
+    },
+    "hoteles_barrio": {
+      "es": "Establecimientos y plazas por barrio",
+      "eu": "Establezimenduak eta plazak auzoka"
+    },
+    "establecimientos": {
+      "es": "Establecimientos",
+      "eu": "Establezimenduak"
+    },
+    "abiertos_2016": {
+      "es": "Abiertos desde 2016",
+      "eu": "2016tik irekiak"
+    },
+    "hoteles_lista": {
+      "es": "Lista de establecimientos",
+      "eu": "Establezimenduen zerrenda"
+    },
+    "hoteles_lista_nota": {
+      "es": "Ordenados por barrio. «Antes de 2016»: ya existía en 2016. Parte de los años de apertura son estimaciones.",
+      "eu": "Auzoka ordenatuta. «2016 baino lehen»: 2016an bazegoen. Irekiera-urteetako batzuk zenbatespenak dira."
+    },
+    "nombre": {
+      "es": "Nombre",
+      "eu": "Izena"
+    },
+    "tipo": {
+      "es": "Tipo",
+      "eu": "Mota"
+    },
+    "estrellas": {
+      "es": "Estrellas",
+      "eu": "Izarrak"
+    },
+    "apertura": {
+      "es": "Apertura",
+      "eu": "Irekiera"
+    },
+    "antes_2016": {
+      "es": "Antes de 2016",
+      "eu": "2016 baino lehen"
+    },
+    "fuentes_tit": {
+      "es": "Fuentes útiles",
+      "eu": "Iturri erabilgarriak"
+    },
+    "que_tiene": {
+      "es": "Qué se encuentra",
+      "eu": "Zer aurki daiteke"
+    },
+    "enlace": {
+      "es": "Enlace",
+      "eu": "Esteka"
+    },
+    "cifras_ref": {
+      "es": "Cifras de referencia: de dónde sale cada dato introducido a mano",
+      "eu": "Erreferentziazko zifrak: eskuz sartutako datu bakoitza nondik datorren"
+    },
+    "cifras_ref_intro": {
+      "es": "Cifras sacadas de informes y noticias, con su valor, su fecha y su fuente original. Si se conocieron por una noticia, también se enlaza la noticia.",
+      "eu": "Txosten eta albisteetatik ateratako zifrak, balioarekin, datarekin eta jatorrizko iturriarekin. Albiste baten bidez ezagutu baziren, albistea ere estekatzen da."
+    },
+    "metodo": {
+      "es": "Método, definiciones y advertencias",
+      "eu": "Metodoa, definizioak eta oharrak"
+    },
+    "glosario": {
+      "es": "Glosario",
+      "eu": "Glosarioa"
+    },
+    "termino": {
+      "es": "Término",
+      "eu": "Terminoa"
+    },
+    "que_significa": {
+      "es": "Qué significa",
+      "eu": "Zer esan nahi du"
+    },
+    "preguntas": {
+      "es": "Preguntas probables y respuestas",
+      "eu": "Galdera posibleak eta erantzunak"
+    },
+    "preguntas_intro": {
+      "es": "Preguntas que pueden surgir en una charla, con una respuesta corta y la página donde está el dato completo. Las cifras se toman de los datos actuales de la web.",
+      "eu": "Hitzaldi batean sor daitezkeen galderak, erantzun labur batekin eta datu osoa dagoen orrialdearekin. Zifrak webguneko gaur egungo datuetatik hartzen dira."
+    },
+    "ver_p": {
+      "es": "ver p.",
+      "eu": "ikus or."
+    },
+    "anexo": {
+      "es": "Anexo: todas las tablas de datos",
+      "eu": "Eranskina: datu-taula guztiak"
+    },
+    "anexo_intro": {
+      "es": "Todas las tablas que usa la web, completas, en el mismo orden que el Excel y los CSV de la pestaña «Datos y descargas». Cada una indica qué contiene, su fuente, si se actualiza sola y su último dato. Los números siguen el formato español: coma decimal y punto de miles.",
+      "eu": "Webguneak erabiltzen dituen taula guztiak, osorik, «Datuak eta deskargak» fitxako Excel eta CSV fitxategien ordena berean. Bakoitzak zer duen, bere iturria, berez eguneratzen den eta bere azken datua adierazten du. Zenbakiek formatu hau dute: koma hamartarra eta milakoen puntua."
+    },
+    "actualizacion": {
+      "es": "Actualización",
+      "eu": "Eguneratzea"
+    },
+    "automatica": {
+      "es": "automática",
+      "eu": "automatikoa"
+    },
+    "manual": {
+      "es": "manual",
+      "eu": "eskuzkoa"
+    },
+    "ultimo_dato": {
+      "es": "último dato",
+      "eu": "azken datua"
+    },
+    "descargado": {
+      "es": "descargado",
+      "eu": "deskargatua"
+    },
+    "filas": {
+      "es": "filas",
+      "eu": "errenkada"
+    },
+    "archivo": {
+      "es": "archivo",
+      "eu": "fitxategia"
+    },
+    "micro": {
+      "es": "Esta tabla tiene una fila por anuncio, piso o establecimiento; la lista completa está en el Excel y en los CSV. Su resumen está en",
+      "eu": "Taula honek errenkada bat du iragarki, etxebizitza edo establezimendu bakoitzeko; zerrenda osoa Excelean eta CSVetan dago. Laburpena hemen dago:"
+    },
+    "indice_tematico": {
+      "es": "Índice temático",
+      "eu": "Gaien aurkibidea"
+    },
+    "indice_tematico_intro": {
+      "es": "Páginas donde aparece cada tema, para encontrar un dato rápido.",
+      "eu": "Gai bakoitza agertzen den orrialdeak, datu bat azkar aurkitzeko."
+    },
+    "si": {
+      "es": "Sí",
+      "eu": "Bai"
+    },
+    "no": {
+      "es": "No",
+      "eu": "Ez"
+    },
+    "escala": {
+      "es": "Escala de colores",
+      "eu": "Kolore-eskala"
+    }
+  },
+  "como_usar": {
+    "es": [
+      "Este documento reúne todo lo que hay en la web Etxebizitzaren auzia: los textos, las cifras, los gráficos y los datos con los que están hechos, ordenados para encontrar cualquier dato rápido.",
+      "Para una respuesta rápida, empieza por «Cifras clave» y por «Preguntas probables y respuestas». Cada respuesta remite a la página donde está el dato completo. Para buscar un tema concreto (desahucios, Airbnb, salarios…), usa el «Índice temático» del final.",
+      "Las partes «Estado español» y «Donostia» siguen el orden de las pestañas de la web. Debajo de cada gráfico hay una tabla con sus datos exactos, y al final de cada apartado, sus fuentes con enlace.",
+      "«Mapa de Donostia por barrios» tiene una tabla por capa con los valores de cada barrio y año. «Fuentes útiles» recoge dónde consultar más datos, y «Cifras de referencia», la fuente de cada cifra introducida a mano. El «Anexo» contiene todas las tablas completas.",
+      "Antes de citar una cifra, comprueba el periodo al que se refiere y su fuente: muchas son medias o estimaciones, y algunas proceden de anuncios (lo que se pide) y no de contratos (lo que se paga)."
+    ],
+    "eu": [
+      "Dokumentu honek Etxebizitzaren auzia webguneko guztia biltzen du: testuak, zifrak, grafikoak eta horiek egiteko erabilitako datuak, edozein datu azkar aurkitzeko moduan antolatuta.",
+      "Erantzun azkar baterako, hasi «Datu nagusiak» eta «Galdera posibleak eta erantzunak» ataletatik. Erantzun bakoitzak datu osoa dagoen orrialdera bidaltzen du. Gai zehatz bat bilatzeko (etxegabetzeak, Airbnb, soldatak…), erabili amaierako «Gaien aurkibidea».",
+      "«Espainiar Estatua» eta «Donostia» zatiek webguneko fitxen ordena jarraitzen dute. Grafiko bakoitzaren azpian bere datu zehatzak dituen taula bat dago, eta atal bakoitzaren amaieran bere iturriak, estekarekin.",
+      "«Donostiako mapa, auzoka» zatian geruza bakoitzeko taula bat dago, auzo eta urte bakoitzeko balioekin. «Iturri erabilgarriak» atalean datu gehiago non kontsultatu dago, eta «Erreferentziazko zifrak» atalean eskuz sartutako zifra bakoitzaren iturria. «Eranskinak» taula guztiak ditu osorik.",
+      "Zifra bat aipatu aurretik, egiaztatu zein aldiri dagokion eta zein den bere iturria: asko batez bestekoak edo zenbatespenak dira, eta batzuk iragarkietatik datoz (eskatzen dena) eta ez kontratuetatik (ordaintzen dena)."
+    ]
+  },
+  "glosario": [
+    {
+      "termino": {
+        "es": "Alquiler de temporada",
+        "eu": "Denboraldiko alokairua"
+      },
+      "def": {
+        "es": "Contrato para estancias de meses (estudios, trabajo), distinto del alquiler de vivienda habitual. Hasta 2026 no tenía límite de precio ni duración mínima.",
+        "eu": "Hilabete batzuetako egonaldietarako kontratua (ikasketak, lana), ohiko etxebizitzaren alokairutik bereizia. 2026ra arte ez zuen prezio-mugarik ezta gutxieneko iraupenik ere."
+      }
+    },
+    {
+      "termino": {
+        "es": "Contratos en curso / contratos nuevos",
+        "eu": "Indarreko kontratuak / kontratu berriak"
+      },
+      "def": {
+        "es": "«En curso»: todos los contratos de alquiler vigentes en una fecha. «Nuevos»: solo los firmados en un periodo. Los nuevos suelen ser más caros porque reflejan el precio actual.",
+        "eu": "«Indarrekoak»: data jakin batean indarrean dauden alokairu-kontratu guztiak. «Berriak»: aldi batean sinatutakoak soilik. Berriak garestiagoak izan ohi dira, gaur egungo prezioa islatzen dutelako."
+      }
+    },
+    {
+      "termino": {
+        "es": "EMAL",
+        "eu": "EMAL"
+      },
+      "def": {
+        "es": "Estadística del Mercado de Alquiler del Gobierno Vasco. Se hace con las fianzas que se depositan al firmar un contrato, así que recoge precios reales pagados, no anunciados.",
+        "eu": "Eusko Jaurlaritzaren Alokairu Merkatuaren Estatistika. Kontratua sinatzean uzten diren fidantzekin egiten da; beraz, benetan ordaindutako prezioak jasotzen ditu, ez iragarritakoak."
+      }
+    },
+    {
+      "termino": {
+        "es": "Esfuerzo",
+        "eu": "Ahalegina"
+      },
+      "def": {
+        "es": "Parte de los ingresos que se va en pagar la vivienda. En el mapa: un año de alquiler nuevo dividido entre la renta media por persona del barrio.",
+        "eu": "Etxebizitza ordaintzera doan diru-sarreren zatia. Mapan: alokairu berriaren urtebete, auzoko pertsona bakoitzeko batez besteko errentaz zatituta."
+      }
+    },
+    {
+      "termino": {
+        "es": "Etxebide",
+        "eu": "Etxebide"
+      },
+      "def": {
+        "es": "Servicio Vasco de Vivienda: registro de quienes piden una vivienda protegida.",
+        "eu": "Etxebizitzaren Euskal Zerbitzua: babestutako etxebizitza eskatzen dutenen erregistroa."
+      }
+    },
+    {
+      "termino": {
+        "es": "Gaztelagun",
+        "eu": "Gaztelagun"
+      },
+      "def": {
+        "es": "Ayuda del Gobierno Vasco a jóvenes para pagar el alquiler.",
+        "eu": "Eusko Jaurlaritzak gazteei alokairua ordaintzeko ematen dien laguntza."
+      }
+    },
+    {
+      "termino": {
+        "es": "Bizigune",
+        "eu": "Bizigune"
+      },
+      "def": {
+        "es": "Programa del Gobierno Vasco que alquila viviendas vacías a sus propietarios para ofrecerlas en alquiler protegido.",
+        "eu": "Eusko Jaurlaritzaren programa: etxebizitza hutsak jabeei alokatzen dizkie, alokairu babestu gisa eskaintzeko."
+      }
+    },
+    {
+      "termino": {
+        "es": "Índice (2015 = 100, 2016 = 100…)",
+        "eu": "Indizea (2015 = 100, 2016 = 100…)"
+      },
+      "def": {
+        "es": "Forma de comparar la evolución: el año base vale 100. Un valor de 138 significa un 38 % más que el año base; uno de 80, un 20 % menos.",
+        "eu": "Bilakaera alderatzeko modua: oinarri-urteak 100 balio du. 138k esan nahi du oinarri-urtean baino % 38 gehiago; 80k, % 20 gutxiago."
+      }
+    },
+    {
+      "termino": {
+        "es": "Mediana",
+        "eu": "Mediana"
+      },
+      "def": {
+        "es": "El valor del medio: la mitad está por debajo y la otra mitad por encima. A diferencia de la media, no la mueven unos pocos valores muy altos.",
+        "eu": "Erdiko balioa: erdia azpitik dago eta beste erdia gainetik. Batez bestekoa ez bezala, balio oso altu gutxi batzuek ez dute mugitzen."
+      }
+    },
+    {
+      "termino": {
+        "es": "Percentil 10 / 90",
+        "eu": "10. / 90. pertentila"
+      },
+      "def": {
+        "es": "Percentil 10: sueldo por debajo del cual está el 10 % peor pagado. Percentil 90: sueldo por encima del cual está el 10 % mejor pagado.",
+        "eu": "10. pertentila: soldata horren azpitik dago ordainsari txarreneko % 10. 90. pertentila: soldata horren gainetik dago ordainsari onenekoa % 10."
+      }
+    },
+    {
+      "termino": {
+        "es": "Precio nominal / precio real",
+        "eu": "Prezio nominala / benetako prezioa"
+      },
+      "def": {
+        "es": "Nominal: en euros de cada momento. Real: descontando la inflación, para comparar épocas distintas.",
+        "eu": "Nominala: une bakoitzeko eurotan. Benetakoa: inflazioa kenduta, garai desberdinak alderatzeko."
+      }
+    },
+    {
+      "termino": {
+        "es": "Renta disponible",
+        "eu": "Errenta erabilgarria"
+      },
+      "def": {
+        "es": "Lo que se ingresa después de impuestos y cotizaciones: sueldos, pensiones, prestaciones y otras rentas.",
+        "eu": "Zergak eta kotizazioak kendu ondoren jasotzen dena: soldatak, pentsioak, prestazioak eta beste errenta batzuk."
+      }
+    },
+    {
+      "termino": {
+        "es": "REATE",
+        "eu": "REATE"
+      },
+      "def": {
+        "es": "Registro de Empresas y Actividades Turísticas de Euskadi, donde se inscriben los pisos y habitaciones de uso turístico.",
+        "eu": "Euskadiko Turismo Enpresa eta Jardueren Erregistroa; bertan inskribatzen dira erabilera turistikoko etxebizitzak eta logelak."
+      }
+    },
+    {
+      "termino": {
+        "es": "Sobrecarga por gastos de vivienda",
+        "eu": "Etxebizitza-gastuen gainkarga"
+      },
+      "def": {
+        "es": "Situación de quien gasta más del 40 % de la renta disponible de su hogar en vivienda (definición de Eurostat).",
+        "eu": "Etxeko errenta erabilgarriaren % 40 baino gehiago etxebizitzan gastatzen duenaren egoera (Eurostaten definizioa)."
+      }
+    },
+    {
+      "termino": {
+        "es": "Vivienda protegida (VPO)",
+        "eu": "Babestutako etxebizitza (BOE)"
+      },
+      "def": {
+        "es": "Vivienda con precio de venta o de alquiler limitado por ley, a la que se accede cumpliendo requisitos de ingresos.",
+        "eu": "Legez mugatutako salmenta- edo alokairu-prezioa duen etxebizitza; diru-sarreren baldintzak betez eskuratzen da."
+      }
+    },
+    {
+      "termino": {
+        "es": "Vivienda principal / no principal",
+        "eu": "Etxebizitza nagusia / ez-nagusia"
+      },
+      "def": {
+        "es": "Principal: donde alguien vive todo el año (empadronado). No principal: segundas residencias, viviendas vacías o usadas para actividades económicas.",
+        "eu": "Nagusia: norbait urte osoan bizi den lekua (erroldatuta). Ez-nagusia: bigarren etxebizitzak, hutsik daudenak edo jarduera ekonomikoetarako erabiltzen direnak."
+      }
+    },
+    {
+      "termino": {
+        "es": "Vivienda turística",
+        "eu": "Etxebizitza turistikoa"
+      },
+      "def": {
+        "es": "Piso o habitación que se alquila a turistas por días. El INE las cuenta por los anuncios en plataformas; el registro vasco (REATE), por las inscripciones.",
+        "eu": "Turistei egunka alokatzen zaien etxebizitza edo logela. INEk plataformetako iragarkien bidez zenbatzen ditu; euskal erregistroak (REATE), inskripzioen bidez."
+      }
+    },
+    {
+      "termino": {
+        "es": "Zona tensionada",
+        "eu": "Tentsionatutako eremua"
+      },
+      "def": {
+        "es": "Zona declarada así según la Ley 12/2023: el alquiler de un contrato nuevo no puede superar al del anterior y los grandes propietarios tienen un precio máximo. Donostia lo es desde mayo de 2025.",
+        "eu": "12/2023 Legearen arabera horrela deklaratutako eremua: kontratu berri baten alokairuak ezin du aurrekoa gainditu, eta jabe handiek gehieneko prezio bat dute. Donostia 2025eko maiatzetik da."
+      }
+    },
+    {
+      "termino": {
+        "es": "Gran propietario",
+        "eu": "Jabe handia"
+      },
+      "def": {
+        "es": "En esta web, quien tiene 5 viviendas o más en Donostia (criterio de la Ley 12/2023 para zonas tensionadas).",
+        "eu": "Webgune honetan, Donostian 5 etxebizitza edo gehiago dituena (12/2023 Legeak tentsionatutako eremuetarako duen irizpidea)."
+      }
+    },
+    {
+      "termino": {
+        "es": "Partido judicial",
+        "eu": "Barruti judiziala"
+      },
+      "def": {
+        "es": "Territorio de los juzgados: el de Donostia incluye la ciudad y varios municipios cercanos. Los desahucios se cuentan por partido judicial, no por municipio.",
+        "eu": "Epaitegien lurraldea: Donostiakoak hiria eta inguruko hainbat udalerri hartzen ditu. Etxegabetzeak barruti judizialka zenbatzen dira, ez udalerrika."
+      }
+    }
+  ],
+  "preguntas": [
+    {
+      "ref": "prices",
+      "p": {
+        "es": "¿Cuánto ha subido el precio de la vivienda en el último año?",
+        "eu": "Zenbat igo da etxebizitzaren prezioa azken urtean?"
+      },
+      "r": {
+        "es": "En el conjunto del Estado, un {hp_summary:yoy_pct:0:pct1} en un año (último dato del INE, {hp_summary:quarter:0:quarter}). Ya está un {hp_summary:vs_peak_pct:0:pct1} por encima del máximo de 2007.",
+        "eu": "Estatu osoan, {hp_summary:yoy_pct:0:pct1} urtebetean (INEren azken datua, {hp_summary:quarter:0:quarter}). Dagoeneko 2007ko gehienekoa baino {hp_summary:vs_peak_pct:0:pct1} gorago dago."
+      }
+    },
+    {
+      "ref": "prices",
+      "p": {
+        "es": "¿Es peor que en la burbuja de 2007?",
+        "eu": "2007ko burbuila baino okerragoa al da?"
+      },
+      "r": {
+        "es": "En euros de cada momento, el precio supera el de 2007. Descontando la inflación, todavía está un {oecd_es_summary:real_vs_2007_pct:0:apct1} por debajo (OCDE). El problema hoy es más de acceso: los precios suben más que los ingresos.",
+        "eu": "Une bakoitzeko eurotan, prezioak 2007koa gainditzen du. Inflazioa kenduta, oraindik {oecd_es_summary:real_vs_2007_pct:0:apct1} beherago dago (ELGA). Gaur egungo arazoa sarbidekoa da batez ere: prezioak diru-sarrerak baino gehiago igotzen dira."
+      }
+    },
+    {
+      "ref": "supply",
+      "p": {
+        "es": "¿Faltan viviendas?",
+        "eu": "Etxebizitzak falta al dira?"
+      },
+      "r": {
+        "es": "Según el Banco de España, en 2025 se formaron unos {reference_figures:value:id=households_2025:int} hogares y se terminaron unas {reference_figures:value:id=completions_2025:int} viviendas ({supply_gap:homes_per_household:0:dec2} por hogar nuevo); desde 2021 la diferencia suma unas {reference_figures:value:id=deficit_2021_2025:int}. A la vez, el Censo de 2021 contó {reference_figures:value:id=empty_2021:int} viviendas vacías, casi la mitad en pueblos pequeños.",
+        "eu": "Espainiako Bankuaren arabera, 2025ean {reference_figures:value:id=households_2025:int} etxe inguru sortu ziren eta {reference_figures:value:id=completions_2025:int} etxebizitza inguru amaitu ({supply_gap:homes_per_household:0:dec2} etxe berri bakoitzeko); 2021etik aldea {reference_figures:value:id=deficit_2021_2025:int} ingurukoa da. Aldi berean, 2021eko Erroldak {reference_figures:value:id=empty_2021:int} etxebizitza huts zenbatu zituen, ia erdiak herri txikietan."
+      }
+    },
+    {
+      "ref": "europa",
+      "p": {
+        "es": "¿Cuánta vivienda social hay comparado con Europa?",
+        "eu": "Zenbat etxebizitza sozial dago Europarekin alderatuta?"
+      },
+      "r": {
+        "es": "En el Estado, entre el {reference_figures:value:id=social_es_low:pct1} y el {reference_figures:value:id=social_es_high:pct1} del parque, según la definición; la media de la UE ronda el {reference_figures:value:id=social_eu:pct1}.",
+        "eu": "Estatuan, parkearen {reference_figures:value:id=social_es_low:pct1} eta {reference_figures:value:id=social_es_high:pct1} artean, definizioaren arabera; EBko batez bestekoa {reference_figures:value:id=social_eu:pct1} ingurukoa da."
+      }
+    },
+    {
+      "ref": "europa",
+      "p": {
+        "es": "¿Cuántos inquilinos dedican demasiado a la vivienda?",
+        "eu": "Zenbat maizterrek ematen diote gehiegi etxebizitzari?"
+      },
+      "r": {
+        "es": "En el Estado, el {eurostat_overburden_by_tenure:overburden_pct:country=Spain&year=2025&tenure=RENT_MKT:pct1} de quienes alquilan a precio de mercado gasta más del 40 % de sus ingresos en vivienda (2025); la media de la UE es el {eurostat_overburden_by_tenure:overburden_pct:country=EU-27&year=2025&tenure=RENT_MKT:pct1}.",
+        "eu": "Estatuan, merkatu-prezioan alokatzen dutenen {eurostat_overburden_by_tenure:overburden_pct:country=Spain&year=2025&tenure=RENT_MKT:pct1} diru-sarreren % 40 baino gehiago gastatzen du etxebizitzan (2025); EBko batez bestekoa {eurostat_overburden_by_tenure:overburden_pct:country=EU-27&year=2025&tenure=RENT_MKT:pct1} da."
+      }
+    },
+    {
+      "ref": "policy",
+      "p": {
+        "es": "¿Qué cambia con la zona tensionada en Donostia?",
+        "eu": "Zer aldatzen da Donostian tentsionatutako eremuarekin?"
+      },
+      "r": {
+        "es": "Desde mayo de 2025, en un contrato nuevo el alquiler no puede superar al del contrato anterior, y quienes tienen 5 viviendas o más tienen un precio máximo de referencia (Ley 12/2023).",
+        "eu": "2025eko maiatzetik, kontratu berri batean alokairuak ezin du aurreko kontratukoa gainditu, eta 5 etxebizitza edo gehiago dituztenek erreferentziazko gehieneko prezio bat dute (12/2023 Legea)."
+      }
+    },
+    {
+      "ref": "policy",
+      "p": {
+        "es": "¿Funcionan los topes al alquiler?",
+        "eu": "Alokairuaren mugek funtzionatzen al dute?"
+      },
+      "r": {
+        "es": "Según Fedea, desde que Cataluña aplicó los topes (marzo de 2024) hasta finales de 2025, el alquiler anunciado subió un {reference_figures:value:id=rent_bcn_capped:pct1} en Barcelona y un {reference_figures:value:id=rent_mad:pct1} en Madrid, sin topes; los anuncios bajaron un {reference_figures:value:id=listings_bcn:apct1} en Barcelona. Parte de esa oferta pasó al alquiler de temporada, que no tenía tope.",
+        "eu": "Fedearen arabera, Kataluniak mugak ezarri zituenetik (2024ko martxoa) 2025aren amaierara arte, iragarritako alokairua {reference_figures:value:id=rent_bcn_capped:pct1} igo zen Bartzelonan eta {reference_figures:value:id=rent_mad:pct1} Madrilen, mugarik gabe; iragarkiak {reference_figures:value:id=listings_bcn:apct1} jaitsi ziren Bartzelonan. Eskaintza horren zati bat denboraldiko alokairura pasatu zen, mugarik ez zuena."
+      }
+    },
+    {
+      "ref": "dss-alquiler-tipo",
+      "p": {
+        "es": "¿Cuánto cuesta alquilar en Donostia?",
+        "eu": "Zenbat balio du Donostian alokatzeak?"
+      },
+      "r": {
+        "es": "Los contratos en curso, de media {dss_referencia:value:id=renta_media:int} € al mes a finales de 2025 (mediana: {dss_referencia:value:id=renta_p50:int} €). Los anuncios piden más: {dss_referencia:value:id=precio_anuncio_residencial:int} € para vivir todo el año y {dss_referencia:value:id=precio_anuncio_temporada:int} € de temporada (marzo a septiembre de 2026).",
+        "eu": "Indarreko kontratuak, batez beste {dss_referencia:value:id=renta_media:int} € hilean 2025aren amaieran (mediana: {dss_referencia:value:id=renta_p50:int} €). Iragarkiek gehiago eskatzen dute: {dss_referencia:value:id=precio_anuncio_residencial:int} € urte osoan bizitzeko eta {dss_referencia:value:id=precio_anuncio_temporada:int} € denboraldikoa (2026ko martxotik irailera)."
+      }
+    },
+    {
+      "ref": "dss-ingresos",
+      "p": {
+        "es": "¿Han subido los alquileres más que los sueldos?",
+        "eu": "Alokairuak soldatak baino gehiago igo al dira?"
+      },
+      "r": {
+        "es": "Sí. Entre 2016 y 2024 el alquiler de un contrato nuevo en Donostia subió un {dss_resumen:rent_growth_pct:0:pct1}; el salario bruto mediano en Euskadi, un {dss_resumen:salary_growth_pct:0:pct1}, y la renta por persona en Donostia, un {dss_resumen:income_growth_pct:0:pct1}.",
+        "eu": "Bai. 2016 eta 2024 artean, Donostiako kontratu berri baten alokairua {dss_resumen:rent_growth_pct:0:pct1} igo zen; Euskadiko soldata gordin mediana, {dss_resumen:salary_growth_pct:0:pct1}, eta Donostiako pertsona bakoitzeko errenta, {dss_resumen:income_growth_pct:0:pct1}."
+      }
+    },
+    {
+      "ref": "dss-vivir",
+      "p": {
+        "es": "¿Qué parte del sueldo se va en el alquiler?",
+        "eu": "Soldataren zein zati doa alokairura?"
+      },
+      "r": {
+        "es": "Un año de alquiler de un contrato nuevo en Donostia equivale al {dss_resumen:rent_vs_salary_last:0:pct1} del salario bruto anual del trabajador mediano de Euskadi (2024); en 2016 era el {dss_resumen:rent_vs_salary_first:0:pct1}. Para una persona de 18 a 39 años con la renta media de su edad, el {dss_resumen:rent_vs_young_last:0:pct1}.",
+        "eu": "Donostiako kontratu berri baten alokairuaren urtebetea Euskadiko langile medianoaren urteko soldata gordinaren {dss_resumen:rent_vs_salary_last:0:pct1} da (2024); 2016an {dss_resumen:rent_vs_salary_first:0:pct1} zen. 18 eta 39 urte arteko pertsona batentzat, bere adinaren batez besteko errentarekin, {dss_resumen:rent_vs_young_last:0:pct1}."
+      }
+    },
+    {
+      "ref": "dss-vivir",
+      "p": {
+        "es": "¿Cuántos años hacen falta para comprar un piso?",
+        "eu": "Zenbat urte behar dira etxebizitza bat erosteko?"
+      },
+      "r": {
+        "es": "Un piso de 70 m² al precio de venta de 2025 cuesta {dss_resumen:buy_years_family:0:dec1} años de la renta disponible de un hogar medio de Donostia, sin gastar en nada más.",
+        "eu": "70 m²-ko etxebizitza batek, 2025eko salmenta-prezioan, Donostiako batez besteko etxe baten errenta erabilgarriaren {dss_resumen:buy_years_family:0:dec1} urte balio du, beste ezertan gastatu gabe."
+      }
+    },
+    {
+      "ref": "dss-alquiler-tipo",
+      "p": {
+        "es": "¿Qué pasa con el alquiler de temporada?",
+        "eu": "Zer gertatzen da denboraldiko alokairuarekin?"
+      },
+      "r": {
+        "es": "En Donostia hay {dss_referencia:value:id=temp_por_100:dec1} anuncios de temporada por cada 100 de alquiler para vivir todo el año, la cifra más alta de las 53 capitales de provincia (marzo a septiembre de 2026). En un año, los anuncios de alquiler permanente en idealista bajaron un {dss_referencia:value:id=permanente_caida_idealista:apct0}.",
+        "eu": "Donostian denboraldiko {dss_referencia:value:id=temp_por_100:dec1} iragarki daude urte osoan bizitzeko 100 alokairu-iragarkiko, 53 probintzia-hiriburuetako zifrarik altuena (2026ko martxotik irailera). Urtebetean, idealistako alokairu iraunkorreko iragarkiak {dss_referencia:value:id=permanente_caida_idealista:apct0} jaitsi ziren."
+      }
+    },
+    {
+      "ref": "dss-parque",
+      "p": {
+        "es": "¿Cuántas viviendas vacías hay en Donostia?",
+        "eu": "Zenbat etxebizitza huts daude Donostian?"
+      },
+      "r": {
+        "es": "En 2022 había {dss_referencia:value:id=parque_total:int} viviendas; en el {dss_referencia:value:id=parque_no_principales_pct:pct1} no había nadie empadronado. Según la encuesta del Gobierno Vasco de 2023, {dss_referencia:value:id=deshabitadas:int} estaban vacías ({dss_referencia:value:id=deshabitadas_gestionables:int} podrían volver a usarse) y {dss_referencia:value:id=temporada_euv:int} eran segundas residencias o de uso ocasional.",
+        "eu": "2022an {dss_referencia:value:id=parque_total:int} etxebizitza zeuden; {dss_referencia:value:id=parque_no_principales_pct:pct1}etan ez zegoen inor erroldatuta. Eusko Jaurlaritzaren 2023ko inkestaren arabera, {dss_referencia:value:id=deshabitadas:int} hutsik zeuden ({dss_referencia:value:id=deshabitadas_gestionables:int} berriz erabil zitezkeen) eta {dss_referencia:value:id=temporada_euv:int} bigarren etxebizitzak edo noizbehinkako erabilerakoak ziren."
+      }
+    },
+    {
+      "ref": "dss-parque",
+      "p": {
+        "es": "¿Cuántos grandes propietarios hay?",
+        "eu": "Zenbat jabe handi daude?"
+      },
+      "r": {
+        "es": "Según la estimación del Ayuntamiento, {dss_referencia:value:id=gt_propietarios:int} propietarios privados tienen 5 viviendas o más en Donostia, con {dss_referencia:value:id=gt_viviendas:int} viviendas en total ({dss_referencia:value:id=gt_pct:pct1} de la ciudad). {dss_referencia:value:id=gt_juridicas:int} son empresas u otras entidades, con {dss_referencia:value:id=gt_juridicas_viv:int} viviendas.",
+        "eu": "Udalaren zenbatespenaren arabera, {dss_referencia:value:id=gt_propietarios:int} jabe pribatuk 5 etxebizitza edo gehiago dituzte Donostian, guztira {dss_referencia:value:id=gt_viviendas:int} etxebizitza (hiriaren {dss_referencia:value:id=gt_pct:pct1}). {dss_referencia:value:id=gt_juridicas:int} enpresak edo bestelako erakundeak dira, {dss_referencia:value:id=gt_juridicas_viv:int} etxebizitzarekin."
+      }
+    },
+    {
+      "ref": "dss-protegida",
+      "p": {
+        "es": "¿Cuánta gente espera una vivienda protegida?",
+        "eu": "Zenbat jende dago babestutako etxebizitza baten zain?"
+      },
+      "r": {
+        "es": "{dss_referencia:value:id=etxebide_donostia:int} personas u hogares de Donostia inscritos en Etxebide (1 de enero de 2026). En la ciudad hay {dss_referencia:value:id=protegido_alquiler:int} viviendas y alojamientos de alquiler protegido.",
+        "eu": "Donostiako {dss_referencia:value:id=etxebide_donostia:int} pertsona edo etxe Etxebiden inskribatuta (2026ko urtarrilaren 1a). Hirian {dss_referencia:value:id=protegido_alquiler:int} alokairu babestuko etxebizitza eta bizitoki daude."
+      }
+    },
+    {
+      "ref": "dss-desahucios",
+      "p": {
+        "es": "¿Cuántos desahucios hay en Donostia?",
+        "eu": "Zenbat etxegabetze daude Donostian?"
+      },
+      "r": {
+        "es": "En 2025 se ejecutaron {dss_desahucios:total:year=2025:int} en el partido judicial de Donostia: {dss_desahucios:impago_alquiler:year=2025:int} por no pagar el alquiler y {dss_desahucios:ejecucion_hipotecaria:year=2025:int} por la hipoteca. Hoy la mayoría son por alquiler.",
+        "eu": "2025ean {dss_desahucios:total:year=2025:int} gauzatu ziren Donostiako barruti judizialean: {dss_desahucios:impago_alquiler:year=2025:int} alokairua ez ordaintzeagatik eta {dss_desahucios:ejecucion_hipotecaria:year=2025:int} hipotekagatik. Gaur egun gehienak alokairuagatik dira."
+      }
+    },
+    {
+      "ref": "dss-poblacion",
+      "p": {
+        "es": "¿Se están yendo los jóvenes de Donostia?",
+        "eu": "Gazteak Donostiatik joaten ari al dira?"
+      },
+      "r": {
+        "es": "Su peso baja: en 2000 las personas de 20 a 39 años eran el {dss_padron_barrio:pct_20_39:year=2000&code=0:pct1} de la población; en 2025, el {dss_padron_barrio:pct_20_39:year=2025&code=0:pct1}. Las de 65 o más pasaron del {dss_padron_barrio:pct_65:year=2000&code=0:pct1} al {dss_padron_barrio:pct_65:year=2025&code=0:pct1}. En Euskadi solo el {dss_referencia:value:id=emancipacion_tasa:pct1} de los jóvenes de 18 a 34 años vive fuera de casa de sus padres.",
+        "eu": "Haien pisua jaisten ari da: 2000n 20 eta 39 urte artekoak biztanleriaren {dss_padron_barrio:pct_20_39:year=2000&code=0:pct1} ziren; 2025ean, {dss_padron_barrio:pct_20_39:year=2025&code=0:pct1}. 65 urte edo gehiagokoak {dss_padron_barrio:pct_65:year=2000&code=0:pct1}tik {dss_padron_barrio:pct_65:year=2025&code=0:pct1}ra pasatu ziren. Euskadin 18 eta 34 urte arteko gazteen {dss_referencia:value:id=emancipacion_tasa:pct1} baino ez da bizi gurasoen etxetik kanpo."
+      }
+    },
+    {
+      "ref": "dss-hoteles",
+      "p": {
+        "es": "¿Cuánto ha crecido el turismo?",
+        "eu": "Zenbat hazi da turismoa?"
+      },
+      "r": {
+        "es": "Entre {dss_resumen:beds_first_year:0:text} y {dss_resumen:beds_last_year:0:text}, las camas de hotel pasaron de {dss_resumen:beds_first:0:int} a {dss_resumen:beds_last:0:int} y las noches de hotel vendidas se multiplicaron por {dss_resumen:stays_ratio:0:dec1}, mientras la población crecía un {dss_resumen:pop_growth_pct:0:pct1}.",
+        "eu": "{dss_resumen:beds_first_year:0:text} eta {dss_resumen:beds_last_year:0:text} artean, hotel-oheak {dss_resumen:beds_first:0:int}tik {dss_resumen:beds_last:0:int}ra pasatu ziren eta saldutako hotel-gauak {dss_resumen:stays_ratio:0:dec1} aldiz biderkatu ziren; biztanleria, berriz, {dss_resumen:pop_growth_pct:0:pct1} hazi zen."
+      }
+    },
+    {
+      "ref": "dss-hoteles",
+      "p": {
+        "es": "¿Cuántos pisos turísticos y anuncios de Airbnb hay?",
+        "eu": "Zenbat etxebizitza turistiko eta Airbnb iragarki daude?"
+      },
+      "r": {
+        "es": "En el registro vasco hay {dss_resumen:vut_flats:0:int} pisos y {dss_resumen:vut_rooms:0:int} habitaciones de uso turístico en Donostia. En Airbnb había {dss_resumen:airbnb_total:0:int} anuncios activos en septiembre de 2026; el {dss_resumen:airbnb_multi5_pct:0:pct1} son de anfitriones con 5 anuncios o más.",
+        "eu": "Euskal erregistroan {dss_resumen:vut_flats:0:int} etxebizitza eta {dss_resumen:vut_rooms:0:int} logela daude erabilera turistikorako Donostian. Airbnb-n {dss_resumen:airbnb_total:0:int} iragarki aktibo zeuden 2026ko irailean; {dss_resumen:airbnb_multi5_pct:0:pct1} 5 iragarki edo gehiago dituzten ostalarienak dira."
+      }
+    },
+    {
+      "ref": "dss-venta",
+      "p": {
+        "es": "¿Cuánto cuesta comprar en Donostia?",
+        "eu": "Zenbat balio du Donostian erosteak?"
+      },
+      "r": {
+        "es": "El metro cuadrado vendido costaba de media {dss_compraventa_ciudad:price_eur_m2:period=4T 2025:int} € a finales de 2025 (Registradores), frente a {dss_compraventa_ciudad:price_eur_m2:period=4T 2023:int} € a finales de 2023. El precio cambia mucho de un barrio a otro: ver la tabla por barrio.",
+        "eu": "Saldutako metro koadroak batez beste {dss_compraventa_ciudad:price_eur_m2:period=4T 2025:int} € balio zuen 2025aren amaieran (Erregistratzaileak), 2023aren amaierako {dss_compraventa_ciudad:price_eur_m2:period=4T 2023:int} €-en aldean. Prezioa asko aldatzen da auzo batetik bestera: ikus auzokako taula."
+      }
+    },
+    {
+      "ref": "dss-cambios",
+      "p": {
+        "es": "¿Se están convirtiendo edificios en hoteles?",
+        "eu": "Eraikinak hotel bihurtzen ari al dira?"
+      },
+      "r": {
+        "es": "La web documenta casos de edificios y suelo público destinados a hoteles, residencias de lujo o sedes privadas, como el Bellas Artes (hotel desde 2026) o el convento de San Martín (hotel desde 2020). El Ayuntamiento aprobó en 2026 no autorizar nuevos alojamientos en Parte Vieja, Centro, Gros, Ibaeta y Antiguo.",
+        "eu": "Webguneak hotel, luxuzko egoitza edo egoitza pribatu bihurtutako eraikin eta lur publikoen kasuak dokumentatzen ditu, hala nola Bellas Artes (2026tik hotela) edo San Martin komentua (2020tik hotela). Udalak 2026an onartu zuen Alde Zaharrean, Erdialdean, Grosen, Ibaetan eta Antiguan ostatu berririk ez baimentzea."
+      }
+    },
+    {
+      "ref": "uso",
+      "p": {
+        "es": "¿De dónde salen los datos y qué fiabilidad tienen?",
+        "eu": "Nondik datoz datuak eta zenbaterainoko fidagarritasuna dute?"
+      },
+      "r": {
+        "es": "De fuentes oficiales (INE, Eurostat, OCDE, Gobierno Vasco, Eustat, Ayuntamiento, CGPJ) y de informes citados con su fuente original. Hay que distinguir lo que se paga (contratos, fianzas) de lo que se pide (anuncios), y las medias de las medianas. Cada tabla del anexo indica su fuente y su último dato.",
+        "eu": "Iturri ofizialetatik (INE, Eurostat, ELGA, Eusko Jaurlaritza, Eustat, Udala, BJKN) eta jatorrizko iturriarekin aipatutako txostenetatik. Ordaintzen dena (kontratuak, fidantzak) eta eskatzen dena (iragarkiak) bereizi behar dira, baita batez bestekoak eta medianak ere. Eranskineko taula bakoitzak bere iturria eta azken datua adierazten ditu."
+      }
+    }
+  ],
+  "terminos": [
+    {
+      "es": "Airbnb",
+      "eu": "Airbnb"
+    },
+    {
+      "es": "Alquiler de temporada",
+      "eu": "Denboraldiko alokairua",
+      "buscar": {
+        "es": [
+          "temporada"
+        ],
+        "eu": [
+          "denboraldi"
+        ]
+      }
+    },
+    {
+      "es": "Alquiler protegido",
+      "eu": "Alokairu babestua",
+      "buscar": {
+        "es": [
+          "alquiler protegido"
+        ],
+        "eu": [
+          "alokairu babestu"
+        ]
+      }
+    },
+    {
+      "es": "Banco de España",
+      "eu": "Espainiako Bankua"
+    },
+    {
+      "es": "Barrios",
+      "eu": "Auzoak",
+      "buscar": {
+        "es": [
+          "barrio"
+        ],
+        "eu": [
+          "auzo"
+        ]
+      }
+    },
+    {
+      "es": "Bizigune",
+      "eu": "Bizigune"
+    },
+    {
+      "es": "Compraventas",
+      "eu": "Salerosketak",
+      "buscar": {
+        "es": [
+          "compraventa"
+        ],
+        "eu": [
+          "salerosketa"
+        ]
+      }
+    },
+    {
+      "es": "Construcción y licencias",
+      "eu": "Eraikuntza eta lizentziak",
+      "buscar": {
+        "es": [
+          "licencia",
+          "terminad"
+        ],
+        "eu": [
+          "lizentzia",
+          "amaitutako"
+        ]
+      }
+    },
+    {
+      "es": "Desahucios",
+      "eu": "Etxegabetzeak",
+      "buscar": {
+        "es": [
+          "desahucio"
+        ],
+        "eu": [
+          "etxegabetze"
+        ]
+      }
+    },
+    {
+      "es": "Edad y jóvenes",
+      "eu": "Adina eta gazteak",
+      "buscar": {
+        "es": [
+          "20 a 39",
+          "jóvenes",
+          "emancipa"
+        ],
+        "eu": [
+          "20 eta 39",
+          "gazte",
+          "emantzipa"
+        ]
+      }
+    },
+    {
+      "es": "EMAL (alquiler en Euskadi)",
+      "eu": "EMAL (alokairua Euskadin)",
+      "buscar": {
+        "es": [
+          "emal"
+        ],
+        "eu": [
+          "emal"
+        ]
+      }
+    },
+    {
+      "es": "Esfuerzo",
+      "eu": "Ahalegina",
+      "buscar": {
+        "es": [
+          "esfuerzo"
+        ],
+        "eu": [
+          "ahalegin"
+        ]
+      }
+    },
+    {
+      "es": "Etxebide",
+      "eu": "Etxebide"
+    },
+    {
+      "es": "Eurostat y Europa",
+      "eu": "Eurostat eta Europa",
+      "buscar": {
+        "es": [
+          "eurostat"
+        ],
+        "eu": [
+          "eurostat"
+        ]
+      }
+    },
+    {
+      "es": "Gaztelagun",
+      "eu": "Gaztelagun"
+    },
+    {
+      "es": "Grandes propietarios",
+      "eu": "Jabe handiak",
+      "buscar": {
+        "es": [
+          "5 viviendas o más",
+          "propietarios con"
+        ],
+        "eu": [
+          "5 etxebizitza edo gehiago"
+        ]
+      }
+    },
+    {
+      "es": "Hoteles",
+      "eu": "Hotelak",
+      "buscar": {
+        "es": [
+          "hotel"
+        ],
+        "eu": [
+          "hotel"
+        ]
+      }
+    },
+    {
+      "es": "idealista y anuncios",
+      "eu": "idealista eta iragarkiak",
+      "buscar": {
+        "es": [
+          "idealista"
+        ],
+        "eu": [
+          "idealista"
+        ]
+      }
+    },
+    {
+      "es": "Ley 12/2023",
+      "eu": "12/2023 Legea",
+      "buscar": {
+        "es": [
+          "12/2023"
+        ],
+        "eu": [
+          "12/2023"
+        ]
+      }
+    },
+    {
+      "es": "OCDE",
+      "eu": "ELGA",
+      "buscar": {
+        "es": [
+          "ocde"
+        ],
+        "eu": [
+          "elga"
+        ]
+      }
+    },
+    {
+      "es": "Pisos turísticos (REATE)",
+      "eu": "Etxebizitza turistikoak (REATE)",
+      "buscar": {
+        "es": [
+          "turístic"
+        ],
+        "eu": [
+          "turistiko"
+        ]
+      }
+    },
+    {
+      "es": "Población y padrón",
+      "eu": "Biztanleria eta errolda",
+      "buscar": {
+        "es": [
+          "padrón",
+          "población"
+        ],
+        "eu": [
+          "errolda",
+          "biztanleria"
+        ]
+      }
+    },
+    {
+      "es": "Precio de compra",
+      "eu": "Erosketa-prezioa",
+      "buscar": {
+        "es": [
+          "precio de compra",
+          "precio de venta",
+          "€/m²"
+        ],
+        "eu": [
+          "erosketa",
+          "salmenta-prezio",
+          "€/m²"
+        ]
+      }
+    },
+    {
+      "es": "Precio del alquiler",
+      "eu": "Alokairuaren prezioa",
+      "buscar": {
+        "es": [
+          "alquiler medio",
+          "contratos nuevos",
+          "€ al mes"
+        ],
+        "eu": [
+          "batez besteko alokairu",
+          "kontratu berri",
+          "€ hilean"
+        ]
+      }
+    },
+    {
+      "es": "Renta por persona",
+      "eu": "Pertsona bakoitzeko errenta",
+      "buscar": {
+        "es": [
+          "renta"
+        ],
+        "eu": [
+          "errenta"
+        ]
+      }
+    },
+    {
+      "es": "Salarios",
+      "eu": "Soldatak",
+      "buscar": {
+        "es": [
+          "salario",
+          "sueldo"
+        ],
+        "eu": [
+          "soldata"
+        ]
+      }
+    },
+    {
+      "es": "Viviendas vacías",
+      "eu": "Etxebizitza hutsak",
+      "buscar": {
+        "es": [
+          "vacía"
+        ],
+        "eu": [
+          "huts"
+        ]
+      }
+    },
+    {
+      "es": "Vivienda protegida",
+      "eu": "Babestutako etxebizitza",
+      "buscar": {
+        "es": [
+          "protegid",
+          "vpo"
+        ],
+        "eu": [
+          "babest"
+        ]
+      }
+    },
+    {
+      "es": "Vivienda social",
+      "eu": "Etxebizitza soziala",
+      "buscar": {
+        "es": [
+          "vivienda social",
+          "alquiler social"
+        ],
+        "eu": [
+          "etxebizitza sozial",
+          "alokairu sozial"
+        ]
+      }
+    },
+    {
+      "es": "Zona tensionada",
+      "eu": "Tentsionatutako eremua",
+      "buscar": {
+        "es": [
+          "tensionad"
+        ],
+        "eu": [
+          "tentsionatu"
+        ]
+      }
+    }
+  ]
+}

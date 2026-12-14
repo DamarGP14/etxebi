@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Etxebizitzaren auzia · Problemática de la vivienda en Donostia y España</title>
-<meta name="description" content="Datos verificables sobre la vivienda en Donostia y España: alquiler, ingresos, propietarios, vivienda protegida, desahucios, población, turismo y un mapa por barrios, con sus fuentes.">
+<title>Etxebizitzaren auzia · Problemática de la vivienda en Donostia y el Estado español</title>
+<meta name="description" content="Datos verificables sobre la vivienda en Donostia y el Estado español: alquiler, ingresos, propietarios, vivienda protegida, desahucios, población, turismo y un mapa por barrios, con sus fuentes.">
 <meta property="og:title" content="Etxebizitzaren auzia · Problemática de la vivienda">
-<meta property="og:description" content="Datos sobre la vivienda en Donostia y España, con mapa por barrios y fuentes originales.">
+<meta property="og:description" content="Datos sobre la vivienda en Donostia y el Estado español, con mapa por barrios y fuentes originales.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#4a5e9b">
 <style>
@@ -59,6 +59,7 @@
 <script src="datos/donostia.js"></script>
 <script src="datos/hoteles.js"></script>
 <script src="datos/hoteles_precio.js"></script>
+<script src="datos/estado.js"></script>
 <script src="js/dash.js"></script>
 <style>
   .hs { max-width: none; margin: 0; display: flex; flex-direction: column; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
@@ -237,6 +238,22 @@
   .pr-mis-acc { display: flex; gap: 12px; font-size: var(--cds-font-size-caption); padding-left: 4px; }
   @media (max-width: 760px) { .pr { grid-template-columns: 1fr; } .pr-prev { position: static; order: -1; } .pr-row3 { grid-template-columns: 1fr 1fr; } }
   @media print { #propa { display: none !important; } }
+  .dd-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); }
+  .dd-card { display: flex; flex-direction: column; gap: 10px; padding: var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .dd-k { font-size: var(--cds-font-size-caption); letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .dd-v { font-family: var(--font-anthropic-serif); font-size: 1.9rem; line-height: 1.1; }
+  .dd-n { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; margin: 0; }
+  .dd-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  a.pr-btn { text-decoration: none; display: inline-block; }
+  .dd-err { margin: 0; padding: 10px 12px; border-left: 3px solid #a8434f; background: var(--color-panel); font-size: var(--cds-font-size-caption); }
+  .dd-tabla td:nth-child(n+3), .dd-tabla th:nth-child(n+3) { text-align: left; white-space: nowrap; }
+  .dd-tabla td + td, .dd-tabla th + th { text-align: left; }
+  .dd-tabla td:first-child { min-width: 16em; }
+  .dd-tabla .dd-src { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dd-pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--color-border-line); }
+  .dd-pill.auto { background: #2f7a68; color: #fff; border-color: #2f7a68; }
+  .dd-grp th { background: var(--color-bg); font-size: var(--cds-font-size-body); color: var(--color-fg); padding-top: 18px; }
+
 </style>
 </head>
 <body>
@@ -245,28 +262,29 @@
 <article class="hs" lang="es">
   <header class="hs-head" id="top">
     <div class="hs-hero">
-      <p class="hs-hero-kicker" lang="es">Problemática de la vivienda · España y Donostia</p>
+      <p class="hs-hero-kicker" lang="es">Problemática de la vivienda · Estado español y Donostia</p>
       <h1 class="hs-title" lang="eu"><span class="hs-title-l">Etxebizitzaren</span> <span class="hs-title-l">auzia</span></h1>
     </div>
     <nav class="hs-tabs" role="tablist" aria-label="Apartados del estudio">
       <button type="button" class="hs-tab" role="tab" data-tab="espana" aria-controls="espana" aria-selected="true">Estado español</button>
       <button type="button" class="hs-tab" role="tab" data-tab="donostia" aria-controls="donostia" aria-selected="false">Donostia</button>
-      <button type="button" class="hs-tab" role="tab" data-tab="mapa" aria-controls="mapa" aria-selected="false">Mapa de Donostia</button>
+      <button type="button" class="hs-tab" role="tab" data-tab="mapa" aria-controls="mapa" aria-selected="false">Mapas</button>
       <button type="button" class="hs-tab" role="tab" data-tab="fuentes" aria-controls="fuentes" aria-selected="false">Fuentes útiles</button>
+      <button type="button" class="hs-tab" role="tab" data-tab="datos" aria-controls="datos" aria-selected="false">Datos y descargas</button>
       <button type="button" class="hs-tab" role="tab" data-tab="propa" aria-controls="propa" aria-selected="false">Propa</button>
     </nav>
   </header>
 
   <div class="hs-panel" id="espana" role="tabpanel" aria-label="Estado español">
     <div class="hs-panel-in">
-      <p class="hs-lede" data-read lang="es">Esta pestaña da el marco común: los datos de España y su comparación con otros países europeos. Entre el segundo trimestre de 2025 y el segundo trimestre de 2026 (de abril a junio), el precio de la vivienda en España subió un <b data-draw="num" data-source="hp_summary" data-field="yoy_pct" data-row="0" data-fmt="pct1">—</b>. Hoy está un <b data-draw="num" data-source="hp_summary" data-field="vs_peak_pct" data-row="0" data-fmt="pct1">—</b> más cara que en su anterior máximo, el verano de 2007, justo antes de que estallara la burbuja inmobiliaria (en euros de cada momento, sin descontar la inflación).</p>
+      <p class="hs-lede" data-read lang="es">Esta pestaña da el marco común: los datos del Estado español y su comparación con otros países europeos. Entre el <span data-draw="num" data-source="hp_summary" data-field="quarter_prev" data-row="0" data-fmt="quarter">—</span> y el <span data-draw="num" data-source="hp_summary" data-field="quarter" data-row="0" data-fmt="quarter">—</span>, el precio de la vivienda en el Estado español subió un <b data-draw="num" data-source="hp_summary" data-field="yoy_pct" data-row="0" data-fmt="pct1">—</b>. Hoy está un <b data-draw="num" data-source="hp_summary" data-field="vs_peak_pct" data-row="0" data-fmt="pct1">—</b> más cara que en su anterior máximo, el verano de 2007, justo antes de que estallara la burbuja inmobiliaria (en euros de cada momento, sin descontar la inflación).</p>
       <p class="hs-srcline">Fuente: <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=80270" target="_blank" rel="noopener">INE, Índice de Precios de Vivienda</a>.</p>
 
       <section class="hs-tiles" id="headline" aria-label="Cifras principales">
         <div class="hs-tile" data-eu="Etxebizitzaren prezioaren igoera urtebetean">
           <div class="hs-tile-k">Subida del precio de la vivienda en un año</div>
           <div class="hs-tile-v" data-draw="num" data-source="hp_summary" data-field="yoy_pct" data-row="0" data-fmt="pct1">—</div>
-          <div class="hs-tile-n" data-eu="2025eko 2. hiruhilekotik 2026ko 2. hiruhilekora">Del 2.º trimestre de 2025 al 2.º trimestre de 2026 (INE)</div>
+          <div class="hs-tile-n" data-eu="{0} – {1}">Del <span data-draw="num" data-source="hp_summary" data-field="quarter_prev" data-row="0" data-fmt="quarter">—</span> al <span data-draw="num" data-source="hp_summary" data-field="quarter" data-row="0" data-fmt="quarter">—</span> (INE)</div>
         </div>
         <div class="hs-tile" data-eu="Amaitutako etxebizitzak, etxeko berri bakoitzeko">
           <div class="hs-tile-k">Viviendas terminadas por cada hogar nuevo</div>
@@ -281,7 +299,7 @@
         <div class="hs-tile" data-eu="Gazteek gurasoen etxetik alde egiteko batez besteko adina" data-fuente="Eurostat">
           <div class="hs-tile-k">Edad media a la que los jóvenes se van de casa</div>
           <div class="hs-tile-v" data-draw="num" data-source="eurostat_age_leaving_home" data-field="age" data-where="country=Spain&amp;year=2025" data-fmt="dec1">—</div>
-          <div class="hs-tile-n" data-eu="Espainia, 2025. EBko batez bestekoa: {0}">España, 2025. Media de la UE: <span data-draw="num" data-source="eurostat_age_leaving_home" data-field="age" data-where="country=EU-27&amp;year=2025" data-fmt="dec1">—</span> (Eurostat)</div>
+          <div class="hs-tile-n" data-eu="Espainiar Estatua, 2025. EBko batez bestekoa: {0}">Estado español, 2025. Media de la UE: <span data-draw="num" data-source="eurostat_age_leaving_home" data-field="age" data-where="country=EU-27&amp;year=2025" data-fmt="dec1">—</span> (Eurostat)</div>
         </div>
       </section>
 
@@ -291,16 +309,16 @@
         <p class="hs-p" data-read lang="es">Desde el verano de 2007 los precios bajaron durante casi siete años y tocaron fondo a principios de 2014. Desde entonces han subido un <b data-draw="num" data-source="hp_summary" data-field="vs_trough_pct" data-row="0" data-fmt="pct0">—</b>. Si se descuenta la inflación, aún están un <b data-draw="num" data-source="oecd_es_summary" data-field="real_vs_2007_pct" data-row="0" data-fmt="apct1">—</b> por debajo de los de 2007. La OCDE compara el precio con los ingresos de la población: tomando 2015 como 100, ese indicador estaba en <b data-draw="num" data-source="oecd_house_price_ratios" data-field="price_to_income" data-where="country=Spain&amp;year=2019" data-fmt="dec1">—</b> en 2019 y en <b data-draw="num" data-source="oecd_house_price_ratios" data-field="price_to_income" data-where="country=Spain&amp;year=2025" data-fmt="dec1">—</b> en 2025.</p>
         <p class="hs-srcline">Fuentes: <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=80270" target="_blank" rel="noopener">INE, Índice de Precios de Vivienda</a> · <a href="https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/ESP.A..?format=csvfilewithlabels" target="_blank" rel="noopener">OCDE, indicadores de precios de la vivienda</a>.</p>
         <div class="hs-fig">
-          <h3 class="hs-h3">Evolución del precio de la vivienda en España, 2007 a 2026</h3>
+          <h3 class="hs-h3">Evolución del precio de la vivienda en el Estado español, 2007 a <span data-draw="num" data-source="hp_summary" data-field="year" data-row="0" data-fmt="text">—</span></h3>
           <div class="hs-chart" id="chart-prices" data-draw="prices" data-source="ine_house_prices"></div>
           <p class="hs-cap">Índice: 100 es el precio medio de 2025. Un valor de 80 significa que la vivienda costaba un 20 % menos que en 2025.</p>
         </div>
       </section>
 
       <section class="hs-sec" id="europa">
-        <div class="hs-sec-tag"><i>2</i> · España en Europa</div>
+        <div class="hs-sec-tag"><i>2</i> · El Estado español en Europa</div>
         <h2 class="hs-h2">Gasto de los inquilinos, propiedad y vivienda social</h2>
-        <p class="hs-p" data-read lang="es">En España, el <b data-draw="num" data-source="eurostat_tenure" data-field="owner_pct" data-where="country=Spain" data-fmt="pct1">—</b> de la población vive en una vivienda propia, el <b data-draw="num" data-source="eurostat_tenure" data-field="renter_market_pct" data-where="country=Spain" data-fmt="pct1">—</b> paga un alquiler a precio de mercado y el <b data-draw="num" data-source="eurostat_tenure" data-field="renter_reduced_or_free_pct" data-where="country=Spain" data-fmt="pct1">—</b> paga un alquiler reducido o no paga (vivienda social, alquiler protegido o vivienda cedida). La vivienda social de alquiler es entre el <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=social_es_low" data-fmt="pct1">—</b> y el <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=social_es_high" data-fmt="pct1">—</b> de las viviendas, según cómo se cuente; la media de la UE es de cerca del <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=social_eu" data-fmt="pct1">—</b>.</p>
+        <p class="hs-p" data-read lang="es">En el Estado español, el <b data-draw="num" data-source="eurostat_tenure" data-field="owner_pct" data-where="country=Spain" data-fmt="pct1">—</b> de la población vive en una vivienda propia, el <b data-draw="num" data-source="eurostat_tenure" data-field="renter_market_pct" data-where="country=Spain" data-fmt="pct1">—</b> paga un alquiler a precio de mercado y el <b data-draw="num" data-source="eurostat_tenure" data-field="renter_reduced_or_free_pct" data-where="country=Spain" data-fmt="pct1">—</b> paga un alquiler reducido o no paga (vivienda social, alquiler protegido o vivienda cedida). La vivienda social de alquiler es entre el <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=social_es_low" data-fmt="pct1">—</b> y el <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=social_es_high" data-fmt="pct1">—</b> de las viviendas, según cómo se cuente; la media de la UE es de cerca del <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=social_eu" data-fmt="pct1">—</b>.</p>
         <p class="hs-srcline">Fuentes: <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07c/default/table" target="_blank" rel="noopener">Eurostat, sobrecarga por gastos de vivienda</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho02/default/table" target="_blank" rel="noopener">Eurostat, régimen de tenencia</a> · <a href="https://www.housingeurope.eu/wp-content/uploads/2025/10/spain_the_state_of_housing_in_the_eu_2025_digital.pdf" target="_blank" rel="noopener">Housing Europe</a> · <a href="https://www.funcas.es/revista/europes-housing-challenge-assessing-affordability-in-the-eu-and-spain/" target="_blank" rel="noopener">Funcas</a> · Banco de España, citado por <a href="https://www.euronews.com/business/2026/06/09/spain-trapped-in-rental-crisis-up-to-half-of-wages-go-on-housing" target="_blank" rel="noopener">Euronews</a> (la noticia no identifica el documento).</p>
         <div class="hs-grid2">
           <div class="hs-fig">
@@ -336,7 +354,7 @@
       <section class="hs-sec" id="supply">
         <div class="hs-sec-tag"><i>4</i> · Construcción</div>
         <h2 class="hs-h2">Viviendas nuevas y hogares nuevos</h2>
-        <p class="hs-p" data-read lang="es">En 2006 se dieron licencias para construir <b data-draw="num" data-source="eurostat_building_permits_spain" data-field="permits_thousands" data-where="year=2006" data-fmt="thou">—</b> viviendas nuevas; en 2013, <b data-draw="num" data-source="eurostat_building_permits_spain" data-field="permits_thousands" data-where="year=2013" data-fmt="thou">—</b>, y en 2025, <b data-draw="num" data-source="eurostat_building_permits_spain" data-field="permits_thousands" data-where="year=2025" data-fmt="thou">—</b>. Según el Banco de España, en 2025 se formaron unos <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=households_2025" data-fmt="int">—</b> hogares nuevos y se terminaron unas <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=completions_2025" data-fmt="int">—</b> viviendas; desde 2021 la diferencia acumulada es de unas <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=deficit_2021_2025" data-fmt="int">—</b> viviendas. El Censo de 2021 contó <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=empty_2021" data-fmt="int">—</b> viviendas vacías en España; el <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=empty_small_towns_pct" data-fmt="pct0">—</b> están en municipios de menos de 10.000 habitantes.</p>
+        <p class="hs-p" data-read lang="es">En 2006 se dieron licencias para construir <b data-draw="num" data-source="eurostat_building_permits_spain" data-field="permits_thousands" data-where="year=2006" data-fmt="thou">—</b> viviendas nuevas; en 2013, <b data-draw="num" data-source="eurostat_building_permits_spain" data-field="permits_thousands" data-where="year=2013" data-fmt="thou">—</b>, y en 2025, <b data-draw="num" data-source="eurostat_building_permits_spain" data-field="permits_thousands" data-where="year=2025" data-fmt="thou">—</b>. Según el Banco de España, en 2025 se formaron unos <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=households_2025" data-fmt="int">—</b> hogares nuevos y se terminaron unas <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=completions_2025" data-fmt="int">—</b> viviendas; desde 2021 la diferencia acumulada es de unas <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=deficit_2021_2025" data-fmt="int">—</b> viviendas. El Censo de 2021 contó <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=empty_2021" data-fmt="int">—</b> viviendas vacías en el Estado español; el <b data-draw="num" data-source="reference_figures" data-field="value" data-where="id=empty_small_towns_pct" data-fmt="pct0">—</b> están en municipios de menos de 10.000 habitantes.</p>
         <p class="hs-srcline">Fuentes: <a href="https://ec.europa.eu/eurostat/databrowser/view/sts_cobp_a/default/table" target="_blank" rel="noopener">Eurostat, licencias de edificación</a> · <a href="https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/" target="_blank" rel="noopener">Banco de España, Informe Anual 2025</a> (noticias: <a href="https://es.euronews.com/2026/06/18/el-banco-de-espana-senala-un-deficit-de-750000" target="_blank" rel="noopener">Euronews</a>, <a href="https://www.eldiario.es/economia/banco-espana-eleva-750-000-viviendas-faltan-anticipa-deficit-agravara-proximos-anos_1_13313634.html" target="_blank" rel="noopener">elDiario.es</a>) · <a href="https://ine.es/prensa/censo_2021_jun.pdf" target="_blank" rel="noopener">INE, Censo 2021</a>.</p>
         <div class="hs-fig">
           <h3 class="hs-h3">Viviendas nuevas con licencia de obra cada año (miles)</h3>
@@ -565,7 +583,7 @@
         <summary>Datos que no están publicados para Donostia</summary>
         <ul class="hs-list">
           <li>Viviendas libres (no protegidas) terminadas cada año en la ciudad.</li>
-          <li>De dónde vienen los compradores (de la ciudad, del resto de España, del extranjero): solo hay datos por provincia.</li>
+          <li>De dónde vienen los compradores (de la ciudad, del resto del Estado, del extranjero): solo hay datos por provincia.</li>
           <li>Un registro público y actualizado de grandes propietarios: la cifra de esta página es una estimación del Ayuntamiento de 2025.</li>
           <li>Precio y número de habitaciones en alquiler.</li>
           <li>El Censo de 2021 por municipio: las cifras de viviendas vacías y de temporada de esta página son de la encuesta del Gobierno Vasco de 2023.</li>
@@ -574,7 +592,7 @@
     </div>
   </div>
 
-  <div class="hs-panel" id="mapa" role="tabpanel" aria-label="Mapa de Donostia" hidden>
+  <div class="hs-panel" id="mapa" role="tabpanel" aria-label="Mapas" hidden>
     <div class="hs-panel-in">
       <p class="hs-lede" data-read lang="es">Elige un dato en «Qué quieres ver» y mueve el año para ver cómo ha cambiado cada barrio. En las capas de precios, el filtro deja en color solo los barrios por debajo de la cantidad que elijas. El botón «Ver evolución» pasa los años uno a uno. Debajo del título de cada capa se explica qué muestra y de dónde salen los datos.</p>
       <div class="mp" id="dss-map" data-draw="dss_map" data-source="dss_barrios_geo dss_alquiler_barrio dss_alquiler_nuevos_barrio dss_renta_barrio dss_padron_barrio dss_compraventa_barrio dss_vut_registro dss_airbnb dss_cambios_uso"></div>
@@ -670,7 +688,7 @@
         <h2 class="hs-h2">Centros de estudio</h2>
         <div class="hs-src-grid">
           <a class="hs-src" href="https://fedea.net" target="_blank" rel="noopener"><span class="hs-src-name">Fedea</span><span class="hs-src-desc">Estudios sobre la Ley de Vivienda y el efecto de los topes al alquiler.</span></a>
-          <a class="hs-src" href="https://www.funcas.es" target="_blank" rel="noopener"><span class="hs-src-name">Funcas</span><span class="hs-src-desc">Análisis sobre asequibilidad y vivienda social en España y Europa.</span></a>
+          <a class="hs-src" href="https://www.funcas.es" target="_blank" rel="noopener"><span class="hs-src-name">Funcas</span><span class="hs-src-desc">Análisis sobre asequibilidad y vivienda social en el Estado español y Europa.</span></a>
           <a class="hs-src" href="https://www.caixabankresearch.com/es" target="_blank" rel="noopener"><span class="hs-src-name">CaixaBank Research</span><span class="hs-src-desc">Análisis del mercado inmobiliario y estimaciones del déficit de vivienda.</span></a>
           <a class="hs-src" href="https://www.housingeurope.eu" target="_blank" rel="noopener"><span class="hs-src-name">Housing Europe</span><span class="hs-src-desc">Federación europea de vivienda pública y cooperativa; informe anual sobre la vivienda en la UE por país.</span></a>
         </div>
@@ -680,8 +698,8 @@
         <h2 class="hs-h2">Prensa</h2>
         <p class="hs-p" data-read lang="es">Medios generalistas, vascos y locales con información frecuente sobre vivienda. Cada uno tiene su línea editorial: para usar una cifra, conviene ir a la fuente original que citan.</p>
         <div class="hs-src-grid">
-          <a class="hs-src" href="https://elpais.com/noticias/vivienda/" target="_blank" rel="noopener"><span class="hs-src-type">Estatal</span><span class="hs-src-name">El País · Vivienda</span><span class="hs-src-desc">Información general sobre vivienda en España.</span></a>
-          <a class="hs-src" href="https://www.eldiario.es/temas/vivienda/" target="_blank" rel="noopener"><span class="hs-src-type">Estatal</span><span class="hs-src-name">elDiario.es · Vivienda</span><span class="hs-src-desc">Vivienda en España, con edición propia para Euskadi.</span></a>
+          <a class="hs-src" href="https://elpais.com/noticias/vivienda/" target="_blank" rel="noopener"><span class="hs-src-type">Estatal</span><span class="hs-src-name">El País · Vivienda</span><span class="hs-src-desc">Información general sobre vivienda en el Estado español.</span></a>
+          <a class="hs-src" href="https://www.eldiario.es/temas/vivienda/" target="_blank" rel="noopener"><span class="hs-src-type">Estatal</span><span class="hs-src-name">elDiario.es · Vivienda</span><span class="hs-src-desc">Vivienda en el Estado español, con edición propia para Euskadi.</span></a>
           <a class="hs-src" href="https://www.publico.es/economia/vivienda" target="_blank" rel="noopener"><span class="hs-src-type">Estatal</span><span class="hs-src-name">Público · Vivienda</span><span class="hs-src-desc">Información sobre vivienda y política de vivienda.</span></a>
           <a class="hs-src" href="https://www.elsaltodiario.com/hordago" target="_blank" rel="noopener"><span class="hs-src-type">Euskal Herria</span><span class="hs-src-name">Hordago · El Salto</span><span class="hs-src-desc">Edición vasca de El Salto; número 84 dedicado a la turistificación.</span></a>
           <a class="hs-src" href="https://www.berria.eus/" target="_blank" rel="noopener"><span class="hs-src-type">Euskal Herria</span><span class="hs-src-name">Berria</span><span class="hs-src-desc">Diario en euskera.</span></a>
@@ -699,6 +717,57 @@
           <a class="hs-src" href="https://civio.es/" target="_blank" rel="noopener"><span class="hs-src-name">Civio</span><span class="hs-src-desc">Fundación de periodismo de datos; publica sus datos y métodos.</span></a>
           <a class="hs-src" href="https://maldita.es/" target="_blank" rel="noopener"><span class="hs-src-name">Maldita.es</span><span class="hs-src-desc">Verificación de datos y bulos, también sobre vivienda.</span></a>
           <a class="hs-src" href="https://www.newtral.es/" target="_blank" rel="noopener"><span class="hs-src-name">Newtral</span><span class="hs-src-desc">Verificación de datos y declaraciones públicas.</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="hs-panel" id="datos" role="tabpanel" aria-label="Datos y descargas" hidden>
+    <div class="hs-panel-in">
+      <p class="hs-lede" data-read lang="es">Aquí están todos los datos de la web para descargarlos, un informe en PDF con toda la información ordenada para consultarla rápido, y la fecha en que se actualizó cada tabla.</p>
+
+      <section class="hs-sec" id="dd-actualizacion">
+        <h2 class="hs-h2">Última actualización</h2>
+        <div class="dd-top">
+          <div class="dd-card">
+            <span class="dd-k">Datos actualizados</span>
+            <span class="dd-v" id="dd-fecha">—</span>
+            <p class="dd-n" id="dd-comprobado"></p>
+          </div>
+          <div class="dd-card">
+            <span class="dd-k">Actualizar desde las fuentes</span>
+            <p class="dd-n">Descarga de nuevo las tablas con API pública (INE, Eurostat, OCDE), comprueba que estén bien y rehace los datos, las descargas y los PDF. Se hace sola el día 2 de cada mes. Para lanzarla ahora hace falta permiso de edición en GitHub; tarda unos 5 minutos.</p>
+            <div class="dd-btns"><a class="pr-btn" id="dd-actualizar" href="https://github.com/mariandbt/etxebi/actions/workflows/actualizar.yml" target="_blank" rel="noopener">Actualizar</a></div>
+          </div>
+        </div>
+        <p class="dd-err" id="dd-errores" hidden></p>
+      </section>
+
+      <section class="hs-sec" id="dd-descargas">
+        <h2 class="hs-h2">Descargas</h2>
+        <div class="dd-top">
+          <div class="dd-card">
+            <span class="dd-k">Informe completo en PDF</span>
+            <p class="dd-n">Todo el contenido de la web, con índice, cifras clave, gráficos con sus datos en tablas, fuentes, glosario y preguntas frecuentes. Pensado para preparar una charla.</p>
+            <div class="dd-btns"><a class="pr-btn" href="datos/descargas/informe_es.pdf" download>Castellano</a><a class="pr-btn" href="datos/descargas/txostena_eu.pdf" download>Euskara</a></div>
+          </div>
+          <div class="dd-card">
+            <span class="dd-k">Datos en bruto</span>
+            <p class="dd-n">Todas las tablas, con una hoja o un archivo por tabla y una explicación de cada columna y su fuente.</p>
+            <div class="dd-btns"><a class="pr-btn" href="datos/descargas/datos.xlsx" download>Excel</a><a class="pr-btn pr-btn-2" href="datos/descargas/datos_csv.zip" download>CSV (ZIP)</a></div>
+            <p class="dd-n">Archivos originales de la web: <a href="datos/espana.json" download>Estado español y Gipuzkoa (JSON)</a> · <a href="datos/donostia.json" download>Donostia (JSON)</a>. Incluyen, en el apartado «meta», el código con el que se prepararon.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hs-sec" id="dd-tablas">
+        <h2 class="hs-h2">Cada tabla, su fuente y su fecha</h2>
+        <p class="hs-p" data-read lang="es">«Automática»: se descarga de la API de la fuente en cada actualización. «Manual»: sale de un informe en PDF, de una noticia o de un registro sin API, y hay que revisarla a mano cuando la fuente publica datos nuevos. «Último dato» es el periodo más reciente de la tabla.</p>
+        <div class="hs-tablewrap">
+          <table class="hs-table dd-tabla" id="dd-tabla">
+            <thead><tr><th>Tabla y fuente</th><th>Actualización</th><th>Último dato</th><th>Descargado</th><th>Frecuencia de la fuente</th></tr></thead>
+            <tbody></tbody>
+          </table>
         </div>
       </section>
     </div>
@@ -913,7 +982,7 @@
     <details>
       <summary>Método, definiciones y advertencias</summary>
       <ul>
-        <li>Las series oficiales se descargaron el 21 de noviembre de 2026 de la API del INE, Eurostat y la OCDE, y son copias fijas, no datos en directo. Las cifras procedentes de informes (Banco de España, Registradores, Fedea, Housing Europe, Funcas, Censo de 2021) se introdujeron a mano. Cada una lleva su fuente original y, cuando la conocimos por una noticia, también la noticia; véase «Cifras de referencia» en Fuentes.</li>
+        <li>Las series oficiales se descargan de la API del INE, Eurostat y la OCDE, en una copia que se renueva una vez al mes (no son datos en directo); la fecha de cada tabla está en «Datos y descargas». Las cifras procedentes de informes (Banco de España, Registradores, Fedea, Housing Europe, Funcas, Censo de 2021) se introdujeron a mano. Cada una lleva su fuente original y, cuando la conocimos por una noticia, también la noticia; véase «Cifras de referencia» en Fuentes.</li>
         <li>Sobrecarga por gastos de vivienda: proporción de personas cuyos gastos totales de vivienda superan el 40 % de la renta disponible del hogar.</li>
         <li>Ratio precio-renta: cociente de la OCDE entre el precio nominal de la vivienda y la renta disponible nominal per cápita, con base 2015 = 100.</li>
         <li>El Índice de Precios de Vivienda en Alquiler (IPVA) del INE es experimental, se elabora a partir de declaraciones fiscales y se publica con cerca de año y medio de retraso; 2024 es el último año disponible.</li>
@@ -924,9 +993,9 @@
 </article>
 </main>
 <footer class="site-foot" id="creditos">
-  <p><b>Descargar los datos:</b> <a href="datos/espana.json" download>datos de España (JSON)</a> · <a href="datos/donostia.json" download>datos de Donostia (JSON)</a>. Cada archivo incluye, en el apartado «meta», el código con el que se prepararon los datos.</p>
+  <p><b>Descargar los datos y el informe en PDF:</b> pestaña <a href="#datos">Datos y descargas</a>.</p>
   <p><b>Fuentes y licencias:</b> datos públicos de INE, Eurostat, OCDE, Banco de España, Consejo General del Poder Judicial, Ministerio de Consumo, Gobierno Vasco, Eustat y Ayuntamiento de Donostia, reutilizados citando la fuente. Anuncios de Airbnb: <a href="https://insideairbnb.com" target="_blank" rel="noopener">Inside Airbnb</a> (licencia CC BY 4.0). Gráficos hechos con <a href="https://d3js.org" target="_blank" rel="noopener">d3.js</a>.</p>
-  <p>Datos descargados en noviembre de 2026. Las cifras de informes y noticias se introdujeron a mano con su fuente; si encuentras un error, compruébalo en la fuente original enlazada.</p>
+  <p>Última actualización de los datos: <span id="dd-pie-fecha">noviembre de 2026</span>. Las cifras de informes y noticias se introdujeron a mano con su fuente; si encuentras un error, compruébalo en la fuente original enlazada.</p>
 </footer>
 
 
@@ -953,12 +1022,13 @@ dash.calc('hp_summary', {
     const peak = prices.filter((r) => r.quarter < '2010').reduce((a, b) => (b.general > a.general ? b : a));
     const low = prices.reduce((a, b) => (b.general < a.general ? b : a));
     const r1 = (v) => Math.round(v * 10) / 10;
-    return [{quarter: last.quarter, yoy_pct: last.yoy_pct, vs_peak_pct: r1((last.general / peak.general - 1) * 100), peak_quarter: peak.quarter, vs_trough_pct: r1((last.general / low.general - 1) * 100), trough_quarter: low.quarter}];
+    const prev = String(+last.quarter.slice(0, 4) - 1) + last.quarter.slice(4);
+    return [{quarter: last.quarter, quarter_prev: prev, year: +last.quarter.slice(0, 4), yoy_pct: last.yoy_pct, vs_peak_pct: r1((last.general / peak.general - 1) * 100), peak_quarter: peak.quarter, vs_trough_pct: r1((last.general / low.general - 1) * 100), trough_quarter: low.quarter}];
   }
 });
 dash.calc('oecd_es_summary', {
-  title: 'España: precio real de la vivienda frente a 2007',
-  description: 'Variación del índice de precios reales de la vivienda de la OCDE para España entre 2007 y el último año.',
+  title: 'Estado español: precio real de la vivienda frente a 2007',
+  description: 'Variación del índice de precios reales de la vivienda de la OCDE para el Estado español entre 2007 y el último año.',
   inputs: ['oecd_house_price_ratios'],
   fn: (ratios) => {
     const es = ratios.filter((r) => r.country === 'Spain' && r.real_price_index != null && r.real_price_index !== '');
@@ -987,7 +1057,7 @@ window.HS = (() => {
   const f1 = L.format('.1f'), f2 = L.format('.2f'), f0 = L.format('.0f'), fi = L.format(',.0f');
   const P = '\u00a0%';
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
-  const PAIS = {'Spain': 'España', 'EU-27': 'UE-27', 'Germany': 'Alemania', 'France': 'Francia', 'Italy': 'Italia', 'Netherlands': 'Países Bajos', 'Portugal': 'Portugal', 'Sweden': 'Suecia'};
+  const PAIS = {'Spain': 'Estado español', 'EU-27': 'UE-27', 'Germany': 'Alemania', 'France': 'Francia', 'Italy': 'Italia', 'Netherlands': 'Países Bajos', 'Portugal': 'Portugal', 'Sweden': 'Suecia'};
   const fmt = {
     text: (v) => String(v),
     quarter: (v) => { const m = /^(\d{4})-Q(\d)$/.exec(String(v)); return m ? m[2] + '.º trimestre de ' + m[1] : String(v); },
@@ -1228,7 +1298,7 @@ dash.draw('prices', (el) => {
     {name: 'General', color: HS.C(0), values: pt('general')},
     {name: 'Segunda mano', color: HS.C(1), values: pt('second_hand')},
     {name: 'Nueva', color: HS.C(2), values: pt('new_build')},
-  ], {time: true, yFmt: HS.fmt.num0, xFmt: d3.utcFormat('%Y'), tipX: (t) => { const d = new Date(t); return (Math.floor(d.getUTCMonth() / 3) + 1) + '.º trim. ' + d.getUTCFullYear(); }, aria: 'Gráfico de líneas del índice de precios de vivienda en España de 2007 a 2026, general, nueva y de segunda mano'});
+  ], {time: true, yFmt: HS.fmt.num0, xFmt: d3.utcFormat('%Y'), tipX: (t) => { const d = new Date(t); return (Math.floor(d.getUTCMonth() / 3) + 1) + '.º trim. ' + d.getUTCFullYear(); }, aria: 'Gráfico de líneas del índice de precios de vivienda en el Estado español de 2007 a 2026, general, nueva y de segunda mano'});
 });
 
 
@@ -1242,7 +1312,7 @@ dash.draw('overburden', (el) => {
 
 dash.draw('permits', (el) => {
   const got = HS.status(el, 'eurostat_building_permits_spain'); if (!got) return;
-  HS.vbar(el, got[0], {x: (d) => d.year, y: (d) => d.permits_thousands, fmt: (v) => HS.fmt.num0(v) + 'k', labelYears: [2006, 2013, 2025], aria: 'Gráfico de columnas de las viviendas nuevas autorizadas en España cada año desde 2005'});
+  HS.vbar(el, got[0], {x: (d) => d.year, y: (d) => d.permits_thousands, fmt: (v) => HS.fmt.num0(v) + 'k', labelYears: [2006, 2013, 2025], aria: 'Gráfico de columnas de las viviendas nuevas autorizadas en el Estado español cada año desde 2005'});
 });
 
 
@@ -1253,11 +1323,11 @@ dash.draw('social', (el) => {
   const got = HS.status(el, 'reference_figures'); if (!got) return;
   const v = (id) => (got[0].find((r) => r.id === id) || {}).value;
   const rows = [
-    {label: 'España, estricta', value: v('social_es_low'), es: true},
-    {label: 'España, amplia', value: v('social_es_high'), es: true},
+    {label: 'Estado español, estricta', value: v('social_es_low'), es: true},
+    {label: 'Estado español, amplia', value: v('social_es_high'), es: true},
     {label: 'Media UE', value: v('social_eu'), es: false},
   ].filter((r) => r.value != null);
-  HS.hbar(el, rows, {label: (d) => d.label, value: (d) => d.value, fmt: HS.fmt.pct1, color: (d) => (d.es ? HS.C(0) : HS.MUTED), aria: 'Gráfico de barras de la vivienda social sobre el total en España y la UE'});
+  HS.hbar(el, rows, {label: (d) => d.label, value: (d) => d.value, fmt: HS.fmt.pct1, color: (d) => (d.es ? HS.C(0) : HS.MUTED), aria: 'Gráfico de barras de la vivienda social sobre el total en el Estado español y la UE'});
 });
 
 
@@ -1533,11 +1603,11 @@ dash.draw('dss_policy', (el) => {
     {id: 'young', desc: "Porcentaje de la población del barrio que tiene entre 20 y 39 años.", src: "Padrón municipal, Ayuntamiento de Donostia", name: 'Población de 20 a 39 años (% del barrio)', kind: 'choro', srcs: ['dss_padron_barrio'], rows: ([p]) => byCodeTime(p.filter((r) => r.code !== 0), 'year', 'pct_20_39'), unit: (v) => HS.fmt.dec1(v) + ' %', step: 0.5, thLabel: 'Barrios con como mucho'},
     {id: 'old', desc: "Porcentaje de la población del barrio que tiene 65 años o más.", src: "Padrón municipal, Ayuntamiento de Donostia", name: 'Población de 65 años o más (% del barrio)', kind: 'choro', srcs: ['dss_padron_barrio'], rows: ([p]) => byCodeTime(p.filter((r) => r.code !== 0), 'year', 'pct_65'), unit: (v) => HS.fmt.dec1(v) + ' %', step: 0.5, thLabel: 'Barrios con como mucho'},
     {id: 'sale', desc: "Precio medio por metro cuadrado de las viviendas vendidas en los 12 meses anteriores. Solo barrios con al menos 30 ventas.", src: "Gobierno Vasco, con datos de Registradores", name: 'Comprar: precio por metro cuadrado', kind: 'choro', srcs: ['dss_compraventa_barrio'], rows: ([s]) => byCodeTime(s, 'period', 'price_eur_m2', 't'), unit: (v) => HS.fmt.num0(v) + ' €/m²', step: 50, thLabel: 'Barrios donde cuesta como mucho'},
-    {id: 'vut', desc: "Cada punto es un piso o una habitación registrada para uso turístico; el mapa muestra los registrados hasta el año elegido que siguen activos hoy. La mancha de color indica dónde se concentran.", src: "Gobierno Vasco, registro turístico (REATE)", name: 'Pisos y habitaciones turísticas registrados', kind: 'points', src: 'dss_vut_registro', year: 'year', color: 1,
+    {id: 'vut', desc: "Cada punto es un piso o una habitación registrada para uso turístico; el mapa muestra los registrados hasta el año elegido que siguen activos hoy. La mancha de color indica dónde se concentran.", src: "Gobierno Vasco, registro turístico (REATE)", name: 'Pisos y habitaciones turísticas registrados', kind: 'points', ds: 'dss_vut_registro', year: 'year', color: 1,
       tip: (d) => [[(d.type === 'Vivienda' ? 'Piso' : 'Habitación') + ' turístico', ''], ['Dado de alta en', String(d.year)], ['Barrio', d.barrio || '—'], ['Superficie', d.m2 ? HS.fmt.num0(d.m2) + ' m²' : '—'], ['Capacidad', d.capacity ? d.capacity + ' personas' : '—']]},
-    {id: 'airbnb', desc: "Cada punto es un anuncio activo en septiembre de 2026, colocado según el año de su primera reseña. El filtro deja solo los anuncios por debajo de un precio por noche y dormitorio.", src: "Inside Airbnb", name: 'Airbnb: anuncios activos hoy, según el año en que empezaron', kind: 'points', src: 'dss_airbnb', year: 'first_review_year', color: 2, th: 'price_per_bedroom', thLabel: 'Precio por noche y dormitorio de como mucho', thUnit: (v) => HS.fmt.num0(v) + ' €', step: 5,
+    {id: 'airbnb', desc: "Cada punto es un anuncio activo en septiembre de 2026, colocado según el año de su primera reseña. El filtro deja solo los anuncios por debajo de un precio por noche y dormitorio.", src: "Inside Airbnb", name: 'Airbnb: anuncios activos hoy, según el año en que empezaron', kind: 'points', ds: 'dss_airbnb', year: 'first_review_year', color: 2, th: 'price_per_bedroom', thLabel: 'Precio por noche y dormitorio de como mucho', thUnit: (v) => HS.fmt.num0(v) + ' €', step: 5,
       tip: (d) => [[d.room_type === 'Entire home/apt' ? 'Piso entero' : d.room_type === 'Private room' ? 'Habitación' : d.room_type, ''], ['Primera reseña', d.first_review_year ? String(d.first_review_year) : '—'], ['Precio', d.price_night ? HS.fmt.num0(d.price_night) + ' € la noche' : '—'], ['Por dormitorio', d.price_per_bedroom ? HS.fmt.num0(d.price_per_bedroom) + ' €' : '—'], ['Estancia mínima', d.minimum_nights + ' noches'], ['Anuncios del mismo anfitrión', String(d.host_listings)]]},
-    {id: 'changes', desc: "Edificios y parcelas públicas destinados a hoteles, residencias de lujo o sedes privadas, con dirección conocida.", src: "Prensa y documentos municipales (ver pestaña Donostia)", name: 'Edificios y suelo público que han cambiado de uso', kind: 'points', src: 'dss_cambios_uso', year: 'year', filter: (d) => d.lon != null, color: 0, big: true,
+    {id: 'changes', desc: "Edificios y parcelas públicas destinados a hoteles, residencias de lujo o sedes privadas, con dirección conocida.", src: "Prensa y documentos municipales (ver pestaña Donostia)", name: 'Edificios y suelo público que han cambiado de uso', kind: 'points', ds: 'dss_cambios_uso', year: 'year', filter: (d) => d.lon != null, color: 0, big: true,
       tip: (d) => [[d.name, ''], ['Año', d.year ? String(d.year) : '—'], ['Antes', d.before], ['Ahora', d.after], ['Estado', d.status]]},
   ];
   const RAMP = ['#f3e2b3', '#eec27a', '#e49a4f', '#d26a35', '#b13e2a', '#7f1f1f'];
@@ -1547,7 +1617,7 @@ dash.draw('dss_policy', (el) => {
     const {st, ui} = m;
     const L = LAYERS.find((l) => l.id === st.layer);
     const geo = dash.data('dss_barrios_geo');
-    const srcIds = L.kind === 'choro' ? L.srcs : [L.src];
+    const srcIds = L.kind === 'choro' ? L.srcs : [L.ds];
     const srcs = srcIds.map((id) => dash.data(id));
     ui.box.replaceChildren();
     if (geo.status !== 'ok' || srcs.some((s) => s.status !== 'ok')) {
@@ -1731,5 +1801,48 @@ dash.draw('dss_policy', (el) => {
 <script src="js/firma-iconos.js"></script>
 <script src="js/propa.js"></script>
 
+
+<script>
+/* Pestaña «Datos y descargas»: fecha de actualización y tabla de fuentes (datos/estado.js) */
+(() => {
+  const E = window.HS_ESTADO; if (!E) return;
+  const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const larga = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${+m[3]} de ${MES[+m[2] - 1]} de ${m[1]}` : '—'; };
+  const corta = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : '—'; };
+  const periodo = (s) => {
+    if (!s) return '—';
+    let m = /^(\d{4})-[QT](\d)$/.exec(s); if (m) return `${m[2]}.º trim. ${m[1]}`;
+    m = /^(\d{4})-(\d{2})$/.exec(s); if (m) return `${MES[+m[2] - 1]} ${m[1]}`;
+    m = /^(\d{4})-(\d{2})-\d{2}$/.exec(s); if (m) return `${MES[+m[2] - 1]} ${m[1]}`;
+    return s;
+  };
+  const $ = (id) => document.getElementById(id);
+  $('dd-fecha').textContent = larga(E.ultima_actualizacion);
+  const pie = $('dd-pie-fecha'); if (pie) pie.textContent = larga(E.ultima_actualizacion);
+  document.querySelectorAll('a[href="#datos"]').forEach((a) => a.addEventListener('click', (e) => { const b = document.querySelector('.hs-tab[data-tab="datos"]'); if (b) { e.preventDefault(); b.click(); window.scrollTo(0, 0); } }));
+  $('dd-comprobado').textContent = E.ultima_comprobacion ? `Última comprobación de las fuentes: ${larga(E.ultima_comprobacion)}.` : 'Datos descargados de las fuentes originales.';
+  if (E.errores && E.errores.length) {
+    const p = $('dd-errores'); p.hidden = false;
+    p.textContent = 'En la última comprobación no se pudieron actualizar algunas tablas, que conservan sus datos anteriores: ' + E.errores.join(' · ');
+  }
+  const GR = {estado: 'Estado español y Europa', gipuzkoa: 'Gipuzkoa y Euskadi', donostia: 'Donostia', hoteles: 'Hoteles de Donostia'};
+  const tb = $('dd-tabla').tBodies[0];
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  Object.keys(GR).forEach((g) => {
+    const filas = Object.values(E.tablas).filter((x) => x.grupo === g); if (!filas.length) return;
+    const tr = mk('tr', 'dd-grp'); const th = mk('th', null, GR[g]); th.colSpan = 5; tr.append(th); tb.append(tr);
+    filas.forEach((x) => {
+      const r = mk('tr');
+      const c1 = mk('td'); c1.append(mk('div', null, x.titulo));
+      const s = mk('div', 'dd-src');
+      if (x.url) { const a = mk('a', null, x.fuente); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; s.append(a); } else s.textContent = x.fuente;
+      c1.append(s);
+      const c2 = mk('td'); c2.append(mk('span', 'dd-pill' + (x.actualizacion === 'auto' ? ' auto' : ''), x.actualizacion === 'auto' ? 'Automática' : 'Manual'));
+      r.append(c1, c2, mk('td', null, periodo(x.ultimo_periodo)), mk('td', null, corta(x.descargado)), mk('td', null, x.frecuencia));
+      tb.append(r);
+    });
+  });
+})();
+</script>
 </body>
 </html>

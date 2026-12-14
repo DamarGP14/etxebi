@@ -1,0 +1,48 @@
+# Actualiza los datos de la web desde el INE, Eurostat y la OCDE,
+# regenera el Excel, los CSV y los dos PDF, y sube los cambios.
+# Se ejecuta solo el día 2 de cada mes y también a mano:
+# pestaña Actions -> «Actualizar datos» -> «Run workflow».
+name: Actualizar datos
+
+on:
+  schedule:
+    - cron: '0 6 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r actualizar/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Descargar, comprobar y regenerar
+        run: python actualizar/actualizar.py
+
+      - name: Subir los cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
+          git add datos/
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git commit -m "Datos actualizados automáticamente ($(date -u +%Y-%m-%d))"
+            git push
+          fi
