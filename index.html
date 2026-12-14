@@ -627,7 +627,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="hs-cap">Estimación del Ayuntamiento. Son el <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_pct" data-fmt="pct1">—</span> de las viviendas de la ciudad. No incluye a las 8 entidades públicas, que tienen <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_publicas_viv" data-fmt="int">—</span> viviendas de alquiler protegido. Esta es la estimación final, depurada. En la lista inicial (515 propietarios, antes de descartar casos), las 4 empresas privadas con más viviendas (Benta Berri, Livensa, Inmobiliaria Vascongada y Fundación Zorroaga) sumaban <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_4empresas_viv" data-fmt="int">—</span>. Benta Berri (alquiler protegido) y Livensa (residencia de estudiantes y apartamentos turísticos) ya no están en la estimación final: en ella, la empresa con más viviendas tiene 245.</p>
+            <p class="hs-cap">Estimación del Ayuntamiento. Son el <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_pct" data-fmt="pct1">—</span> de las viviendas de la ciudad. No incluye a las 8 entidades públicas, que tienen <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_publicas_viv" data-fmt="int">—</span> viviendas de alquiler protegido.</p>
           </div>
         </div>
               <h3 class="hs-h3">Quién vive en las viviendas de la ciudad</h3>
@@ -1415,7 +1415,9 @@ window.HS = (() => {
     const h = o.h || 280;
     const {svg, w, tip} = setup(el, h, o.aria);
     const all = series.flatMap((s) => s.values);
-    const y = d3.scaleLinear().domain([Math.min(0, d3.min(all, (d) => d.y)), d3.max(all, (d) => d.y) * 1.05]).nice().range([h - 24, 10]);
+    const yLo = d3.min(all, (d) => d.y), yHi = d3.max(all, (d) => d.y);
+    // El eje no empieza en 0 (salvo o.zero): empieza en el 80 % del mínimo para que las líneas se separen
+    const y = d3.scaleLinear().domain([yLo < 0 ? yLo * 1.1 : (o.zero ? 0 : yLo * 0.8), yHi * 1.05]).nice().range([h - 24, 10]);
     const ax = svg.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(o.yFmt));
     let lw = 0; ax.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
     ax.remove();
