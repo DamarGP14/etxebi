@@ -131,7 +131,31 @@
     "adr_eur": "Precio medio por habitación y noche (€)",
     "meses": "Meses con datos",
     "mes": "Mes",
-    "month": "Mes"
+    "month": "Mes",
+    "uso": "Uso",
+    "viviendas": "Viviendas",
+    "pct": "Porcentaje (%)",
+    "tramo": "Viviendas que tiene",
+    "orden": "Orden",
+    "propietarios": "Propietarios",
+    "entidad": "Empresa o entidad",
+    "grupo": "Grupo al que pertenece",
+    "fuente_grupo": "Fuente del grupo",
+    "fecha": "Fecha",
+    "anuncios": "Anuncios",
+    "fuente": "Fuente",
+    "particulares_5mas": "Particulares con 5 viviendas alquiladas o más",
+    "nueva_eur_m2": "Vivienda nueva (€/m²)",
+    "usada_eur_m2": "Vivienda usada (€/m²)",
+    "establecimientos": "Establecimientos, pisos o habitaciones",
+    "year_poblacion": "Año del padrón",
+    "por_100": "Plazas por cada 100 habitantes",
+    "plazas_establecimientos": "Plazas en hoteles, pensiones, albergues y campings",
+    "plazas_pisos": "Plazas en pisos y habitaciones turísticas",
+    "plazas_100hab": "Plazas por cada 100 habitantes",
+    "pisos": "Pisos",
+    "habitaciones": "Habitaciones",
+    "que_cuenta": "Qué cuenta"
   },
   "valores": {
     "Spain": "Estado español",
@@ -668,6 +692,105 @@
       "descripcion": "Tarifa media diaria de cada mes (precio por habitación ocupada y noche).",
       "fuente": "INE, Indicadores de Rentabilidad del Sector Hotelero (tabla 46298)",
       "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=46298",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual"
+    },
+    "dss_uso_parque": {
+      "grupo": "donostia",
+      "titulo": "Uso de las viviendas de Donostia (2022)",
+      "descripcion": "Viviendas principales en propiedad, en alquiler y cedidas, y viviendas sin nadie empadronado, con su porcentaje sobre el total.",
+      "fuente": "Ayuntamiento de Donostia, memoria de la zona tensionada (2025) (Eustat, Estadística Municipal de Viviendas)",
+      "url": "https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual"
+    },
+    "dss_gt_tramos": {
+      "grupo": "donostia",
+      "titulo": "Grandes propietarios de Donostia por número de viviendas",
+      "descripcion": "Particulares y empresas con 5 viviendas o más, agrupados según cuántas tienen. Sin nombres.",
+      "fuente": "Ayuntamiento de Donostia, memoria de la zona tensionada (2025)",
+      "url": "https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual"
+    },
+    "dss_gt_entidades": {
+      "grupo": "donostia",
+      "titulo": "Empresas privadas con más viviendas en Donostia",
+      "descripcion": "Las empresas con más viviendas en la lista inicial de la memoria municipal, con el grupo al que pertenecen cuando hay una fuente pública.",
+      "fuente": "Ayuntamiento de Donostia, memoria de la zona tensionada (2025); pleno municipal; BORME",
+      "url": "https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual"
+    },
+    "dss_caseros_euskadi": {
+      "grupo": "gipuzkoa",
+      "titulo": "Particulares con 5 viviendas alquiladas o más en Euskadi",
+      "descripcion": "Arrendadores particulares con 5 contratos de alquiler o más con fianza depositada.",
+      "fuente": "Gobierno Vasco, depósito de fianzas (respuesta parlamentaria de julio de 2025, publicada por El Salto)",
+      "url": "https://www.elsaltodiario.com/vivienda/blackstone-azora-jesuitas-familias-pnv-pse-grandes-caseros-euskadi",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual"
+    },
+    "dss_precio_tipo": {
+      "grupo": "donostia",
+      "titulo": "Precio por m² de la vivienda nueva y usada vendida en Donostia",
+      "descripcion": "Media anual del precio por metro cuadrado.",
+      "fuente": "Gobierno Vasco, Estadística de Compraventa de Inmuebles (en la memoria de la zona tensionada)",
+      "url": "https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Informe puntual"
+    },
+    "dss_airbnb_serie": {
+      "grupo": "donostia",
+      "titulo": "Anuncios de Airbnb en Donostia",
+      "descripcion": "Número de anuncios activos en cada fecha.",
+      "fuente": "Haritik Hirira, «Airbnb efektua Donostian» (2023); Inside Airbnb",
+      "url": "https://haritikhirira.eus/wp-content/uploads/2023/07/Airbnb-efektua-Donostian.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cuando sale un dato nuevo"
+    },
+    "dss_plazas_turisticas": {
+      "grupo": "donostia",
+      "titulo": "Plazas turísticas de Donostia por tipo de alojamiento",
+      "descripcion": "Establecimientos (o pisos y habitaciones) y plazas registradas de cada tipo.",
+      "fuente": "Gobierno Vasco, registro de alojamientos turísticos y REATE (Open Data Euskadi)",
+      "url": "https://datos.gob.es/es/catalogo/a16003011-alojamientos-turisticos-de-euskadi",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual"
+    },
+    "dss_plazas_tur_total": {
+      "grupo": "donostia",
+      "titulo": "Total de plazas turísticas de Donostia",
+      "descripcion": "Suma de todas las plazas registradas y plazas por cada 100 habitantes.",
+      "fuente": "Gobierno Vasco (Open Data Euskadi); INE, padrón",
+      "url": "https://datos.gob.es/es/catalogo/a16003011-alojamientos-turisticos-de-euskadi",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual"
+    },
+    "dss_plazas_barrio": {
+      "grupo": "donostia",
+      "titulo": "Plazas turísticas por barrio",
+      "descripcion": "Plazas de hoteles, pensiones, albergues y campings según su ubicación, más las de pisos y habitaciones turísticas del censo municipal, por cada 100 habitantes.",
+      "fuente": "Gobierno Vasco (Open Data Euskadi); Ayuntamiento de Donostia, censo de viviendas turísticas y padrón",
+      "url": "https://www.donostia.eus/datosabiertos/catalogo/censo-viviendas-turisticas",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual"
+    },
+    "dss_vt_censo_barrio": {
+      "grupo": "donostia",
+      "titulo": "Pisos y habitaciones turísticas con licencia, por barrio",
+      "descripcion": "Censo municipal de viviendas turísticas agrupado por barrio, con sus plazas.",
+      "fuente": "Ayuntamiento de Donostia, censo de viviendas turísticas",
+      "url": "https://www.donostia.eus/datosabiertos/catalogo/censo-viviendas-turisticas",
+      "actualizacion": "auto",
+      "frecuencia": "Mensual"
+    },
+    "dss_vt_fuentes": {
+      "grupo": "donostia",
+      "titulo": "Pisos turísticos en Donostia según cada fuente",
+      "descripcion": "Recuentos del Ayuntamiento, del Gobierno Vasco, del INE y de Inside Airbnb, y lo que cuenta cada uno.",
+      "fuente": "Ayuntamiento de Donostia; Gobierno Vasco; INE; Inside Airbnb",
+      "url": "https://www.donostia.eus/datosabiertos/catalogo/censo-viviendas-turisticas",
       "actualizacion": "auto",
       "frecuencia": "Mensual"
     }

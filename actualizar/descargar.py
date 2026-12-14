@@ -1,4 +1,4 @@
-"""Descarga de las fuentes primarias con API pública (INE, Eurostat, OCDE).
+"""Descarga de las fuentes primarias con API pública (INE, Eurostat, OCDE, Open Data Euskadi y Ayuntamiento).
 
 Uso:
     python3 actualizar/descargar.py <carpeta_de_descarga>
@@ -17,6 +17,9 @@ INE_SERIE = 'https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/{s}?nult=600'
 EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{ds}?format=JSON&lang=EN&{f}'
 OCDE = ('https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/'
         'ESP+DEU+FRA+ITA+PRT+NLD.A..?format=csvfilewithlabels')
+OE = 'https://opendata.euskadi.eus/contenidos/ds_recursos_turisticos/{d}/opendata/{f}.json'
+CENSO_VT = ('https://www.donostia.eus/datosabiertos/dataset/7cab1972-2c5b-40b2-b7c5-f1077500022c/resource/'
+            'd25c5a72-5453-4d6b-89e0-34e890c92c84/download/urb_ckan_vtur_censo.csv')
 PAISES = 'geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=NL&geo=PT'  # los mismos países que la primera descarga
 
 # archivo -> (dirección, descripción)
@@ -44,10 +47,18 @@ FUENTES = {
     'es_permits.json': (EUROSTAT.format(ds='sts_cobp_a', f='geo=ES&indic_bt=BPRM_DW&cpa2_1=CPA_F41001_X_410014&unit=THS'), 'Eurostat, licencias de obra'),
     # OCDE
     'oecd.csv': (OCDE, 'OCDE, indicadores de precios de la vivienda'),
+    # Gobierno Vasco, Open Data Euskadi: alojamientos turísticos registrados
+    'oe_hoteles.json': (OE.format(d='hoteles_de_euskadi', f='alojamientos'), 'Gobierno Vasco, hoteles, pensiones y apartamentos'),
+    'oe_albergues.json': (OE.format(d='albergues_de_euskadi', f='alojamientos'), 'Gobierno Vasco, albergues'),
+    'oe_campings.json': (OE.format(d='campings_de_euskadi', f='alojamientos'), 'Gobierno Vasco, campings'),
+    'oe_vut_viviendas.json': (OE.format(d='habitaciones_viviendas_turisti', f='viviendas'), 'Gobierno Vasco, registro de pisos turísticos (REATE)'),
+    'oe_vut_habitaciones.json': (OE.format(d='habitaciones_viviendas_turisti', f='habitaciones'), 'Gobierno Vasco, registro de habitaciones turísticas (REATE)'),
+    # Ayuntamiento de Donostia, datos abiertos (limita las peticiones: va la última y con esperas)
+    'dss_censo_vt.csv': (CENSO_VT, 'Ayuntamiento de Donostia, censo de viviendas turísticas'),
 }
 
 
-def bajar(url, intentos=4):
+def bajar(url, intentos=5):
     ultimo = None
     for i in range(intentos):
         try:
@@ -56,7 +67,8 @@ def bajar(url, intentos=4):
                 return r.read()
         except Exception as e:  # noqa: BLE001 - se reintenta cualquier fallo de red
             ultimo = e
-            time.sleep(5 * (i + 1))
+            # «429 Too Many Requests» (el portal del Ayuntamiento): esperar más antes de reintentar
+            time.sleep(45 if getattr(e, 'code', None) == 429 else 5 * (i + 1))
     raise ultimo
 
 

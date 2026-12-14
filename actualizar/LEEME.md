@@ -18,7 +18,7 @@ Pestaña **Actions** → **Actualizar datos** → **Run workflow**. Tarda unos 5
     python actualizar/informe.py es            # solo el PDF en castellano (eu: euskera)
 
 ## Qué se actualiza solo y qué no
-- **Solo:** tablas del INE, Eurostat y la OCDE (tienen API pública).
+- **Solo:** tablas del INE, Eurostat y la OCDE (tienen API pública), y las de alojamiento turístico de Donostia (Open Data Euskadi y el censo municipal de viviendas turísticas; el portal del Ayuntamiento a veces responde «429, demasiadas peticiones»: el script espera y reintenta, y si falla conserva la tabla anterior).
 - **A mano:** datos del Gobierno Vasco (EMAL, REATE), Ayuntamiento, Inside Airbnb y
   las cifras sacadas de informes y noticias. `catalogo.json` marca cada tabla.
 

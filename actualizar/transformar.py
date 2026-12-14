@@ -298,6 +298,161 @@ def donostia(c):
     return D
 
 
+# ---------------------------------------------------------------- Alojamiento turístico en Donostia
+# Nombres del censo municipal -> código de barrio del mapa
+CENSO_BARRIO = {'AIETE': 1, 'ALTZA': 2, 'AMARABERRI': 3, 'ANTIGUA': 4, 'AÑORGA': 5, 'ATEGORRIETA - ULIA': 6,
+                'ERDIALDEA': 7, 'EGIA': 8, 'GROS': 9, 'IBAETA': 10, 'IGELDO': 11, 'INTXAURRONDO': 12, 'LOIOLA': 13,
+                'MARTUTENE': 14, 'MIRAKRUZ - BIDEBIETA': 15, 'MIRAMON - ZORROAGA': 16, 'ZUBIETA': 17, 'LANDARBASO': 18}
+TIPO_PLAZA = {'Hoteles': 'Hoteles', 'Hotel-Apartamento': 'Hoteles', 'Pensiones': 'Pensiones y hostales',
+              'Apartamentos': 'Apartamentos turísticos', 'Albergues': 'Albergues', 'Campings': 'Campings'}
+# Recuentos de mayo de 2024 publicados en la memoria de la zona tensionada (no se pueden volver a descargar)
+VT_2024 = [
+    {'fuente': 'Censo municipal de viviendas turísticas', 'fecha': '2024-05', 'pisos': 1395, 'habitaciones': 146, 'plazas': None,
+     'que_cuenta': 'Pisos y habitaciones con licencia municipal de uso turístico.', 'url': 'https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf'},
+    {'fuente': 'Registro turístico vasco (REATE)', 'fecha': '2024-05', 'pisos': 1277, 'habitaciones': 123, 'plazas': 5993,
+     'que_cuenta': 'Pisos y habitaciones inscritos en el registro del Gobierno Vasco, obligatorio para anunciarse.', 'url': 'https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf'},
+]
+
+
+def _num(v):
+    try:
+        return int(float(str(v).replace(',', '.')))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _anillos(path):
+    """Polígonos del mapa (trazado SVG «M x,y L x,y … Z») como listas de puntos."""
+    anillos, actual = [], []
+    for trozo in path.replace('Z', ' ').replace('z', ' ').replace('M', ' M').replace('L', ' ').split():
+        if trozo.startswith('M'):
+            if actual:
+                anillos.append(actual)
+            actual = []
+            trozo = trozo[1:]
+        if trozo:
+            x, y = trozo.split(',')
+            actual.append((float(x), float(y)))
+    if actual:
+        anillos.append(actual)
+    return anillos
+
+
+def _dentro(x, y, anillos):
+    dentro = False
+    for a in anillos:
+        for i in range(len(a)):
+            (x1, y1), (x2, y2) = a[i], a[i - 1]
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                dentro = not dentro
+    return dentro
+
+
+def turismo(c):
+    """Plazas turísticas por tipo y por barrio, censo municipal por barrio y comparación de recuentos."""
+    D = {}
+    prev = c.previo['donostia']['datasets']
+    geo = prev['dss_barrios_geo']
+    g0 = geo[0]
+    lon0, lat1, kx, s, pad = (float(g0[k]) for k in ('lon0', 'lat1', 'kx', 's', 'pad'))
+    poligonos = {}
+    for g in geo:
+        poligonos.setdefault(int(g['code']), []).extend(_anillos(g['path']))
+    nombres = {int(g['code']): g['barrio'] for g in geo}
+
+    def barrio_de(lon, lat):
+        x, y = pad + (lon - lon0) * kx * s, pad + (lat1 - lat) * s
+        return next((cod for cod, an in poligonos.items() if _dentro(x, y, an)), None)
+
+    def es_donostia(m):
+        return 'Donostia' in m or 'Sebasti' in m
+
+    # 1. Establecimientos (hoteles, pensiones, albergues, campings…), con su ubicación
+    por_tipo = defaultdict(lambda: {'establecimientos': 0, 'plazas': 0})
+    por_barrio = defaultdict(lambda: defaultdict(int))
+    for fn in ('oe_hoteles.json', 'oe_albergues.json', 'oe_campings.json'):
+        for r in c.json(fn):
+            if not es_donostia(r.get('municipality', '')):
+                continue
+            tipo = TIPO_PLAZA.get(r.get('lodgingType'), r.get('lodgingType') or 'Otros')
+            plazas = _num(r.get('capacity')) or 0
+            por_tipo[tipo]['establecimientos'] += 1
+            por_tipo[tipo]['plazas'] += plazas
+            try:
+                cod = barrio_de(float(r['lonwgs84']), float(r['latwgs84']))
+            except (KeyError, TypeError, ValueError):
+                cod = None
+            if cod:
+                por_barrio[cod]['establecimientos'] += plazas
+    # 2. Registro vasco de pisos y habitaciones turísticas (REATE)
+    reate = {}
+    for fn, tipo in (('oe_vut_viviendas.json', 'Pisos turísticos'), ('oe_vut_habitaciones.json', 'Habitaciones turísticas')):
+        filas = [r for r in c.json(fn) if es_donostia(r.get('Municipio', ''))]
+        reate[tipo] = (len(filas), sum(_num(r.get('Capacidad')) or 0 for r in filas))
+        por_tipo[tipo] = {'establecimientos': reate[tipo][0], 'plazas': reate[tipo][1]}
+    orden = ['Hoteles', 'Pensiones y hostales', 'Apartamentos turísticos', 'Albergues', 'Campings', 'Pisos turísticos', 'Habitaciones turísticas']
+    D['dss_plazas_turisticas'] = [{'tipo': k, 'establecimientos': por_tipo[k]['establecimientos'], 'plazas': por_tipo[k]['plazas']}
+                                  for k in sorted(por_tipo, key=lambda k: orden.index(k) if k in orden else 99)]
+    if sum(r['plazas'] for r in D['dss_plazas_turisticas']) < 5000:
+        raise ValueError('muy pocas plazas turísticas: ¿ha cambiado el formato?')
+
+    # 3. Censo municipal de viviendas turísticas, por barrio
+    with open(c.ruta('dss_censo_vt.csv'), encoding='utf-8-sig') as f:
+        censo = list(csv.DictReader(f))
+    cb = defaultdict(lambda: {'pisos': 0, 'habitaciones': 0, 'plazas': 0})
+    for r in censo:
+        cod = CENSO_BARRIO.get((r.get('Auzoa') or '').strip().upper())
+        k = 'pisos' if r.get('Mota') == 'VUT' else 'habitaciones'
+        cb[cod][k] += 1
+        cb[cod]['plazas'] += _num(r.get('plazak')) or 0
+    if len(censo) < 500:
+        raise ValueError('censo municipal de viviendas turísticas demasiado corto')
+    D['dss_vt_censo_barrio'] = [{'year': datetime.date.today().year, 'code': cod, 'barrio': nombres.get(cod, 'Sin barrio'), 'pisos': v['pisos'], 'habitaciones': v['habitaciones'],
+                                 'total': v['pisos'] + v['habitaciones'], 'plazas': v['plazas']}
+                                for cod, v in sorted(cb.items(), key=lambda kv: -(kv[1]['pisos'] + kv[1]['habitaciones']))]
+    for cod, v in cb.items():
+        if cod:
+            por_barrio[cod]['pisos'] += v['plazas']
+
+    # 4. Plazas por barrio y por cada 100 habitantes
+    pad_ = prev['dss_padron_barrio']
+    ultimo = max(r['year'] for r in pad_)
+    pob = {r['code']: r['total'] for r in pad_ if r['year'] == ultimo}
+    D['dss_plazas_barrio'] = sorted([{'year': datetime.date.today().year, 'code': cod, 'barrio': nombres.get(cod), 'plazas_establecimientos': v['establecimientos'],
+                                      'plazas_pisos': v['pisos'], 'plazas': v['establecimientos'] + v['pisos'], 'poblacion': pob.get(cod),
+                                      'plazas_100hab': round((v['establecimientos'] + v['pisos']) / pob[cod] * 100, 1) if pob.get(cod, 0) >= 300 else None,
+                                      'year_poblacion': ultimo}
+                                     for cod, v in por_barrio.items()], key=lambda r: -r['plazas'])
+
+    total = sum(r['plazas'] for r in D['dss_plazas_turisticas'])
+    pob_total = next((r['total'] for r in pad_ if r['year'] == ultimo and r['code'] == 0), None) or sum(pob.values())
+    D['dss_plazas_tur_total'] = [{'plazas': total, 'poblacion': pob_total, 'year_poblacion': ultimo, 'por_100': round(total / pob_total * 100, 1)}]
+
+    # 5. Cuántos pisos turísticos hay según cada fuente
+    hoy = datetime.date.today().strftime('%Y-%m')
+    ine = prev['dss_vt_ine'][-1]
+    air = prev['dss_airbnb']
+    enteros = sum(1 for r in air if r.get('room_type') == 'Entire home/apt')
+    pisos_c = sum(v['pisos'] for v in cb.values()); hab_c = sum(v['habitaciones'] for v in cb.values())
+    D['dss_vt_fuentes'] = [
+        {'fuente': 'Censo municipal de viviendas turísticas', 'fecha': hoy, 'pisos': pisos_c, 'habitaciones': hab_c, 'plazas': sum(v['plazas'] for v in cb.values()),
+         'que_cuenta': 'Pisos y habitaciones con licencia municipal de uso turístico.', 'url': 'https://www.donostia.eus/datosabiertos/catalogo/censo-viviendas-turisticas'},
+        VT_2024[0],
+        {'fuente': 'Registro turístico vasco (REATE)', 'fecha': hoy, 'pisos': reate['Pisos turísticos'][0], 'habitaciones': reate['Habitaciones turísticas'][0],
+         'plazas': reate['Pisos turísticos'][1] + reate['Habitaciones turísticas'][1],
+         'que_cuenta': 'Pisos y habitaciones inscritos en el registro del Gobierno Vasco, obligatorio para anunciarse.',
+         'url': 'https://opendata.euskadi.eus/catalogo/-/viviendas-y-habitaciones-de-vivienda-particular-para-uso-turistico-en-euskadi/'},
+        VT_2024[1],
+        {'fuente': 'INE, medición de viviendas turísticas', 'fecha': ine['period'], 'pisos': ine['tourist_dwellings'], 'habitaciones': None, 'plazas': None,
+         'que_cuenta': 'Viviendas enteras anunciadas en Airbnb, Booking y Vrbo, sin duplicados.', 'url': 'https://www.ine.es/experimental/viv_turistica/experimental_viv_turistica.htm'},
+        {'fuente': 'Inside Airbnb', 'fecha': '2026-09', 'pisos': enteros, 'habitaciones': len(air) - enteros, 'plazas': sum(r.get('accommodates') or 0 for r in air),
+         'que_cuenta': 'Anuncios activos en Airbnb (con o sin licencia).', 'url': 'https://insideairbnb.com/get-the-data/'},
+    ]
+    for r in D['dss_vt_fuentes']:
+        r['total'] = (r['pisos'] or 0) + (r['habitaciones'] or 0)
+    return D
+
+
 # ---------------------------------------------------------------- Precio de los hoteles
 def hoteles_precio(c, hoy):
     datos = c.json('adr_hoteles.json')['Data']
@@ -315,4 +470,4 @@ def hoteles_precio(c, hoy):
     }
 
 
-PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia)]
+PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo)]

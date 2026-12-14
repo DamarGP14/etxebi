@@ -494,6 +494,41 @@
             <p class="hs-cap">Estimación del Ayuntamiento. Son el <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_pct" data-fmt="pct1">—</span> de las viviendas de la ciudad. No incluye a las 8 entidades públicas, que tienen <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_publicas_viv" data-fmt="int">—</span> viviendas de alquiler protegido. Las 4 empresas privadas con más viviendas (Benta Berri, Livensa, Inmobiliaria Vascongada y Fundación Zorroaga) suman <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_4empresas_viv" data-fmt="int">—</span>.</p>
           </div>
         </div>
+              <h3 class="hs-h3">Quién vive en las viviendas de la ciudad</h3>
+        <p class="hs-p" data-read lang="es">De cada 100 viviendas de Donostia, <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=uso_propia_pct" data-fmt="dec1">—</b> las habita su propietario; <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=uso_alquiler_pct" data-fmt="dec1">—</b> están alquiladas como vivienda habitual y en <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=uso_no_principal_pct" data-fmt="dec1">—</b> no hay nadie empadronado (vacías, segundas residencias, pisos turísticos o locales de actividad). En total, el <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=uso_no_propia_pct" data-fmt="pct1">—</b> de las viviendas no las ocupa su dueño.</p>
+        <div class="hs-grid2">
+          <div class="hs-fig">
+            <h3 class="hs-h3">Para qué se usan las viviendas (2022)</h3>
+            <div class="hs-chart" id="chart-dss-uso" data-draw="dss_uso" data-source="dss_uso_parque"></div>
+            <p class="hs-cap">«Principal»: alguien vive en ella todo el año. Porcentaje sobre las <span data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=parque_total" data-fmt="int">—</span> viviendas de la ciudad. Las alquiladas son la vivienda principal de quien vive en ellas; quien la alquila no vive allí.</p>
+          </div>
+          <div class="hs-fig">
+            <h3 class="hs-h3">Particulares con 5 viviendas o más, según cuántas tienen</h3>
+            <div class="hs-chart" id="chart-dss-gt-fis" data-draw="dss_gt_fisicas" data-source="dss_gt_tramos"></div>
+            <p class="hs-cap">Número de personas en cada tramo. No se publican nombres.</p>
+          </div>
+        </div>
+        <p class="hs-p" data-read lang="es">Hay <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_fisicas" data-fmt="int">—</b> particulares con 5 viviendas o más en Donostia. Entre todos tienen <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_fisicas_viv" data-fmt="int">—</b> viviendas, el <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_fis_pct_parque" data-fmt="pct1">—</b> de la ciudad, con una media de <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_fis_media" data-fmt="dec1">—</b> cada uno. El <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_fis_6a10_pct" data-fmt="pct0">—</b> tiene entre 6 y 10; <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_fis_11mas" data-fmt="int">—</b> tienen 11 o más, y el que más tiene suma <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=gt_fis_max" data-fmt="int">—</b>.</p>
+        <p class="hs-srcline">Fuente: <a href="https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf" target="_blank" rel="noopener">Ayuntamiento de Donostia, memoria para la declaración de zona tensionada (enero de 2025)</a>, con datos del Catastro de Gipuzkoa y del padrón.</p>
+        <div class="hs-grid2">
+          <div class="hs-fig">
+            <h3 class="hs-h3">Empresas y entidades privadas con 5 viviendas o más, según cuántas tienen</h3>
+            <div class="hs-chart" id="chart-dss-gt-jur" data-draw="dss_gt_juridicas" data-source="dss_gt_tramos"></div>
+            <p class="hs-cap">Número de empresas en cada tramo. La memoria municipal cuenta 77 en total, pero su tabla por tramos suma 75.</p>
+          </div>
+          <div class="hs-fig">
+            <h3 class="hs-h3">Las empresas privadas con más viviendas en Donostia</h3>
+            <div class="hs-tablewrap"><table class="hs-table" id="dss-entidades-table" data-draw="dss_entidades" data-source="dss_gt_entidades"><thead><tr><th>Empresa</th><th>Viviendas</th><th>Uso</th></tr></thead><tbody></tbody></table></div>
+            <p class="hs-cap">Lista inicial de la memoria municipal (2025). Benta Berri es propiedad de Testa Residencial, del fondo Blackstone, según una <a href="https://www.donostia.eus/secretaria/AsuntosPleno.nsf/vResolutivaId/D0C2B8E809E05471C1258DBD00394552/$file/12.- 245-Mocion Ordinaria sobre VPO de Benta Berri-signed.pdf" target="_blank" rel="noopener">moción del pleno municipal</a>; el Gobierno Vasco anunció en octubre de 2026 que la comprará. Inmobiliaria Vascongada la administran sociedades de Azora, según el <a href="https://www.boe.es/diario_borme/" target="_blank" rel="noopener">Boletín Oficial del Registro Mercantil</a>.</p>
+          </div>
+        </div>
+        <h3 class="hs-h3">En Euskadi: cada vez más particulares con muchos pisos alquilados</h3>
+        <p class="hs-p" data-read lang="es">Según el depósito de fianzas del Gobierno Vasco, en junio de 2025 había en Euskadi <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_5mas" data-fmt="int">—</b> arrendadores con 5 viviendas alquiladas o más. De ellos, <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_particulares" data-fmt="int">—</b> eran particulares, con <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_part_contratos" data-fmt="int">—</b> contratos, y <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_empresas" data-fmt="int">—</b> empresas privadas, con <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=eus_caseros_emp_contratos" data-fmt="int">—</b>. En 2016 solo había un particular en esa situación.</p>
+        <div class="hs-fig">
+          <h3 class="hs-h3">Particulares con 5 viviendas alquiladas o más en Euskadi</h3>
+          <div class="hs-chart" id="chart-eus-caseros" data-draw="eus_caseros" data-source="dss_caseros_euskadi"></div>
+          <p class="hs-cap">Solo cuentan los alquileres con la fianza depositada. Datos dados por el Gobierno Vasco en una respuesta parlamentaria (julio de 2025), publicados por <a href="https://www.elsaltodiario.com/vivienda/blackstone-azora-jesuitas-familias-pnv-pse-grandes-caseros-euskadi" target="_blank" rel="noopener">El Salto</a>.</p>
+        </div>
       </section>
 
       <section class="hs-sec" id="dss-protegida">
@@ -556,6 +591,47 @@
             <p class="hs-cap">Solo los que siguen dados de alta hoy.</p>
           </div>
         </div>
+        <h3 class="hs-h3">Todas las plazas para turistas</h3>
+        <p class="hs-p" data-read lang="es">Sumando hoteles, pensiones, apartamentos turísticos, albergues, campings y pisos y habitaciones turísticas, Donostia tiene <b data-draw="num" data-source="dss_plazas_tur_total" data-field="plazas" data-row="0" data-fmt="int">—</b> plazas registradas para turistas: <b data-draw="num" data-source="dss_plazas_tur_total" data-field="por_100" data-row="0" data-fmt="dec1">—</b> por cada 100 habitantes. En el Centro hay <b data-draw="num" data-source="dss_plazas_barrio" data-field="plazas_100hab" data-where="code=7" data-fmt="dec1">—</b> por cada 100 vecinos.</p>
+        <div class="hs-grid2">
+          <div class="hs-fig">
+            <h3 class="hs-h3">Plazas turísticas por tipo de alojamiento</h3>
+            <div class="hs-chart" id="chart-dss-plazas-tipo" data-draw="dss_plazas_tipo" data-source="dss_plazas_turisticas"></div>
+            <p class="hs-cap">Registro turístico del Gobierno Vasco. No incluye agroturismos ni casas rurales, ni los pisos que se alquilan a turistas sin registrar.</p>
+          </div>
+          <div class="hs-fig">
+            <h3 class="hs-h3">Plazas turísticas por cada 100 habitantes, por barrio</h3>
+            <div class="hs-chart" id="chart-dss-plazas-barrio" data-draw="dss_plazas_barrio" data-source="dss_plazas_barrio"></div>
+            <p class="hs-cap">Hoteles, pensiones, albergues y campings según su ubicación, y pisos y habitaciones turísticas del censo municipal. Igeldo tiene pocos vecinos y un camping y hoteles grandes.</p>
+          </div>
+        </div>
+        <div class="hs-grid2">
+          <div class="hs-fig">
+            <h3 class="hs-h3">Pisos y habitaciones turísticas con licencia, por barrio</h3>
+            <div class="hs-chart" id="chart-dss-vt-censo" data-draw="dss_vt_censo" data-source="dss_vt_censo_barrio"></div>
+            <p class="hs-cap">Censo municipal de viviendas turísticas, que se actualiza cada mes.</p>
+          </div>
+          <div class="hs-fig">
+            <h3 class="hs-h3">Cuántos pisos turísticos hay, según quién los cuente</h3>
+            <div class="hs-tablewrap"><table class="hs-table" id="dss-vt-fuentes-table" data-draw="dss_vt_fuentes" data-source="dss_vt_fuentes"><thead><tr><th>Fuente</th><th>Fecha</th><th>Pisos</th><th>Habitaciones</th><th>Total</th></tr></thead><tbody></tbody></table></div>
+            <p class="hs-cap">Cada fuente cuenta algo distinto: el Ayuntamiento, las licencias municipales; el Gobierno Vasco, los inscritos en su registro; el INE, las viviendas enteras anunciadas en Airbnb, Booking y Vrbo; Inside Airbnb, todos los anuncios de Airbnb, tengan licencia o no.</p>
+          </div>
+        </div>
+        <h3 class="hs-h3">Airbnb</h3>
+        <p class="hs-p" data-read lang="es">Cada vez más anuncios de Airbnb están en manos de quien tiene varios: en 2017 eran el <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=air_multi_2017" data-fmt="pct0">—</b> y en 2022 el <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=air_multi_2022" data-fmt="pct0">—</b>. En 2022, el <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=air_centro_gros_2022" data-fmt="pct0">—</b> de los anuncios estaba en el Centro y Gros.</p>
+        <div class="hs-grid2">
+          <div class="hs-fig">
+            <h3 class="hs-h3">Anuncios en Airbnb en Donostia</h3>
+            <div class="hs-chart" id="chart-dss-airbnb-serie" data-draw="dss_airbnb_serie" data-source="dss_airbnb_serie"></div>
+            <p class="hs-cap">Datos de Inside Airbnb: 2019 a 2022, recopilados en el estudio de Haritik Hirira; 2018, citado por El Salto.</p>
+          </div>
+          <div class="hs-fig">
+            <h3 class="hs-h3">Anuncios de Airbnb según cuántos anuncios tiene su anfitrión</h3>
+            <div class="hs-chart" id="chart-dss-airbnb-anf" data-draw="dss_airbnb_anf" data-source="dss_airbnb"></div>
+            <p class="hs-cap">Porcentaje de los anuncios activos en septiembre de 2026. Muchos de los anfitriones con 10 anuncios o más son empresas que gestionan pisos de otros.</p>
+          </div>
+        </div>
+        <p class="hs-srcline">Fuentes: <a href="https://datos.gob.es/es/catalogo/a16003011-alojamientos-turisticos-de-euskadi" target="_blank" rel="noopener">Gobierno Vasco, registro de alojamientos turísticos (Open Data Euskadi)</a> · <a href="https://www.donostia.eus/datosabiertos/catalogo/censo-viviendas-turisticas" target="_blank" rel="noopener">Ayuntamiento de Donostia, censo de viviendas turísticas</a> · <a href="https://www.ine.es/experimental/viv_turistica/experimental_viv_turistica.htm" target="_blank" rel="noopener">INE, medición de viviendas turísticas</a> · <a href="https://haritikhirira.eus/wp-content/uploads/2023/07/Airbnb-efektua-Donostian.pdf" target="_blank" rel="noopener">Haritik Hirira, «Airbnb efektua Donostian» (2023)</a> · <a href="https://insideairbnb.com/get-the-data/" target="_blank" rel="noopener">Inside Airbnb</a>.</p>
       </section>
 
       <section class="hs-sec" id="dss-cambios">
@@ -576,6 +652,12 @@
           <h3 class="hs-h3">Precio de compra por metro cuadrado, por barrio (€)</h3>
           <div class="hs-chart" id="chart-dss-sale" data-draw="dss_sale_barrios" data-source="dss_compraventa_barrio"></div>
           <p class="hs-cap">Media de los 12 meses anteriores. Solo barrios con al menos 30 ventas.</p>
+        </div>
+        <p class="hs-p" data-read lang="es">Entre 2012 y 2023, el metro cuadrado de la vivienda usada vendida subió un <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=precio_usada_subida" data-fmt="pct0">—</b>, hasta <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=precio_usada_2023" data-fmt="int">—</b> €. La nueva costaba <b data-draw="num" data-source="dss_referencia" data-field="value" data-where="id=precio_nueva_2023" data-fmt="int">—</b> € en 2023.</p>
+        <div class="hs-fig">
+          <h3 class="hs-h3">Precio por metro cuadrado de la vivienda vendida: nueva y usada (€)</h3>
+          <div class="hs-chart" id="chart-dss-precio-tipo" data-draw="dss_precio_tipo" data-source="dss_precio_tipo"></div>
+          <p class="hs-cap">Media de cada año. Se venden pocas viviendas nuevas (220 en 2023, frente a 1.279 usadas), así que su precio sube y baja más. Fuente: Gobierno Vasco, Estadística de Compraventa de Inmuebles, en la <a href="https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf" target="_blank" rel="noopener">memoria municipal de la zona tensionada</a>.</p>
         </div>
       </section>
 
@@ -640,6 +722,8 @@
           <a class="hs-src" href="https://opendata.euskadi.eus/catalogo/-/viviendas-y-habitaciones-de-vivienda-particular-para-uso-turistico-en-euskadi/" target="_blank" rel="noopener"><span class="hs-src-name">Open Data Euskadi</span><span class="hs-src-desc">Registro de viviendas y habitaciones de uso turístico (REATE) y de alojamientos.</span></a>
           <a class="hs-src" href="https://www.euskadi.eus/contenidos/informacion/ovj_emancipacion/es_def/adjuntos/Claves-emancipacion-en-Euskadi.pdf" target="_blank" rel="noopener"><span class="hs-src-name">Observatorio Vasco de la Juventud</span><span class="hs-src-desc">Emancipación juvenil y coste de acceso a la vivienda para la gente joven.</span></a>
           <a class="hs-src" href="https://www.euskadi.eus/web01-a2kulond/es/contenidos/estadistica/udalmap_indicador_73/es_def/index.shtml" target="_blank" rel="noopener"><span class="hs-src-name">Udalmap</span><span class="hs-src-desc">Indicadores municipales del Gobierno Vasco, entre ellos la vivienda protegida terminada.</span></a>
+          <a class="hs-src" href="https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf" target="_blank" rel="noopener"><span class="hs-src-name">Gobierno Vasco · Encuesta sobre el Uso de la Vivienda (2023)</span><span class="hs-src-desc">Viviendas vacías y de temporada por territorio y por las capitales; se hace cada dos años.</span></a>
+          <a class="hs-src" href="https://datos.gob.es/es/catalogo/a16003011-alojamientos-turisticos-de-euskadi" target="_blank" rel="noopener"><span class="hs-src-name">Gobierno Vasco · Registro de alojamientos turísticos</span><span class="hs-src-desc">Hoteles, pensiones, apartamentos, albergues, campings y casas rurales de Euskadi, con sus plazas y su ubicación.</span></a>
         </div>
       </section>
 
@@ -649,6 +733,8 @@
           <a class="hs-src" href="https://www.donostia.eus/datosabiertos/catalogo" target="_blank" rel="noopener"><span class="hs-src-name">Datos abiertos de Donostia</span><span class="hs-src-desc">Mapa de barrios, callejero, padrón por edad y barrio, renta por barrio y censo municipal de viviendas turísticas.</span></a>
           <a class="hs-src" href="https://www.euskadi.eus/contenidos/informacion/_zte_municipios/es_def/adjuntos/Donostia_es.pdf" target="_blank" rel="noopener"><span class="hs-src-name">Memoria de la zona tensionada (enero de 2025)</span><span class="hs-src-desc">Diagnóstico municipal: parque de viviendas, viviendas vacías, grandes propietarios y vivienda protegida.</span></a>
           <a class="hs-src" href="https://www.donostia.eus/secretaria/AsuntosPleno.nsf/fwHistorico?ReadForm=&amp;id=C671670&amp;idioma=cas" target="_blank" rel="noopener"><span class="hs-src-name">Registro de plenos municipales</span><span class="hs-src-desc">Acuerdos del pleno, como la modificación del Plan General sobre alojamientos turísticos.</span></a>
+          <a class="hs-src" href="https://www.donostia.eus/datosabiertos/catalogo/censo-viviendas-turisticas" target="_blank" rel="noopener"><span class="hs-src-name">Censo municipal de viviendas turísticas</span><span class="hs-src-desc">Pisos y habitaciones con licencia turística, con su barrio, dirección y plazas. Se actualiza cada mes.</span></a>
+          <a class="hs-src" href="https://www.donostia.eus/ataria/documents/13106974/15430244/Donostia_Nuevo%20PGOU_Diagnostico_Vivienda.pdf" target="_blank" rel="noopener"><span class="hs-src-name">Nuevo Plan General: diagnóstico de la vivienda</span><span class="hs-src-desc">Documento de partida del nuevo Plan General de Ordenación Urbana sobre la vivienda en la ciudad.</span></a>
         </div>
       </section>
 
@@ -691,6 +777,9 @@
           <a class="hs-src" href="https://www.funcas.es" target="_blank" rel="noopener"><span class="hs-src-name">Funcas</span><span class="hs-src-desc">Análisis sobre asequibilidad y vivienda social en el Estado español y Europa.</span></a>
           <a class="hs-src" href="https://www.caixabankresearch.com/es" target="_blank" rel="noopener"><span class="hs-src-name">CaixaBank Research</span><span class="hs-src-desc">Análisis del mercado inmobiliario y estimaciones del déficit de vivienda.</span></a>
           <a class="hs-src" href="https://www.housingeurope.eu" target="_blank" rel="noopener"><span class="hs-src-name">Housing Europe</span><span class="hs-src-desc">Federación europea de vivienda pública y cooperativa; informe anual sobre la vivienda en la UE por país.</span></a>
+          <a class="hs-src" href="https://haritikhirira.eus" target="_blank" rel="noopener"><span class="hs-src-name">Haritik Hirira</span><span class="hs-src-desc">Geógrafos que estudian la ciudad y la vivienda en Euskal Herria: el efecto de Airbnb en Donostia (2023), un mapa de viviendas vacías y el estudio de Gros «Auzoa ezagutuz auzoa eraldatu» (2024) con Saretxe.</span></a>
+          <a class="hs-src" href="https://x.com/SaretxeG" target="_blank" rel="noopener"><span class="hs-src-name">Saretxe · Sindicato de vivienda de Gros</span><span class="hs-src-desc">Estudio sociológico de Gros con Haritik Hirira (2024): pisos turísticos, población y vivienda del barrio. Se presentó en público; no está publicado en internet.</span></a>
+          <a class="hs-src" href="https://bizilagunekin.eus" target="_blank" rel="noopener"><span class="hs-src-name">Bizilagunekin</span><span class="hs-src-desc">Plataforma de vecinos de Donostia por el decrecimiento turístico: análisis, propuestas y campañas sobre turismo y vivienda.</span></a>
         </div>
       </section>
 
@@ -1590,6 +1679,72 @@ dash.draw('dss_policy', (el) => {
   });
 });
 
+dash.draw('dss_uso', (el) => {
+  const got = HS.status(el, 'dss_uso_parque'); if (!got) return;
+  HS.hbar(el, got[0], {label: (d) => d.uso, value: (d) => d.pct, fmt: HS.fmt.pct1, color: (d) => (d.uso.includes('propiedad') ? HS.MUTED : HS.C(0)),
+    tip: (d) => [['Viviendas', HS.fmt.num0(d.viviendas)]], aria: 'Gráfico de barras del uso de las viviendas de Donostia en 2022: en propiedad, en alquiler, cedidas y sin nadie empadronado'});
+});
+const gtTramos = (tipo, aria) => (el) => {
+  const got = HS.status(el, 'dss_gt_tramos'); if (!got) return;
+  const rows = got[0].filter((r) => r.tipo === tipo).sort((a, b) => a.orden - b.orden);
+  HS.hbar(el, rows, {label: (d) => d.tramo + ' viviendas', value: (d) => d.propietarios, fmt: HS.fmt.num0, color: () => HS.C(0), aria});
+};
+dash.draw('dss_gt_fisicas', gtTramos('Personas', 'Gráfico de barras de los particulares con 5 viviendas o más en Donostia según cuántas tienen'));
+dash.draw('dss_gt_juridicas', gtTramos('Empresas y entidades privadas', 'Gráfico de barras de las empresas con 5 viviendas o más en Donostia según cuántas tienen'));
+const filasTabla = (el, filas) => {
+  const tb = el.querySelector('tbody'); tb.textContent = '';
+  filas.forEach((f) => { const tr = document.createElement('tr'); f.forEach((c) => { const td = document.createElement('td'); td.textContent = c; tr.append(td); }); tb.append(tr); });
+};
+dash.draw('dss_entidades', (el) => {
+  const got = HS.status(el, 'dss_gt_entidades'); if (!got) return;
+  filasTabla(el, got[0].map((r) => [r.entidad, HS.fmt.num0(r.viviendas), r.uso]));
+});
+dash.draw('eus_caseros', (el) => {
+  const got = HS.status(el, 'dss_caseros_euskadi'); if (!got) return;
+  HS.vbar(el, got[0], {x: (d) => d.year, y: (d) => d.particulares_5mas, fmt: HS.fmt.num0, labelYears: got[0].map((d) => d.year), color: () => HS.C(1), aria: 'Gráfico de columnas de los particulares con 5 viviendas alquiladas o más en Euskadi en 2016, 2020 y 2025'});
+});
+dash.draw('dss_plazas_tipo', (el) => {
+  const got = HS.status(el, 'dss_plazas_turisticas'); if (!got) return;
+  HS.hbar(el, got[0].slice().sort((a, b) => b.plazas - a.plazas), {label: (d) => d.tipo, value: (d) => d.plazas, fmt: HS.fmt.num0, color: (d) => (d.tipo.includes('turístic') && !d.tipo.startsWith('Apart') ? HS.C(1) : HS.C(0)),
+    tip: (d) => [['Establecimientos o pisos', HS.fmt.num0(d.establecimientos)]], aria: 'Gráfico de barras de las plazas turísticas de Donostia por tipo de alojamiento'});
+});
+dash.draw('dss_plazas_barrio', (el) => {
+  const got = HS.status(el, 'dss_plazas_barrio'); if (!got) return;
+  const rows = got[0].filter((r) => r.plazas_100hab != null).sort((a, b) => b.plazas_100hab - a.plazas_100hab);
+  HS.hbar(el, rows, {label: (d) => d.barrio, value: (d) => d.plazas_100hab, fmt: HS.fmt.dec1, color: () => HS.C(1),
+    tip: (d) => [['Plazas', HS.fmt.num0(d.plazas)], ['Habitantes', HS.fmt.num0(d.poblacion)]], aria: 'Gráfico de barras de las plazas turísticas por cada 100 habitantes en cada barrio de Donostia'});
+});
+dash.draw('dss_vt_censo', (el) => {
+  const got = HS.status(el, 'dss_vt_censo_barrio'); if (!got) return;
+  const rows = got[0].filter((r) => r.code != null && r.total > 0).sort((a, b) => b.total - a.total);
+  HS.hbar(el, rows, {label: (d) => d.barrio, value: (d) => d.total, fmt: HS.fmt.num0, color: () => HS.C(1),
+    tip: (d) => [['Pisos', HS.fmt.num0(d.pisos)], ['Habitaciones', HS.fmt.num0(d.habitaciones)], ['Plazas', HS.fmt.num0(d.plazas)]], aria: 'Gráfico de barras de los pisos y habitaciones turísticas con licencia por barrio de Donostia'});
+});
+dash.draw('dss_vt_fuentes', (el) => {
+  const got = HS.status(el, 'dss_vt_fuentes'); if (!got) return;
+  const M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const mes = (f) => { const [y, m] = f.split('-'); return M[+m - 1] + ' de ' + y; };
+  filasTabla(el, got[0].map((r) => [r.fuente, mes(r.fecha), r.pisos != null ? HS.fmt.num0(r.pisos) : '—', r.habitaciones != null ? HS.fmt.num0(r.habitaciones) : '—', HS.fmt.num0(r.total)]));
+});
+dash.draw('dss_airbnb_serie', (el) => {
+  const got = HS.status(el, 'dss_airbnb_serie'); if (!got) return;
+  HS.vbar(el, got[0], {x: (d) => d.fecha.slice(0, 4), y: (d) => d.anuncios, fmt: HS.fmt.num0, labelYears: got[0].map((d) => d.fecha.slice(0, 4)), color: () => HS.C(2),
+    extra: (d) => [['Fuente', d.fuente]], aria: 'Gráfico de columnas de los anuncios de Airbnb en Donostia entre 2018 y 2026'});
+});
+dash.draw('dss_airbnb_anf', (el) => {
+  const got = HS.status(el, 'dss_airbnb'); if (!got) return;
+  const r = got[0], B = [['1 anuncio', 1, 1], ['2 a 4 anuncios', 2, 4], ['5 a 9 anuncios', 5, 9], ['10 anuncios o más', 10, 1e9]];
+  const rows = B.map(([l, a, b]) => { const n = r.filter((x) => x.host_listings >= a && x.host_listings <= b).length; return {label: l, n, pct: Math.round(n / r.length * 1000) / 10}; });
+  HS.hbar(el, rows, {label: (d) => d.label, value: (d) => d.pct, fmt: HS.fmt.pct1, color: () => HS.C(2), tip: (d) => [['Anuncios', HS.fmt.num0(d.n)]],
+    aria: 'Gráfico de barras del porcentaje de anuncios de Airbnb en Donostia según cuántos anuncios tiene su anfitrión'});
+});
+dash.draw('dss_precio_tipo', (el) => {
+  const got = HS.status(el, 'dss_precio_tipo'); if (!got) return;
+  HS.lines(el, [
+    {name: 'Vivienda usada', color: HS.C(0), values: got[0].map((r) => ({x: r.year, y: r.usada_eur_m2}))},
+    {name: 'Vivienda nueva', color: HS.C(1), values: got[0].map((r) => ({x: r.year, y: r.nueva_eur_m2}))},
+  ], {time: false, h: 260, yFmt: HS.fmt.num0, xFmt: d3.format('d'), aria: 'Gráfico de líneas del precio por metro cuadrado de la vivienda nueva y usada vendida en Donostia entre 2012 y 2023'});
+});
 /* Mapa de Donostia */
 (() => {
   const byCodeTime = (rows, timeKey, valueKey, orderKey) => rows.filter((d) => d[valueKey] != null).map((d) => ({code: d.code, time: d[timeKey], order: orderKey ? d[orderKey] : d[timeKey], value: d[valueKey]}));
@@ -1603,12 +1758,16 @@ dash.draw('dss_policy', (el) => {
     {id: 'young', desc: "Porcentaje de la población del barrio que tiene entre 20 y 39 años.", src: "Padrón municipal, Ayuntamiento de Donostia", name: 'Población de 20 a 39 años (% del barrio)', kind: 'choro', srcs: ['dss_padron_barrio'], rows: ([p]) => byCodeTime(p.filter((r) => r.code !== 0), 'year', 'pct_20_39'), unit: (v) => HS.fmt.dec1(v) + ' %', step: 0.5, thLabel: 'Barrios con como mucho'},
     {id: 'old', desc: "Porcentaje de la población del barrio que tiene 65 años o más.", src: "Padrón municipal, Ayuntamiento de Donostia", name: 'Población de 65 años o más (% del barrio)', kind: 'choro', srcs: ['dss_padron_barrio'], rows: ([p]) => byCodeTime(p.filter((r) => r.code !== 0), 'year', 'pct_65'), unit: (v) => HS.fmt.dec1(v) + ' %', step: 0.5, thLabel: 'Barrios con como mucho'},
     {id: 'sale', desc: "Precio medio por metro cuadrado de las viviendas vendidas en los 12 meses anteriores. Solo barrios con al menos 30 ventas.", src: "Gobierno Vasco, con datos de Registradores", name: 'Comprar: precio por metro cuadrado', kind: 'choro', srcs: ['dss_compraventa_barrio'], rows: ([s]) => byCodeTime(s, 'period', 'price_eur_m2', 't'), unit: (v) => HS.fmt.num0(v) + ' €/m²', step: 50, thLabel: 'Barrios donde cuesta como mucho'},
+    {id: 'vt_censo', desc: "Pisos y habitaciones con licencia municipal de uso turístico por cada 1.000 habitantes del barrio (padrón del último año).", src: "Ayuntamiento de Donostia, censo de viviendas turísticas y padrón", name: 'Pisos y habitaciones turísticas por cada 1.000 habitantes', kind: 'choro', srcs: ['dss_vt_censo_barrio', 'dss_padron_barrio'],
+      rows: ([v, p]) => { const y = d3.max(p, (r) => r.year); return v.filter((r) => r.code != null).map((r) => { const x = p.find((q) => q.code === r.code && q.year === y); return x && x.total >= 300 ? {code: r.code, time: r.year, order: r.year, value: Math.round(r.total / x.total * 10000) / 10} : null; }).filter(Boolean); },
+      unit: (v) => HS.fmt.dec1(v) + ' por 1.000', step: 1, thLabel: 'Barrios con como mucho'},
+    {id: 'plazas_tur', desc: "Plazas en hoteles, pensiones, apartamentos turísticos, albergues, campings y pisos y habitaciones turísticas, por cada 100 habitantes del barrio. No se muestran los barrios con menos de 2.000 habitantes (Igeldo tiene 1.100 vecinos y más de 1.500 plazas, 133 por cada 100).", src: "Gobierno Vasco, registro de alojamientos turísticos; Ayuntamiento de Donostia", name: 'Plazas turísticas por cada 100 habitantes', kind: 'choro', srcs: ['dss_plazas_barrio'],
+      rows: ([p]) => p.filter((r) => r.plazas_100hab != null && r.poblacion >= 2000).map((r) => ({code: r.code, time: r.year, order: r.year, value: r.plazas_100hab})),
+      unit: (v) => HS.fmt.dec1(v) + ' por 100', step: 1, thLabel: 'Barrios con como mucho'},
     {id: 'vut', desc: "Cada punto es un piso o una habitación registrada para uso turístico; el mapa muestra los registrados hasta el año elegido que siguen activos hoy. La mancha de color indica dónde se concentran.", src: "Gobierno Vasco, registro turístico (REATE)", name: 'Pisos y habitaciones turísticas registrados', kind: 'points', ds: 'dss_vut_registro', year: 'year', color: 1,
       tip: (d) => [[(d.type === 'Vivienda' ? 'Piso' : 'Habitación') + ' turístico', ''], ['Dado de alta en', String(d.year)], ['Barrio', d.barrio || '—'], ['Superficie', d.m2 ? HS.fmt.num0(d.m2) + ' m²' : '—'], ['Capacidad', d.capacity ? d.capacity + ' personas' : '—']]},
     {id: 'airbnb', desc: "Cada punto es un anuncio activo en septiembre de 2026, colocado según el año de su primera reseña. El filtro deja solo los anuncios por debajo de un precio por noche y dormitorio.", src: "Inside Airbnb", name: 'Airbnb: anuncios activos hoy, según el año en que empezaron', kind: 'points', ds: 'dss_airbnb', year: 'first_review_year', color: 2, th: 'price_per_bedroom', thLabel: 'Precio por noche y dormitorio de como mucho', thUnit: (v) => HS.fmt.num0(v) + ' €', step: 5,
       tip: (d) => [[d.room_type === 'Entire home/apt' ? 'Piso entero' : d.room_type === 'Private room' ? 'Habitación' : d.room_type, ''], ['Primera reseña', d.first_review_year ? String(d.first_review_year) : '—'], ['Precio', d.price_night ? HS.fmt.num0(d.price_night) + ' € la noche' : '—'], ['Por dormitorio', d.price_per_bedroom ? HS.fmt.num0(d.price_per_bedroom) + ' €' : '—'], ['Estancia mínima', d.minimum_nights + ' noches'], ['Anuncios del mismo anfitrión', String(d.host_listings)]]},
-    {id: 'changes', desc: "Edificios y parcelas públicas destinados a hoteles, residencias de lujo o sedes privadas, con dirección conocida.", src: "Prensa y documentos municipales (ver pestaña Donostia)", name: 'Edificios y suelo público que han cambiado de uso', kind: 'points', ds: 'dss_cambios_uso', year: 'year', filter: (d) => d.lon != null, color: 0, big: true,
-      tip: (d) => [[d.name, ''], ['Año', d.year ? String(d.year) : '—'], ['Antes', d.before], ['Ahora', d.after], ['Estado', d.status]]},
   ];
   const RAMP = ['#f3e2b3', '#eec27a', '#e49a4f', '#d26a35', '#b13e2a', '#7f1f1f'];
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };

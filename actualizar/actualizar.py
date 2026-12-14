@@ -31,7 +31,7 @@ import descargar  # noqa: E402
 import transformar  # noqa: E402
 from comun import escribir_json, leer_json, ruta  # noqa: E402
 
-ARCHIVOS = {'estado': 'espana', 'gipuzkoa': 'espana', 'donostia': 'donostia'}
+ARCHIVOS = {'estado': 'espana', 'gipuzkoa': 'espana', 'donostia': 'donostia', 'turismo': 'donostia'}
 VARIABLE = {'espana': 'HS_DATA_ES', 'donostia': 'HS_DATA_DSS'}
 
 
@@ -66,6 +66,7 @@ def main():
     c = transformar.Crudo(tmp)
 
     bundles = {n: leer_json(ruta('datos', n + '.json')) for n in ('espana', 'donostia')}
+    c.previo = bundles  # algunas tablas se calculan con otras ya guardadas (mapa de barrios, padrón…)
     estado_p = ruta('datos', 'estado.json')
     estado = leer_json(estado_p) if os.path.exists(estado_p) else {'tablas': {}}
     errores, cambiadas, iguales = [], [], []

@@ -354,7 +354,6 @@ window.__informe = function (cfg) {
       box.append(tabla([t('mediana'), t('valor')], [[t('precio_noche'), num(F.num0(med('price_night')) + ' €')], [t('precio_dorm'), num(F.num0(med('price_per_bedroom')) + ' €')], [t('ocupacion'), F.int(med('est_occupancy_days'))]], {num: [false, true]}));
       return box;
     },
-    changes: () => mk('p', 'in-p', t('ver_cambios')),
   };
   if (sel) {
     Array.from(sel.options).forEach((op) => {
