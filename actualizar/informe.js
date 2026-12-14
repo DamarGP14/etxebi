@@ -341,6 +341,12 @@ window.__informe = function (cfg) {
       return tabla([t('barrio'), t('pisos'), t('habitaciones'), t('total'), t('plazas')], bs.map((b) => { const x = r.filter((y) => (y.barrio || '—') === b); return [tr(b), F.int(x.filter((y) => y.type === 'Vivienda').length), F.int(x.filter((y) => y.type !== 'Vivienda').length), F.int(x.length), F.int(d3.sum(x, (y) => y.capacity || 0))]; })
         .concat([{cells: [t('total'), F.int(r.filter((y) => y.type === 'Vivienda').length), F.int(r.filter((y) => y.type !== 'Vivienda').length), F.int(r.length), F.int(d3.sum(r, (y) => y.capacity || 0))], __cls: 'in-total'}]), {num: [false, true, true, true, true]});
     },
+    vut_hoteles: () => {
+      const r = D('dss_hoteles_geo').filter((h) => h.tipo === 'Hoteles' || h.tipo === 'Hotel-Apartamento');
+      const g = Array.from(d3.group(r, (h) => +h.categoria || 0)).sort((a, b) => b[0] - a[0]);
+      const tot = d3.sum(r, (h) => +h.plazas || 0);
+      return tabla([t('estrellas'), t('n_hoteles'), t('plazas'), t('pct'), t('desde2016')], g.map(([k, v]) => { const p = d3.sum(v, (h) => +h.plazas || 0); return [String(k), F.int(v.length), F.int(p), num(F.pct1(p / tot * 100)), F.int(d3.sum(v.filter((h) => h.apertura >= 2016), (h) => +h.plazas || 0))]; }), {num: [false, true, true, true, true]});
+    },
     airbnb: () => {
       const r = D('dss_airbnb');
       const g = (f, lab) => Array.from(d3.rollup(r, (v) => v.length, f)).sort((a, b) => (a[0] > b[0] ? 1 : -1)).map(([k, n]) => [lab(k), F.int(n), num(F.pct1(n / r.length * 100))]);

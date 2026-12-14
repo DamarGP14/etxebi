@@ -591,6 +591,11 @@
             <p class="hs-cap">Solo los que siguen dados de alta hoy.</p>
           </div>
         </div>
+        <div class="hs-fig">
+          <h3 class="hs-h3">Hoteles: plazas, noches vendidas y precio por noche (2021 = 100)</h3>
+          <div class="hs-chart" id="chart-dss-plazas-precio" data-draw="dss_plazas_precio" data-source="dss_hoteles_ine"></div>
+          <p class="hs-cap">Cuánto ha cambiado cada dato desde 2021, el primer año con precio de los hoteles de Donostia. En 2021 el turismo aún no se había recuperado de la pandemia, por eso las noches vendidas suben tanto; lo relevante es que el precio ha subido tanto como las plazas, aunque haya más oferta. Precio: lo que cobra de media un hotel por habitación ocupada y noche (mediana de los 12 meses). Fuente: INE, Encuesta de Ocupación Hotelera e Indicadores de Rentabilidad del Sector Hotelero.</p>
+        </div>
         <h3 class="hs-h3">Todas las plazas para turistas</h3>
         <p class="hs-p" data-read lang="es">Sumando hoteles, pensiones, apartamentos turísticos, albergues, campings y pisos y habitaciones turísticas, Donostia tiene <b data-draw="num" data-source="dss_plazas_tur_total" data-field="plazas" data-row="0" data-fmt="int">—</b> plazas registradas para turistas: <b data-draw="num" data-source="dss_plazas_tur_total" data-field="por_100" data-row="0" data-fmt="dec1">—</b> por cada 100 habitantes. En el Centro hay <b data-draw="num" data-source="dss_plazas_barrio" data-field="plazas_100hab" data-where="code=7" data-fmt="dec1">—</b> por cada 100 vecinos.</p>
         <div class="hs-grid2">
@@ -1272,7 +1277,9 @@ window.HS = (() => {
     const gy = svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - left - right)).tickFormat(o.yFmt));
     gy.select('.domain').remove(); gy.selectAll('text').attr('x', -6);
     const nt = Math.max(2, Math.floor((w - left - right) / 70));
-    svg.append('g').attr('transform', `translate(0,${h - 24})`).call(d3.axisBottom(x).ticks(nt).tickSizeOuter(0).tickFormat(o.xFmt))
+    const span = o.time ? Infinity : d3.max(all, (d) => +d.x) - d3.min(all, (d) => +d.x);  // con años sueltos, no más marcas que años
+    const ntx = Math.min(nt, span + 1 || nt);
+    svg.append('g').attr('transform', `translate(0,${h - 24})`).call(d3.axisBottom(x).ticks(ntx).tickSizeOuter(0).tickFormat(o.xFmt))
       .call((s) => s.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
     const line = d3.line().x((d) => x(d.x)).y((d) => y(d.y));
     svg.append('g').selectAll('path').data(series).join('path').attr('d', (s) => line(s.values))
@@ -1679,6 +1686,18 @@ dash.draw('dss_policy', (el) => {
   });
 });
 
+dash.draw('dss_plazas_precio', (el) => {
+  const got = HS.status(el, 'dss_hoteles_ine'); if (!got) return;
+  const pr = ((window.HS_HOTELES_PRECIO || {}).anual || []);
+  if (!pr.length) return;
+  const y0 = pr[0].year, h = got[0].filter((r) => r.year >= y0);
+  const base = (arr, k) => { const b = arr.find((r) => r.year === y0)[k]; return arr.filter((r) => r[k] != null).map((r) => ({x: r.year, y: Math.round(r[k] / b * 1000) / 10})); };
+  HS.lines(el, [
+    {name: 'Precio por noche', color: HS.C(0), values: base(pr, 'adr_eur')},
+    {name: 'Noches vendidas', color: HS.C(2), values: base(h, 'overnight_stays')},
+    {name: 'Plazas', color: HS.C(1), values: base(h, 'hotel_beds_avg')},
+  ], {time: false, h: 260, yFmt: HS.fmt.num0, xFmt: d3.format('d'), aria: 'Gráfico de líneas que compara la subida del precio por noche, las noches vendidas y las plazas de los hoteles de Donostia desde 2021'});
+});
 dash.draw('dss_uso', (el) => {
   const got = HS.status(el, 'dss_uso_parque'); if (!got) return;
   HS.hbar(el, got[0], {label: (d) => d.uso, value: (d) => d.pct, fmt: HS.fmt.pct1, color: (d) => (d.uso.includes('propiedad') ? HS.MUTED : HS.C(0)),
@@ -1766,6 +1785,10 @@ dash.draw('dss_precio_tipo', (el) => {
       unit: (v) => HS.fmt.dec1(v) + ' por 100', step: 1, thLabel: 'Barrios con como mucho'},
     {id: 'vut', desc: "Cada punto es un piso o una habitación registrada para uso turístico; el mapa muestra los registrados hasta el año elegido que siguen activos hoy. La mancha de color indica dónde se concentran.", src: "Gobierno Vasco, registro turístico (REATE)", name: 'Pisos y habitaciones turísticas registrados', kind: 'points', ds: 'dss_vut_registro', year: 'year', color: 1,
       tip: (d) => [[(d.type === 'Vivienda' ? 'Piso' : 'Habitación') + ' turístico', ''], ['Dado de alta en', String(d.year)], ['Barrio', d.barrio || '—'], ['Superficie', d.m2 ? HS.fmt.num0(d.m2) + ' m²' : '—'], ['Capacidad', d.capacity ? d.capacity + ' personas' : '—']]},
+    {id: 'vut_hoteles', desc: "Puntos: pisos y habitaciones turísticas del registro vasco que siguen activos, según el año en que se registraron. Estrellas: hoteles y hoteles-apartamento, más grandes cuantas más estrellas tiene el hotel; los abiertos antes de 2016 salen siempre.", src: "Gobierno Vasco, registro turístico (REATE) y registro de alojamientos turísticos", name: 'Pisos turísticos y hoteles (según sus estrellas)', kind: 'points', ds: 'dss_vut_registro', year: 'year', color: 1,
+      stars: {ds: 'dss_hoteles_geo', filter: (h) => h.tipo === 'Hoteles' || h.tipo === 'Hotel-Apartamento', year: 'apertura',
+        tip: (h) => [[h.nombre, ''], ['Estrellas', String(h.categoria)], ['Plazas', HS.fmt.num0(h.plazas)], ['Barrio', h.barrio || '—'], ['Apertura', h.apertura ? String(h.apertura) : 'antes de 2016']]},
+      tip: (d) => [[(d.type === 'Vivienda' ? 'Piso' : 'Habitación') + ' turístico', ''], ['Dado de alta en', String(d.year)], ['Barrio', d.barrio || '—'], ['Capacidad', d.capacity ? d.capacity + ' personas' : '—']]},
     {id: 'airbnb', desc: "Cada punto es un anuncio activo en septiembre de 2026, colocado según el año de su primera reseña. El filtro deja solo los anuncios por debajo de un precio por noche y dormitorio.", src: "Inside Airbnb", name: 'Airbnb: anuncios activos hoy, según el año en que empezaron', kind: 'points', ds: 'dss_airbnb', year: 'first_review_year', color: 2, th: 'price_per_bedroom', thLabel: 'Precio por noche y dormitorio de como mucho', thUnit: (v) => HS.fmt.num0(v) + ' €', step: 5,
       tip: (d) => [[d.room_type === 'Entire home/apt' ? 'Piso entero' : d.room_type === 'Private room' ? 'Habitación' : d.room_type, ''], ['Primera reseña', d.first_review_year ? String(d.first_review_year) : '—'], ['Precio', d.price_night ? HS.fmt.num0(d.price_night) + ' € la noche' : '—'], ['Por dormitorio', d.price_per_bedroom ? HS.fmt.num0(d.price_per_bedroom) + ' €' : '—'], ['Estancia mínima', d.minimum_nights + ' noches'], ['Anuncios del mismo anfitrión', String(d.host_listings)]]},
   ];
@@ -1776,7 +1799,7 @@ dash.draw('dss_precio_tipo', (el) => {
     const {st, ui} = m;
     const L = LAYERS.find((l) => l.id === st.layer);
     const geo = dash.data('dss_barrios_geo');
-    const srcIds = L.kind === 'choro' ? L.srcs : [L.ds];
+    const srcIds = L.kind === 'choro' ? L.srcs : [L.ds].concat(L.stars ? [L.stars.ds] : []);
     const srcs = srcIds.map((id) => dash.data(id));
     ui.box.replaceChildren();
     if (geo.status !== 'ok' || srcs.some((s) => s.status !== 'ok')) {
@@ -1883,6 +1906,19 @@ dash.draw('dss_precio_tipo', (el) => {
         .attr('r', (o) => u * (L.size ? 3 + 9 * Math.sqrt((+o.d[L.size] || 0) / rmax) : L.big ? 7 : 2.4))
         .style('fill', col).style('fill-opacity', L.size || L.big ? 0.75 : 0.65).style('stroke', 'var(--color-bg)').style('stroke-width', u * (L.size || L.big ? 1 : 0.4))
         .on('pointermove', (e, o) => show(e, L.tip(o.d))).on('pointerleave', hide);
+      if (L.stars) {
+        const S = L.stars;
+        const hs = srcs[1].data.filter((h) => h.lon != null && S.filter(h) && (h[S.year] == null || cur == null || h[S.year] <= cur))
+          .map((h) => ({h, p: pt(+h.lon, +h.lat)})).filter((o) => o.p[0] >= 0 && o.p[0] <= w && o.p[1] >= 0 && o.p[1] <= h).sort((a, b) => a.h.categoria - b.h.categoria);
+        const estrella = (r) => d3.range(10).map((i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; return [Math.cos(a) * rr, Math.sin(a) * rr]; });
+        svg.append('g').selectAll('path').data(hs).join('path')
+          .attr('d', (o) => d3.line()(estrella(u * (4 + 2.2 * Math.min(5, Math.max(1, +o.h.categoria || 1))))) + 'Z')
+          .attr('transform', (o) => `translate(${o.p[0]},${o.p[1]})`)
+          .style('fill', 'var(--color-fg)').style('fill-opacity', 0.85).style('stroke', 'var(--color-bg)').style('stroke-width', u * 0.8)
+          .on('pointermove', (e, o) => show(e, S.tip(o.h))).on('pointerleave', hide);
+        const plz = d3.sum(hs, (o) => +o.h.plazas || 0);
+        ui.lg.append(mk('span', 'mp-lg-n', `★ ${HS.fmt.num0(hs.length)} hoteles (${HS.fmt.num0(plz)} plazas); la estrella es más grande cuantas más estrellas tiene el hotel.`));
+      }
       ui.lg.append(mk('span', 'mp-lg-n', `${HS.fmt.num0(xy.length)} en el mapa` + (cur != null && L.year ? ` hasta ${cur}` : '') + (L.th && st.th < thMax ? ` con precio por dormitorio de como mucho ${L.thUnit(st.th)}` : '') + '.'));
     }
     if (boxW > 520) {

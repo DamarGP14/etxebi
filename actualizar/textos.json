@@ -442,6 +442,14 @@
     "escala": {
       "es": "Escala de colores",
       "eu": "Kolore-eskala"
+    },
+    "desde2016": {
+      "es": "Plazas abiertas desde 2016",
+      "eu": "2016tik irekitako plazak"
+    },
+    "n_hoteles": {
+      "es": "Hoteles",
+      "eu": "Hotelak"
     }
   },
   "como_usar": {
