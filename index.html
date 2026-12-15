@@ -650,6 +650,17 @@
         <p class="hs-srcline">Fuente: <a href="https://es.eustat.eus/elementos/tbl0013625_c.html" target="_blank" rel="noopener">Eustat, viviendas por barrios de los municipios de más de 10.000 habitantes</a>, a 1 de enero de 2024.</p>
         <div class="hs-grid2">
           <div class="hs-fig">
+            <h3 class="hs-h3">Cada vez menos vacías y más segundas residencias (% de las viviendas de Donostia)</h3>
+            <div class="hs-chart" id="chart-dss-vacias" data-draw="dss_vacias_ciudad" data-source="dss_vacias_ciudad"></div>
+            <p class="hs-cap">«Vacías»: nadie vive en ellas. «Segundas residencias»: se usan menos de seis meses al año. Es una encuesta por muestra; solo da cifras para toda la ciudad.</p>
+          </div>
+          <div class="hs-fig">
+            <p class="hs-p" data-read lang="es">Para saber cuántas están vacías de verdad, el Gobierno Vasco visita cada dos años una muestra de las viviendas en las que no hay nadie empadronado. En 2023 encontró en Donostia <b data-draw="num" data-source="dss_vacias_ciudad" data-field="deshabitadas" data-where="year=2023" data-fmt="int">—</b> viviendas vacías, el <b data-draw="num" data-source="dss_vacias_ciudad" data-field="pct_deshabitadas" data-where="year=2023" data-fmt="pct1">—</b> del total, y <b data-draw="num" data-source="dss_vacias_ciudad" data-field="temporada" data-where="year=2023" data-fmt="int">—</b> de temporada, el <b data-draw="num" data-source="dss_vacias_ciudad" data-field="pct_temporada" data-where="year=2023" data-fmt="pct1">—</b>. En 2013 las vacías eran el <b data-draw="num" data-source="dss_vacias_ciudad" data-field="pct_deshabitadas" data-where="year=2013" data-fmt="pct1">—</b> y las de temporada el <b data-draw="num" data-source="dss_vacias_ciudad" data-field="pct_temporada" data-where="year=2013" data-fmt="pct1">—</b>: hay menos pisos vacíos y el doble de segundas residencias. Como es una muestra, los cambios pequeños de una edición a otra pueden ser ruido.</p>
+            <p class="hs-srcline">Fuente: <a href="https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf" target="_blank" rel="noopener">Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023</a>, tablas 9 y 10.</p>
+          </div>
+        </div>
+        <div class="hs-grid2">
+          <div class="hs-fig">
             <h3 class="hs-h3">Empresas y entidades privadas con 5 viviendas o más, según cuántas tienen</h3>
             <div class="hs-chart" id="chart-dss-gt-jur" data-draw="dss_gt_juridicas" data-source="dss_gt_tramos"></div>
             <p class="hs-cap">Número de empresas en cada tramo. La memoria municipal cuenta 77 en total, pero su tabla por tramos suma 75.</p>
@@ -1611,6 +1622,7 @@ dash.loader('dss_temporada_gip', {description: 'Extrae la tabla dss_temporada_gi
 dash.loader('dss_alquiler_entorno', {description: 'Extrae la tabla dss_alquiler_entorno del archivo de datos de Donostia.', fn: ({answer}) => { const d = answer.datasets.dss_alquiler_entorno; return {data: d, columns: Object.keys(d[0]), meta: answer.meta}; }});
 dash.loader('dss_padron_barrio', {description: 'Extrae la tabla dss_padron_barrio del archivo de datos de Donostia.', fn: ({answer}) => { const d = answer.datasets.dss_padron_barrio; return {data: d, columns: Object.keys(d[0]), meta: answer.meta}; }});
 dash.loader('dss_viviendas_barrio', {description: 'Extrae la tabla dss_viviendas_barrio del archivo de datos de Donostia.', fn: ({answer}) => { const d = answer.datasets.dss_viviendas_barrio; return {data: d, columns: Object.keys(d[0]), meta: answer.meta}; }});
+dash.loader('dss_vacias_ciudad', {description: 'Extrae la tabla dss_vacias_ciudad del archivo de datos de Donostia.', fn: ({answer}) => { const d = answer.datasets.dss_vacias_ciudad; return {data: d, columns: Object.keys(d[0]), meta: answer.meta}; }});
 dash.loader('dss_desahucios', {description: 'Extrae la tabla dss_desahucios del archivo de datos de Donostia.', fn: ({answer}) => { const d = answer.datasets.dss_desahucios; return {data: d, columns: Object.keys(d[0]), meta: answer.meta}; }});
 dash.loader('dss_vpo_udalmap', {description: 'Extrae la tabla dss_vpo_udalmap del archivo de datos de Donostia.', fn: ({answer}) => { const d = answer.datasets.dss_vpo_udalmap; return {data: d, columns: Object.keys(d[0]), meta: answer.meta}; }});
 dash.loader('dss_no_principales', {description: 'Extrae la tabla dss_no_principales del archivo de datos de Donostia.', fn: ({answer}) => { const d = answer.datasets.dss_no_principales; return {data: d, columns: Object.keys(d[0]), meta: answer.meta}; }});
@@ -1803,6 +1815,11 @@ dash.draw('dss_renta_barrios', (el) => {
 dash.draw('dss_no_principales', (el) => {
   const got = HS.status(el, 'dss_no_principales'); if (!got) return;
   HS.vbar(el, got[0], {x: (d) => d.year, y: (d) => d.viviendas_no_principales, fmt: HS.fmt.num0, labelYears: [2010, 2016, 2022], color: () => HS.C(1), aria: 'Gráfico de columnas de las viviendas sin nadie empadronado en Donostia entre 2010 y 2022'});
+});
+dash.draw('dss_vacias_ciudad', (el) => {
+  const got = HS.status(el, 'dss_vacias_ciudad'); if (!got) return;
+  HS.stack(el, got[0], [{key: 'pct_deshabitadas', name: 'Vacías'}, {key: 'pct_temporada', name: 'Segundas residencias'}],
+    {label: (d) => String(d.year), max: 8, aria: 'Gráfico de barras apiladas del porcentaje de viviendas vacías y de segundas residencias en Donostia entre 2013 y 2023'});
 });
 dash.draw('dss_vpo', (el) => {
   const got = HS.status(el, 'dss_vpo_udalmap'); if (!got) return;

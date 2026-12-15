@@ -698,6 +698,18 @@
       "descargado": "2026-11-21",
       "comprobado": "2026-11-21"
     },
+    "dss_vacias_ciudad": {
+      "titulo": "Viviendas vacías y de temporada en Donostia",
+      "grupo": "donostia",
+      "fuente": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023 (tablas 9 y 10)",
+      "url": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cada dos años",
+      "filas": 6,
+      "ultimo_periodo": "2023",
+      "descargado": "2026-11-21",
+      "comprobado": "2026-11-21"
+    },
     "dss_vt_fuentes": {
       "titulo": "Pisos turísticos en Donostia según cada fuente",
       "grupo": "donostia",

@@ -6,13 +6,14 @@
       "nombre": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda",
       "tablas": [
         "heh_vacias_territorio",
-        "heh_no_principales_comarca"
+        "heh_no_principales_comarca",
+        "dss_vacias_ciudad"
       ],
       "frecuencia": "Cada dos años",
       "tipo": "direccion",
       "plantilla": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv{Y}_inf/es_def/EUV{yy}_Informe-de-Resultados_ES.pdf",
       "edicion_en_la_web": "2023",
-      "que_hacer": "Copiar del informe las viviendas vacías y secundarias por territorio, capital y área funcional."
+      "que_hacer": "Copiar del informe las viviendas vacías y secundarias por territorio, capital y área funcional. Para Donostia, añadir el año nuevo a dss_vacias_ciudad (tabla de la evolución por capitales y cifras de la capital)."
     }
   ],
   "sin_aviso": [

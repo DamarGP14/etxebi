@@ -822,6 +822,15 @@
       "actualizacion": "auto",
       "frecuencia": "Anual"
     },
+    "dss_vacias_ciudad": {
+      "grupo": "donostia",
+      "titulo": "Viviendas vacías y de temporada en Donostia",
+      "descripcion": "Porcentaje de las viviendas de la ciudad que están vacías (nadie vive en ellas) o son de temporada (segundas residencias o de uso ocasional), según una encuesta que visita las viviendas. Las cifras absolutas solo están publicadas para 2023. Es una muestra: los cambios pequeños entre ediciones pueden ser ruido.",
+      "fuente": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023 (tablas 9 y 10)",
+      "url": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cada dos años"
+    },
     "dss_vt_fuentes": {
       "grupo": "donostia",
       "titulo": "Pisos turísticos en Donostia según cada fuente",
