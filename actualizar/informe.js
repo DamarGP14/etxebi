@@ -19,12 +19,15 @@ window.__informe = function (cfg) {
   /* ---------- traducción ---------- */
   const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
   const urtekoa = (y) => { const s = String(y); return /[15]$/.test(s) || /[13579]0$/.test(s) ? 'eko' : 'ko'; };
+  const HILAK = {enero: 'urtarrila', febrero: 'otsaila', marzo: 'martxoa', abril: 'apirila', mayo: 'maiatza', junio: 'ekaina', julio: 'uztaila',
+    agosto: 'abuztua', septiembre: 'iraila', octubre: 'urria', noviembre: 'azaroa', diciembre: 'abendua'};
   function num(s) {
     // cifras de la web: «12,5 %» -> «% 12,5» y trimestres en euskera
     if (!EU) return s;
     return String(s).replace(/(^|[\s(])([+−-]?\d[\d.,]*)\s?%/g, '$1% $2')
       .replace(/(\d)\.º trimestre de (\d{4})/g, (_, q, y) => y + urtekoa(y) + ' ' + q + '. hiruhilekoa')
       .replace(/(\d)\.º trim\. (\d{4})/g, (_, q, y) => y + urtekoa(y) + ' ' + q + '. hiruhil.')
+      .replace(/^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})$/, (_, m, y) => y + urtekoa(y) + ' ' + HILAK[m])
       .replace(/€\/año/g, '€/urte').replace(/€\/mes/g, '€/hilean').replace(/\/noche/g, '/gaua');
   }
   let NOMBRES = null;

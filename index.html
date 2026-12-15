@@ -363,6 +363,18 @@
           <p class="hs-cap">Eurostat.</p>
         </div>
       </section>
+
+      <section class="hs-sec" id="turismo-estado">
+        <div class="hs-sec-tag"><i>5</i> · Pisos turísticos</div>
+        <h2 class="hs-h2">Las islas y la costa concentran los pisos turísticos</h2>
+        <p class="hs-p" data-read lang="es">En <b data-draw="num" data-source="ine_tourist_dwellings_spain" data-field="period" data-row="-1" data-fmt="ym">—</b>, el INE contó <b data-draw="num" data-source="ine_tourist_dwellings_spain" data-field="tourist_dwellings" data-row="-1" data-fmt="int">—</b> pisos turísticos en el Estado español: el <b data-draw="num" data-source="ine_tourist_dwellings_spain" data-field="pct_of_dwellings" data-row="-1" data-fmt="pct2">—</b> de todas las viviendas. En las provincias más turísticas, todas en las islas o en la costa, la proporción es varias veces mayor: en <b data-draw="num" data-source="ine_tourist_dwellings_top_provinces" data-field="province" data-row="0" data-fmt="text">—</b> llega al <b data-draw="num" data-source="ine_tourist_dwellings_top_provinces" data-field="pct_of_dwellings" data-row="0" data-fmt="pct2">—</b>.</p>
+        <p class="hs-srcline">Fuente: <a href="https://www.ine.es/experimental/viv_turistica/experimental_viv_turistica.htm" target="_blank" rel="noopener">INE, medición de viviendas turísticas</a>, a partir de los anuncios de Airbnb, Booking y Vrbo (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=39365" target="_blank" rel="noopener">tabla 39365</a>).</p>
+        <div class="hs-fig">
+          <h3 class="hs-h3">Las 12 provincias con más pisos turísticos en proporción</h3>
+          <div class="hs-chart" id="chart-vt-provincias" data-draw="vt_provincias" data-source="ine_tourist_dwellings_top_provinces"></div>
+          <p class="hs-cap">Pisos turísticos por cada 100 viviendas. En gris, la media del Estado. Las comunidades de una sola provincia, como Illes Balears o Cantabria, cuentan como provincia.</p>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -1328,6 +1340,7 @@ window.HS = (() => {
     pct1: (v) => f1(v) + P,
     pct2: (v) => f2(v) + P,
     spct0: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + f0(Math.abs(v)) + P,
+    ym: (v) => { const m = /^(\d{4})-(\d{2})$/.exec(String(v)); return m ? ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][+m[2] - 1] + ' de ' + m[1] : String(v); },
     tperiod: (v) => { const m = /^(\d{4})-T(\d)$/.exec(String(v)); return m ? m[2] + '.º trimestre de ' + m[1] : String(v); },
     apct1: (v) => f1(Math.abs(v)) + P,
     spct1: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v)) + P,
@@ -1545,7 +1558,7 @@ dash.draw('num', (el) => {
   if (el.dataset.where) {
     const conds = el.dataset.where.split('&').map((s) => s.split('=').map(decodeURIComponent));
     row = r.data.find((d) => conds.every(([k, v]) => String(d[k]) === v));
-  } else row = r.data[+(el.dataset.row || 0)];
+  } else { const i = +(el.dataset.row || 0); row = r.data[i < 0 ? r.data.length + i : i]; }
   const v = row ? row[el.dataset.field] : null;
   el.textContent = v == null || v === '' ? '—' : HS.fmt[el.dataset.fmt || 'dec1'](v);
 });
@@ -1573,6 +1586,13 @@ dash.draw('overburden', (el) => {
 });
 
 
+dash.draw('vt_provincias', (el) => {
+  const got = HS.status(el, 'ine_tourist_dwellings_top_provinces', 'ine_tourist_dwellings_spain'); if (!got) return;
+  const tot = got[1][got[1].length - 1];
+  const rows = got[0].concat([{province: 'Media del Estado', tourist_dwellings: tot.tourist_dwellings, pct_of_dwellings: tot.pct_of_dwellings, media: true}]);
+  HS.hbar(el, rows, {label: (d) => d.province, value: (d) => d.pct_of_dwellings, fmt: HS.fmt.pct2, color: (d) => (d.media ? HS.MUTED : HS.C(0)),
+    tip: (d) => [['Pisos turísticos', HS.fmt.num0(d.tourist_dwellings)]], aria: 'Gráfico de barras de las 12 provincias del Estado español con más pisos turísticos en proporción a sus viviendas, y la media del Estado'});
+});
 dash.draw('permits', (el) => {
   const got = HS.status(el, 'eurostat_building_permits_spain'); if (!got) return;
   HS.vbar(el, got[0], {x: (d) => d.year, y: (d) => d.permits_thousands, fmt: (v) => HS.fmt.num0(v) + 'k', labelYears: [2006, 2013, 2025], aria: 'Gráfico de columnas de las viviendas nuevas autorizadas en el Estado español cada año desde 2005'});
