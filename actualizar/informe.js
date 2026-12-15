@@ -342,6 +342,7 @@ window.__informe = function (cfg) {
     young: () => piv(padron(), 'year', 'pct_20_39', F.pct1),
     old: () => piv(padron(), 'year', 'pct_65', F.pct1),
     sale: () => piv(D('dss_compraventa_barrio'), 'period', 'price_eur_m2', (v) => F.num0(v) + ' €', 't'),
+    sin_empadronar: () => piv(D('dss_viviendas_barrio').filter((r) => r.code !== 0), 'year', 'pct_sin_empadronados', F.pct1),
     vut: () => {
       const r = D('dss_vut_registro');
       const bs = Array.from(new Set(r.map((x) => x.barrio || '—'))).sort((a, b) => a.localeCompare(b, 'es'));

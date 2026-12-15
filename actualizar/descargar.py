@@ -30,6 +30,9 @@ CGPJ_PAGINA = 'https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/E
 UDALMAP73 = 'https://opendata.euskadi.eus/contenidos/estadistica/udalmap_indicador_73/es_def/adjuntos/indicator.csv'
 AIRBNB_PAGINA = 'https://insideairbnb.com/get-the-data/'
 CKAN = 'https://www.donostia.eus/datosabiertos/api/3/action/package_show?id={id}'
+# Eustat: viviendas por barrio (principales y «resto», sin nadie empadronado). La tabla xls0013625 es siempre
+# la última edición (a 1 de enero); la xls0019947 es la de 2021 y no cambia.
+EUSTAT_VIV = 'https://es.eustat.eus/elementos/xls{t}_c.csv'
 PAISES = 'geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=NL&geo=PT'  # los mismos países que la primera descarga
 
 # archivo -> (dirección, descripción)
@@ -75,6 +78,9 @@ FUENTES = {
     'udalmap73.csv': (UDALMAP73, 'Gobierno Vasco, Udalmap: VPO terminadas por municipio'),
     # Consejo General del Poder Judicial: lanzamientos por partido judicial (el nombre cambia cada año)
     'cgpj_pj.xlsx': (lambda: enlace(CGPJ_PAGINA, r'Lanzamientos por PJs_2013_ ?\d{4}\.xlsx'), 'CGPJ, desahucios por partido judicial'),
+    # Eustat: viviendas familiares por barrio, principales y sin nadie empadronado
+    'eustat_viv_barrio.csv': (EUSTAT_VIV.format(t='0013625'), 'Eustat, viviendas por barrio (última edición)'),
+    'eustat_viv_barrio_2021.csv': (EUSTAT_VIV.format(t='0019947'), 'Eustat, viviendas por barrio (2021)'),
     # Inside Airbnb: última copia de los anuncios de Euskadi
     'airbnb_listings.csv.gz': (lambda: airbnb(), 'Inside Airbnb, anuncios de Euskadi'),
     # Ayuntamiento de Donostia, datos abiertos (limita las peticiones: va la última y con esperas)

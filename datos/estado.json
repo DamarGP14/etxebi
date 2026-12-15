@@ -686,6 +686,18 @@
       "descargado": "2026-12-14",
       "comprobado": "2026-12-14"
     },
+    "dss_viviendas_barrio": {
+      "titulo": "Viviendas sin nadie empadronado, por barrio",
+      "grupo": "donostia",
+      "fuente": "Eustat, viviendas por barrios de los municipios de más de 10.000 habitantes",
+      "url": "https://es.eustat.eus/elementos/tbl0013625_c.html",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "filas": 38,
+      "ultimo_periodo": "2024",
+      "descargado": "2026-11-21",
+      "comprobado": "2026-11-21"
+    },
     "dss_vt_fuentes": {
       "titulo": "Pisos turísticos en Donostia según cada fuente",
       "grupo": "donostia",
