@@ -19,6 +19,10 @@ REGIONS = ['Andalucía', 'Aragón', 'Asturias, Principado de', 'Balears, Illes',
            'Castilla y León', 'Castilla - La Mancha', 'Cataluña', 'Comunitat Valenciana', 'Extremadura',
            'Galicia', 'Madrid, Comunidad de', 'Murcia, Región de', 'Navarra, Comunidad Foral de',
            'País Vasco', 'Rioja, La', 'Ceuta', 'Melilla']
+# Comunidades de una sola provincia (y las ciudades autónomas): el INE da una sola serie con el mismo nombre
+# para la comunidad y para la provincia, así que en el ranking de provincias también cuentan.
+UNIPROVINCIALES = {'Asturias, Principado de', 'Balears, Illes', 'Cantabria', 'Madrid, Comunidad de', 'Murcia, Región de',
+                   'Navarra, Comunidad Foral de', 'Rioja, La', 'Ceuta', 'Melilla'}
 
 
 class Crudo:
@@ -119,7 +123,7 @@ def estado(c):
                                         for k, v in sorted(counts['Total Nacional'].items())]
     prov = []
     for name, d in pct.items():
-        if name in REGIONS or name == 'Total Nacional':
+        if (name in REGIONS and name not in UNIPROVINCIALES) or name == 'Total Nacional':
             continue
         prov.append({'province': girar(name), 'period': lastp, 'tourist_dwellings': int(counts.get(name, {}).get(lastp, 0)),
                      'pct_of_dwellings': d.get(lastp)})
