@@ -180,7 +180,10 @@
     "nota": "Tipo",
     "codigo_ine": "Código de municipio (INE)",
     "ventas": "Viviendas vendidas",
-    "precio_medio": "Precio medio (€)"
+    "precio_medio": "Precio medio (€)",
+    "con_empadronados": "Con alguien empadronado",
+    "sin_empadronados": "Sin nadie empadronado",
+    "pct_sin_empadronados": "Sin nadie empadronado (%)"
   },
   "valores": {
     "Spain": "España",
@@ -809,6 +812,24 @@
       "url": "https://www.donostia.eus/datosabiertos/catalogo/censo-viviendas-turisticas",
       "actualizacion": "auto",
       "frecuencia": "Mensual"
+    },
+    "dss_viviendas_barrio": {
+      "grupo": "donostia",
+      "titulo": "Viviendas sin nadie empadronado, por barrio",
+      "descripcion": "Viviendas familiares de cada barrio y de la ciudad («Donostia»), a 1 de enero: con alguien empadronado y sin nadie empadronado. Las que no tienen a nadie empadronado no son todas vacías: también hay segundas residencias, pisos turísticos, viviendas usadas como oficina y pisos donde vive gente sin empadronar.",
+      "fuente": "Eustat, viviendas por barrios de los municipios de más de 10.000 habitantes",
+      "url": "https://es.eustat.eus/elementos/tbl0013625_c.html",
+      "actualizacion": "auto",
+      "frecuencia": "Anual"
+    },
+    "dss_vacias_ciudad": {
+      "grupo": "donostia",
+      "titulo": "Viviendas vacías y de temporada en Donostia",
+      "descripcion": "Porcentaje de las viviendas de la ciudad que están vacías (nadie vive en ellas) o son de temporada (segundas residencias o de uso ocasional), según una encuesta que visita las viviendas. Las cifras absolutas solo están publicadas para 2023. Es una muestra: los cambios pequeños entre ediciones pueden ser ruido.",
+      "fuente": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023 (tablas 9 y 10)",
+      "url": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cada dos años"
     },
     "dss_vt_fuentes": {
       "grupo": "donostia",

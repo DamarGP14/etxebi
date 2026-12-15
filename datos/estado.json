@@ -686,6 +686,30 @@
       "descargado": "2026-12-14",
       "comprobado": "2026-12-14"
     },
+    "dss_viviendas_barrio": {
+      "titulo": "Viviendas sin nadie empadronado, por barrio",
+      "grupo": "donostia",
+      "fuente": "Eustat, viviendas por barrios de los municipios de más de 10.000 habitantes",
+      "url": "https://es.eustat.eus/elementos/tbl0013625_c.html",
+      "actualizacion": "auto",
+      "frecuencia": "Anual",
+      "filas": 38,
+      "ultimo_periodo": "2024",
+      "descargado": "2026-11-21",
+      "comprobado": "2026-11-21"
+    },
+    "dss_vacias_ciudad": {
+      "titulo": "Viviendas vacías y de temporada en Donostia",
+      "grupo": "donostia",
+      "fuente": "Gobierno Vasco, Encuesta sobre el Uso de la Vivienda 2023 (tablas 9 y 10)",
+      "url": "https://euskadi.eus/contenidos/documentacion/ovv_sectorvivienda_evv2023_inf/es_def/EUV23_Informe-de-Resultados_ES.pdf",
+      "actualizacion": "manual",
+      "frecuencia": "Cada dos años",
+      "filas": 6,
+      "ultimo_periodo": "2023",
+      "descargado": "2026-11-21",
+      "comprobado": "2026-11-21"
+    },
     "dss_vt_fuentes": {
       "titulo": "Pisos turísticos en Donostia según cada fuente",
       "grupo": "donostia",

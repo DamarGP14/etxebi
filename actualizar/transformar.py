@@ -808,6 +808,46 @@ def renta(c):
     return D
 
 
+def _eustat_viv_barrio(c, nombre):
+    """Filas de Donostia (ciudad y barrios) de la tabla de Eustat de viviendas por barrio."""
+    with open(c.ruta(nombre), encoding='utf-8-sig') as f:
+        filas = list(csv.reader(f, delimiter=';'))
+    fecha = re.search(r'(\d{2})/(\d{2})/(\d{4})', filas[0][0] if filas and filas[0] else '')
+    if not fecha:
+        raise ValueError(f'Eustat {nombre}: no se encuentra la fecha en el título')
+    year = int(fecha.group(3))
+
+    def num(v):
+        v = v.strip()
+        return 0 if v in ('.', '-', '') else int(v.replace('.', ''))
+    i = next((i for i, r in enumerate(filas) if r and r[0].strip().startswith('Donostia')), None)
+    if i is None:
+        raise ValueError(f'Eustat {nombre}: no está Donostia')
+    out = []
+    for j, r in enumerate(filas[i:]):
+        nom = r[0].strip()
+        cod = 0 if j == 0 else BARRIO_ECVI.get(nom)
+        if cod is None:
+            break  # se acaba el bloque de Donostia (sigue otro municipio)
+        tot, princ, resto = num(r[2]), num(r[3]), num(r[4])  # viviendas familiares: total, principales, resto
+        if princ + resto != tot:
+            raise ValueError(f'Eustat {nombre}: en {nom} no cuadran las viviendas')
+        out.append({'year': year, 'code': cod, 'barrio': 'Donostia' if cod == 0 else NOMBRE_BARRIO[cod], 'viviendas': tot,
+                    'con_empadronados': princ, 'sin_empadronados': resto, 'pct_sin_empadronados': round(resto / tot * 100, 1) if tot else None})
+    if len(out) < 17 or sum(r['sin_empadronados'] for r in out[1:]) != out[0]['sin_empadronados']:
+        raise ValueError(f'Eustat {nombre}: faltan barrios de Donostia o no suman el total')
+    return out
+
+
+def viviendas_barrio(c):
+    """Viviendas con alguien empadronado y sin nadie empadronado por barrio (Eustat). Cada archivo trae un año;
+    los años que ya no se descargan se conservan de la versión anterior."""
+    nuevas = _eustat_viv_barrio(c, 'eustat_viv_barrio.csv') + _eustat_viv_barrio(c, 'eustat_viv_barrio_2021.csv')
+    anos = {r['year'] for r in nuevas}
+    previas = [r for r in c.previo['donostia']['datasets'].get('dss_viviendas_barrio', []) if r['year'] not in anos]
+    return {'dss_viviendas_barrio': sorted(previas + nuevas, key=lambda r: (r['year'], r['code']))}
+
+
 def donostia_abiertos(c):
     """Padrón, desahucios, VPO e Inside Airbnb (antes se copiaban a mano)."""
     D = {}
@@ -994,4 +1034,4 @@ def pisos_turisticos(c):
     return {'dss_vut_registro': filas, 'dss_referencia': ref}
 
 
-PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo), ('hego', hego), ('alquiler_dss', alquiler_dss), ('alquiler_heh', alquiler_heh), ('compraventas', compraventas), ('renta', renta), ('donostia_abiertos', donostia_abiertos), ('pisos_turisticos', pisos_turisticos)]
+PASOS = [('estado', estado), ('gipuzkoa', gipuzkoa), ('donostia', donostia), ('turismo', turismo), ('hego', hego), ('alquiler_dss', alquiler_dss), ('alquiler_heh', alquiler_heh), ('compraventas', compraventas), ('renta', renta), ('donostia_abiertos', donostia_abiertos), ('pisos_turisticos', pisos_turisticos), ('viviendas_barrio', viviendas_barrio)]
